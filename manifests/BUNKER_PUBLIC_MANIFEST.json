@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "package": "bunker-core-public",
+  "project": "BUNKER_CORE™",
+  "release_level": "L0_PUBLIC_READONLY",
+  "license": "Apache-2.0",
+  "generated_at_utc": "2026-12-01T18:42:48Z",
+  "offline_first": true,
+  "external_cdns": 0,
+  "adr_012_sanitized": true,
+  "sha256sums_verified": "12/12",
+  "source_bundle": "bunker_public_sources",
+  "source_generated_at_utc": "2026-12-01T14:28:05.921940+00:00",
+  "foundation_documents": [
+    {
+      "id": "BUNKER-000",
+      "title": "BUNKER-000 — CONSTITUIÇÃO DO BUNKER_CORE™",
+      "path": "docs/foundation/BUNKER-000_CONSTITUICAO.md",
+      "sha256": "b55a045d54acd68adcc21cfdb8462eccbb795bcd4d6b7838f2ce2d914e29eb0b",
+      "bytes": 3061
+    },
+    {
+      "id": "BUNKER-001",
+      "title": "BUNKER-001 — MANIFESTO DO BUNKER_CORE™",
+      "path": "docs/foundation/BUNKER-001_MANIFESTO.md",
+      "sha256": "095757845901d23f763da809f4a40f6d595a09918f1867f3e1c66b393b725c0b",
+      "bytes": 2049
+    },
+    {
+      "id": "BUNKER-002",
+      "title": "BUNKER-002 — ARQUITETURA PERMANENTE DO BUNKER_CORE™",
+      "path": "docs/foundation/BUNKER-002_ARQUITETURA_PERMANENTE.md",
+      "sha256": "bda81cf767959b6e60967d40270c3ee9009033ec677894cc49b3dd1e09565a9f",
+      "bytes": 2111
+    },
+    {
+      "id": "BUNKER-003",
+      "title": "BUNKER-003 — GOVERNANÇA DO BUNKER_CORE™",
+      "path": "docs/foundation/BUNKER-003_GOVERNANCA.md",
+      "sha256": "1eccead0ac8ebdf2b94966acb6eab84ee9359bfb9e10273a669407980d9c7e82",
+      "bytes": 1532
+    },
+    {
+      "id": "BUNKER-004",
+      "title": "BUNKER-004 — ISAak™",
+      "path": "docs/foundation/BUNKER-004_ISAAK.md",
+      "sha256": "7cbb7e1d1a07968ef0f9c2e16c1dfd383e5d6027a0fd8f866ad77b3ac4422d25",
+      "bytes": 1020
+    },
+    {
+      "id": "BUNKER-005",
+      "title": "BUNKER-005 — KNOWLEDGE SYSTEM",
+      "path": "docs/foundation/BUNKER-005_KNOWLEDGE_SYSTEM.md",
+      "sha256": "da5743b80fe2a978c81c194a35256f1dc341a696343b03d9397f9fa26c557b4f",
+      "bytes": 1156
+    },
+    {
+      "id": "BUNKER-006",
+      "title": "BUNKER-006 — ENERGY FRAMEWORK",
+      "path": "docs/foundation/BUNKER-006_ENERGY_FRAMEWORK.md",
+      "sha256": "373102d63d32d41fced70789a3a6adde9f3f4edf2be8b5b1a2b72e3fd7a263c0",
+      "bytes": 872
+    },
+    {
+      "id": "BUNKER-007",
+      "title": "BUNKER-007 — AGRO FRAMEWORK",
+      "path": "docs/foundation/BUNKER-007_AGRO_FRAMEWORK.md",
+      "sha256": "7b976a5a85f359708e7416da5aade117135d58209a97812b6e3e8660099c4447",
+      "bytes": 767
+    },
+    {
+      "id": "BUNKER-008",
+      "title": "BUNKER-008 — CODEX_OFFLINE",
+      "path": "docs/foundation/BUNKER-008_CODEX_OFFLINE.md",
+      "sha256": "b208e90c572b0d33cfb30aec6c5fa480ad3c2fa18005165ed3564e0526e2501c",
+      "bytes": 856
+    },
+    {
+      "id": "BUNKER-009",
+      "title": "BUNKER-009 — PRESERVATION PROTOCOL",
+      "path": "docs/foundation/BUNKER-009_PRESERVATION_PROTOCOL.md",
+      "sha256": "c0f821784d4a1b26f2d494d63a19fef8ebab3d50c8c2a68dd9138002f21bc2ff",
+      "bytes": 681
+    },
+    {
+      "id": "BUNKER-010",
+      "title": "BUNKER-010 — EVOLUTION LAW",
+      "path": "docs/foundation/BUNKER-010_EVOLUTION_LAW.md",
+      "sha256": "1235ceb6fd33db2a3df9cc7448b57dfc28cc434ca5a23cdfda210119ff64fe86",
+      "bytes": 698
+    },
+    {
+      "id": "BUNKER-011",
+      "title": "BUNKER-011 — EXECUTIVE OVERVIEW",
+      "path": "docs/foundation/BUNKER-011_EXECUTIVE_OVERVIEW.md",
+      "sha256": "d63c254439f80f860033966d11eb5439ad7d51acdcf076087acd58b323c8508f",
+      "bytes": 649
+    }
+  ],
+  "release_artifacts": {
+    "index.html": {
+      "sha256": "42002e72b3114ba8fb86bc84a3facbc227f9367a61afe7473330558fa8113511",
+      "bytes": 94462
+    },
+    "README.md": {
+      "sha256": "953dc85730ee4e9438e63b7fded2bde91fbfe433b86eccb2cd2c6fc46910d20b",
+      "bytes": 3539
+    },
+    "LICENSE": {
+      "sha256": "fffdb2bb462f481341a6656effb89f9ce85cf0d03f6f5202ac7b9a4f5f85eb01",
+      "bytes": 10747
+    },
+    "manifests/SHA256SUMS.txt": {
+      "sha256": "4da8485870e936a8cee8cd9d2373f7b359c52facd6d6b7d69839e29ab42728d0",
+      "bytes": 1333
+    }
+  }
+}
