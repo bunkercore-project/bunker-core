@@ -1,5 +1,6 @@
 # BUNKER-000 — CONSTITUIÇÃO DO BUNKER_CORE™
 **Documento Constitucional Fundacional**
+*Fonte original no caderno:* `BUNKER-000_Constituicao_BUNKER_CORE(2).pdf` (atualizado em 2026-06-22)
 
 ## PREÂMBULO
 O BUNKER_CORE nasce da necessidade de preservar, organizar, expandir e transmitir conhecimento, inteligência e capacidade operacional independentemente de infraestrutura externa. Seu propósito é garantir continuidade tecnológica, cognitiva, energética e produtiva.
@@ -32,7 +33,7 @@ Buscar autonomia progressiva em conhecimento, computação, comunicação, energ
 Níveis operacionais: Normal, Crise, Emergência e Reinício.
 
 ## ARTIGO X — DOMÍNIOS FUNDAMENTAIS
-Constitution (000), Survival (100), Production (200), Energy (300), Infrastructure (400), Manufacturing (500), Computing (600), Knowledge (700), Intelligence (800), Automation (900), Preservation (1000), Lab (1100) e Governance (1200).
+Constitution, Survival, Production, Energy, Infrastructure, Manufacturing, Computing, Knowledge, Intelligence, Automation, Preservation, Lab e Governance.
 
 ## ARTIGO XI — HIERARQUIA DAS DEPENDÊNCIAS
 Existência → Recursos Naturais → Energia → Infraestrutura → Computação → Conhecimento → Inteligência → Automação → Expansão.
@@ -44,7 +45,7 @@ Toda decisão deve preservar conhecimento, aumentar autonomia, reduzir fragilida
 Hardware e software podem mudar; missão, propósito e princípios permanecem.
 
 ## ARTIGO XIV — DISPOSIÇÕES FINAIS
-O BUNKER_CORE não evolui por versões fechadas do ecossistema, mas por expansão contínua de capacidades.
+O BUNKER_CORE não evolui por versões, mas por expansão contínua de capacidades.
 
 ## DECLARAÇÃO CONSTITUCIONAL
 O BUNKER_CORE existe para preservar conhecimento, ampliar capacidades, fortalecer autonomia e garantir continuidade tecnológica através de uma infraestrutura permanente, adaptativa e acumulativa.

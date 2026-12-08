@@ -1,5 +1,6 @@
 # BUNKER-002 — ARQUITETURA PERMANENTE DO BUNKER_CORE™
 **Documento Arquitetural Mestre**
+*Fonte recuperada no caderno:* Consolidação de `BUNKER-002_Arquitetura_Permanente_BUNKER_CORE(1).pdf` registrada em `Auditoria e Gestão de Documentos do Bunker` e `BUNKER_CORE_CRONOLOGIA_ARQUITETURAL.md`
 
 ## 1. PROPÓSITO
 Definir a estrutura operacional, lógica, física e cognitiva do BUNKER_CORE, garantindo continuidade tecnológica, preservação de conhecimento, autonomia progressiva e evolução sem ruptura.
@@ -20,7 +21,7 @@ O sistema é organizado por dependências fundamentais. Toda capacidade superior
 | Camada 7 | Automação | Como decisões transformam-se em ações repetíveis? |
 | Camada 8 | Expansão | Como novas capacidades são incorporadas sem ruptura? |
 
-## 4. DOMÍNIOS PERMANENTES
+## 4. DOMÍNIOS PERMANENTES (000 A 1200)
 000 Constitution, 100 Survival, 200 Production, 300 Energy, 400 Infrastructure, 500 Manufacturing, 600 Computing, 700 Knowledge, 800 Intelligence, 900 Automation, 1000 Preservation, 1100 Lab, 1200 Governance.
 
 ## 5. FLUXOS ARQUITETURAIS FUNDAMENTAIS
