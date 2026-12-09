@@ -1,0 +1,175 @@
+name: PROMETHEUS_ENGINEERING Mission Runner
+
+on:
+  workflow_dispatch:
+    inputs:
+      mission:
+        description: "Especificação da missão técnica para o PROMETHEUS"
+        required: true
+        type: string
+      branch_name:
+        description: "Nome da branch de trabalho (ex: feat/isaak-l0-edge)"
+        required: true
+        default: "feat/prometheus-mission"
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  models: read
+
+jobs:
+  execute-mission:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório canônico
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Executar ciclo PROMETHEUS (Planner -> Coder -> SafetyGuard ADR-012)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MISSION_PROMPT: ${{ inputs.mission }}
+          TARGET_BRANCH: ${{ inputs.branch_name }}
+          REPO_FULL: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+          import re
+          import subprocess
+          import sys
+          import urllib.request
+
+          mission = os.environ["MISSION_PROMPT"].strip()
+          branch = os.environ["TARGET_BRANCH"].strip()
+          repo = os.environ["REPO_FULL"].strip()
+          gh_token = os.environ["GITHUB_TOKEN"]
+          hf_token = os.environ.get("HF_TOKEN", "").strip()
+
+          if not re.match(r"^[a-zA-Z0-9._/-]+$", branch) or branch in {"main", "master"}:
+              raise ValueError(f"BLOQUEADO (SafetyGuard): nome de branch inválido '{branch}'.")
+
+          # 1. Seleção do Model Gateway (Hugging Face Router via HF_TOKEN ou GitHub Models via GITHUB_TOKEN)
+          if hf_token:
+              endpoint = "https://router.huggingface.co/v1/chat/completions"
+              api_key = hf_token
+              model_id = "Qwen/Qwen2.5-Coder-32B-Instruct"
+          else:
+              endpoint = "https://models.inference.ai.azure.com/chat/completions"
+              api_key = gh_token
+              model_id = "gpt-4o-mini"
+
+          system_prompt = (
+              "Você é o PROMETHEUS_ENGINEERING (Planner + Coder) do BUNKER_CORE™. "
+              "Responda EXCLUSIVAMENTE com um objeto JSON válido no formato: "
+              '{"pr_title": "...", "pr_body": "...", "files": [{"path": "caminho/relativo.ext", "content": "..."}]}. '
+              "Regras constitucionais obrigatórias: "
+              "1) Use apenas caminhos relativos limpos dentro do repositório (nunca C:\\, F:\\, /home/, /content/ ou ..). "
+              "2) Nunca inclua IPs privados, credenciais, tokens ou dados pessoais (ADR-012). "
+              "3) Não altere nem apague arquivos existentes em docs/foundation/ ou manifests/ sem instrução explícita."
+          )
+
+          payload = {
+              "model": model_id,
+              "temperature": 0.1,
+              "response_format": {"type": "json_object"},
+              "messages": [
+                  {"role": "system", "content": system_prompt},
+                  {"role": "user", "content": f"Repositório: {repo}\nMissão: {mission}"},
+              ],
+          }
+
+          req = urllib.request.Request(
+              endpoint,
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Authorization": f"Bearer {api_key}",
+                  "Content-Type": "application/json",
+              },
+              method="POST",
+          )
+
+          with urllib.request.urlopen(req, timeout=120) as resp:
+              raw = json.loads(resp.read().decode("utf-8"))
+
+          plan = json.loads(raw["choices"][0]["message"]["content"])
+          files = plan.get("files", [])
+          if not files:
+              raise RuntimeError("Planner/Coder não retornou arquivos para a missão.")
+
+          # 2. SafetyGuard & Auditoria ADR-012 antes de qualquer escrita
+          forbidden_patterns = [
+              r"[A-Za-z]:\\Z4CK3R",
+              r"[A-Za-z]:\\BUNKER_RUNTIME",
+              r"[A-Za-z]:\\NODE_AUDIT",
+              r"/home/antigravity",
+              r"192\.168\.\d+\.\d+",
+              r"10\.\d+\.\d+\.\d+",
+              r"(ghp|hf)_[A-Za-z0-9]{20,}",
+          ]
+
+          root = pathlib.Path(".").resolve()
+          written_paths = []
+
+          for item in files:
+              rel_path = item["path"].lstrip("/")
+              content = item["content"]
+
+              if ".." in pathlib.Path(rel_path).parts or rel_path.startswith(".git"):
+                  raise PermissionError(f"BLOQUEADO (SafetyGuard): caminho não permitido '{rel_path}'.")
+
+              for pat in forbidden_patterns:
+                  if re.search(pat, content):
+                      raise PermissionError(f"BLOQUEADO (ADR-012): padrão sensível '{pat}' em '{rel_path}'.")
+
+              target = (root / rel_path).resolve()
+              if not str(target).startswith(str(root)):
+                  raise PermissionError(f"BLOQUEADO (SafetyGuard): fuga de sandbox em '{rel_path}'.")
+
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_text(content.rstrip() + "\n", encoding="utf-8")
+              written_paths.append(rel_path)
+
+          # 3. Validação de integridade existente (SHA-256)
+          if pathlib.Path("manifests/SHA256SUMS.txt").exists():
+              subprocess.run(["sha256sum", "-c", "manifests/SHA256SUMS.txt"], check=True)
+
+          # 4. Commit em branch isolada e abertura de Pull Request (Human Gate ADR-008)
+          subprocess.run(["git", "config", "user.name", "prometheus-engineering[bot]"], check=True)
+          subprocess.run(["git", "config", "user.email", "prometheus-bot@users.noreply.github.com"], check=True)
+          subprocess.run(["git", "checkout", "-B", branch], check=True)
+          subprocess.run(["git", "add"] + written_paths, check=True)
+          subprocess.run(["git", "commit", "-m", f"feat(prometheus): {plan.get('pr_title', mission[:60])}"], check=True)
+          subprocess.run(["git", "push", "-f", "origin", branch], check=True)
+
+          pr_payload = {
+              "title": plan.get("pr_title", f"PROMETHEUS: {mission[:60]}"),
+              "head": branch,
+              "base": "main",
+              "body": (
+                  f"{plan.get('pr_body', 'Missão executada pelo PROMETHEUS_ENGINEERING.')}\n\n"
+                  f"- **Gateway utilizado:** `{model_id}`\n"
+                  f"- **Arquivos auditados (ADR-012):** {', '.join(f'`{p}`' for p in written_paths)}\n"
+                  f"- **Governança:** Aguardando aprovação humana em Pull Request (`ADR-008`)."
+              ),
+          }
+
+          pr_req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/pulls",
+              data=json.dumps(pr_payload).encode("utf-8"),
+              headers={
+                  "Authorization": f"Bearer {gh_token}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+              },
+              method="POST",
+          )
+
+          with urllib.request.urlopen(pr_req, timeout=30) as pr_resp:
+              pr_data = json.loads(pr_resp.read().decode("utf-8"))
+              print("PULL REQUEST CRIADO:", pr_data["html_url"])
+          PY
