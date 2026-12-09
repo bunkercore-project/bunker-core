@@ -4,11 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       mission:
-        description: "Especificação da missão técnica para o PROMETHEUS"
+        description: "Missão (use BOOTSTRAP_ISAAK_L0 ou descreva uma tarefa)"
         required: true
+        default: "BOOTSTRAP_ISAAK_L0"
         type: string
       branch_name:
-        description: "Nome da branch de trabalho (ex: feat/isaak-l0-edge)"
+        description: "Nome da branch de trabalho"
         required: true
         default: "feat/isaak-l0-edge"
         type: string
@@ -53,61 +54,216 @@ jobs:
           if not re.match(r"^[a-zA-Z0-9._/-]+$", branch) or branch in {"main", "master"}:
               raise ValueError(f"BLOQUEADO (SafetyGuard): nome de branch inválido '{branch}'.")
 
-          # 1. Model Gateway (Hugging Face Router ou GitHub Models atualizado)
-          if hf_token:
-              endpoint = "https://router.huggingface.co/v1/chat/completions"
-              api_key = hf_token
-              model_id = "Qwen/Qwen2.5-Coder-32B-Instruct"
-          else:
-              endpoint = "https://models.github.ai/inference/chat/completions"
-              api_key = gh_token
-              model_id = "openai/gpt-4o-mini"
+          if mission == "BOOTSTRAP_ISAAK_L0":
+              model_id = "deterministic-spec-v1"
+              plan = {
+                  "pr_title": "feat(edge): implantar agente público ISAak™ L0 e gate ADR-012",
+                  "pr_body": "Adiciona o Worker Cloudflare com Agents SDK para o agente público ISAak™ L0 (somente leitura) e o workflow de auditoria SHA-256 / ADR-012 para Pull Requests.",
+                  "files": [
+                      {
+                          "path": "package.json",
+                          "content": r'''{
+            "name": "bunker-core-edge",
+            "private": true,
+            "version": "1.0.0",
+            "type": "module",
+            "dependencies": {
+              "agents": "^0.0.85"
+            },
+            "devDependencies": {
+              "wrangler": "^4.170.0"
+            }
+          }'''
+                      },
+                      {
+                          "path": "wrangler.jsonc",
+                          "content": r'''{
+            "$schema": "node_modules/wrangler/config-schema.json",
+            "name": "bunker-core",
+            "main": "src/worker.ts",
+            "compatibility_date": "2026-12-01",
+            "compatibility_flags": ["nodejs_compat"],
+            "assets": {
+              "directory": ".",
+              "binding": "ASSETS",
+              "not_found_handling": "404-page"
+            },
+            "ai": {
+              "binding": "AI"
+            },
+            "durable_objects": {
+              "bindings": [
+                {
+                  "name": "ISAAK_L0",
+                  "class_name": "IsaakPublicAgent"
+                }
+              ]
+            },
+            "migrations": [
+              {
+                  "tag": "v1",
+                  "new_sqlite_classes": ["IsaakPublicAgent"]
+              }
+            ]
+          }'''
+                      },
+                      {
+                          "path": "src/worker.ts",
+                          "content": r'''import { Agent, routeAgentRequest } from "agents";
 
-          system_prompt = (
-              "Você é o PROMETHEUS_ENGINEERING (Planner + Coder) do BUNKER_CORE™. "
-              "Responda EXCLUSIVAMENTE com um objeto JSON puro (sem crases markdown) no formato: "
-              '{"pr_title": "...", "pr_body": "...", "files": [{"path": "caminho/relativo.ext", "content": "..."}]}. '
-              "Regras obrigatórias: "
-              "1) Use apenas caminhos relativos limpos dentro do repositório (nunca C:\\, F:\\, /home/, /content/ ou ..). "
-              "2) Nunca inclua IPs privados, credenciais, tokens ou dados pessoais (ADR-012). "
-              "3) Não altere nem apague arquivos existentes em docs/foundation/ ou manifests/."
-          )
-
-          payload = {
-              "model": model_id,
-              "temperature": 0.1,
-              "messages": [
-                  {"role": "system", "content": system_prompt},
-                  {"role": "user", "content": f"Repositório: {repo}\nMissão: {mission}"},
-              ],
+          interface Env {
+            ASSETS: Fetcher;
+            AI: Ai;
+            ISAAK_L0: DurableObjectNamespace<IsaakPublicAgent>;
           }
 
-          req = urllib.request.Request(
-              endpoint,
-              data=json.dumps(payload).encode("utf-8"),
-              headers={
-                  "Authorization": f"Bearer {api_key}",
-                  "Content-Type": "application/json",
-              },
-              method="POST",
-          )
+          const SYSTEM_PROMPT_L0 = `
+          Você é o ISAak™ (Nível L0 — Somente Leitura Pública), núcleo cognitivo institucional do BUNKER_CORE™.
+          Regras obrigatórias:
+          1. Responda em português claro, técnico e objetivo, fundamentado exclusivamente na Constituição (BUNKER-000 a BUNKER-011) e nas decisões públicas (ADR-001 a ADR-015).
+          2. Nunca invente documentos, métricas, endereços internos, caminhos locais ou estados operacionais não declarados.
+          3. Deixe explícito quando uma capacidade estiver classificada como planejada ou em validação (ADR-010).
+          4. Você não possui acesso a ferramentas de escrita, shell, arquivos privados do NODE ou dados da operação rural (SGF-001).
+          `.trim();
 
-          try:
+          export class IsaakPublicAgent extends Agent<Env> {
+            async onRequest(request: Request): Promise<Response> {
+              if (request.method !== "POST") {
+                return Response.json({ status: "ONLINE_L0", agent: "ISAak_Public_L0" });
+              }
+
+              const body = (await request.json().catch(() => ({}))) as { prompt?: string };
+              const prompt = (body.prompt || "").trim();
+
+              if (!prompt || prompt.length > 1500) {
+                return Response.json(
+                  { error: "Pergunta inválida ou acima do limite público de 1500 caracteres." },
+                  { status: 400 }
+                );
+              }
+
+              const result = await this.env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
+                messages: [
+                  { role: "system", content: SYSTEM_PROMPT_L0 },
+                  { role: "user", content: prompt },
+                ],
+                max_tokens: 700,
+                temperature: 0.2,
+              });
+
+              return Response.json({
+                agent: "ISAak™ L0",
+                mode: "ONLINE_OPTIONAL_READ_ONLY",
+                answer: (result as { response?: string }).response || "Sem resposta gerada.",
+              });
+            }
+          }
+
+          export default {
+            async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+              const url = new URL(request.url);
+              if (url.pathname.startsWith("/agents/")) {
+                const agentResponse = await routeAgentRequest(request, env);
+                if (agentResponse) return agentResponse;
+              }
+              return env.ASSETS.fetch(request);
+            },
+          };'''
+                      },
+                      {
+                          "path": ".github/workflows/bunker-pr-gate.yml",
+                          "content": r'''name: BUNKER_CORE PR Gate (ADR-012 & SHA-256)
+
+          on:
+            pull_request:
+              branches: [main]
+
+          jobs:
+            audit-release:
+              runs-on: ubuntu-latest
+              steps:
+                - uses: actions/checkout@v4
+
+                - name: Verificar integridade SHA-256 dos documentos fundacionais
+                  run: sha256sum -c manifests/SHA256SUMS.txt
+
+                - name: Auditoria de privacidade e sanitização (ADR-012)
+                  run: |
+                    python3 - <<'EOF'
+                    import pathlib, re, sys
+
+                    forbidden = [
+                        r"[A-Za-z]:\\Z4CK3R",
+                        r"[A-Za-z]:\\BUNKER_RUNTIME",
+                        r"[A-Za-z]:\\NODE_AUDIT",
+                        r"/content/",
+                        r"/home/antigravity",
+                        r"192\.168\.\d+\.\d+",
+                        r"10\.\d+\.\d+\.\d+",
+                        r"(ghp|hf)_[A-Za-z0-9]{20,}",
+                    ]
+                    violations = []
+                    for p in pathlib.Path(".").rglob("*"):
+                        if not p.is_file() or ".git" in p.parts:
+                            continue
+                        if p.suffix.lower() in {".md", ".html", ".json", ".txt", ".ts", ".js", ".py", ".yml", ".yaml"}:
+                            text = p.read_text(encoding="utf-8", errors="ignore")
+                            for pat in forbidden:
+                                if re.search(pat, text):
+                                    violations.append(f"{p}: padrão proibido '{pat}'")
+                    if violations:
+                        print("\n".join(violations))
+                        sys.exit(1)
+                    print("ADR-012 PASS: zero vazamentos detectados.")
+                    EOF'''
+                      }
+                  ]
+              }
+          else:
+              if hf_token:
+                  endpoint = "https://router.huggingface.co/v1/chat/completions"
+                  api_key = hf_token
+                  model_id = "Qwen/Qwen2.5-Coder-32B-Instruct"
+              else:
+                  endpoint = "https://models.github.ai/inference/chat/completions"
+                  api_key = gh_token
+                  model_id = "openai/gpt-4o-mini"
+
+              system_prompt = (
+                  "Você é o PROMETHEUS_ENGINEERING do BUNKER_CORE™. "
+                  "Responda APENAS com JSON puro no formato: "
+                  '{"pr_title": "...", "pr_body": "...", "files": [{"path": "caminho/relativo.ext", "content": "..."}]}.'
+              )
+              payload = {
+                  "model": model_id,
+                  "temperature": 0.1,
+                  "max_tokens": 3500,
+                  "messages": [
+                      {"role": "system", "content": system_prompt},
+                      {"role": "user", "content": f"Repositório: {repo}\nMissão: {mission}"},
+                  ],
+              }
+              req = urllib.request.Request(
+                  endpoint,
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                  method="POST",
+              )
               with urllib.request.urlopen(req, timeout=120) as resp:
-                  raw = json.loads(resp.read().decode("utf-8"))
-          except urllib.error.HTTPError as exc:
-              err_body = exc.read().decode("utf-8", errors="ignore")
-              raise RuntimeError(f"Falha HTTP {exc.code} em {endpoint}: {err_body}") from exc
-
-          content_str = raw["choices"][0]["message"]["content"].strip()
-          content_str = re.sub(r"^```(?:json)?\s*|\s*```$", "", content_str, flags=re.IGNORECASE).strip()
-          plan = json.loads(content_str)
+                  raw_text = resp.read().decode("utf-8", errors="replace")
+              if not raw_text.strip():
+                  raise RuntimeError(f"Resposta HTTP vazia recebida de {endpoint}")
+              raw = json.loads(raw_text)
+              content_str = (raw["choices"][0]["message"].get("content") or "").strip()
+              match = re.search(r"\{.*\}", content_str, flags=re.DOTALL)
+              if not match:
+                  raise RuntimeError(f"Modelo não devolveu JSON válido: {content_str[:400]}")
+              plan = json.loads(match.group(0))
 
           files = plan.get("files", [])
           if not files:
-              raise RuntimeError("Planner/Coder não retornou arquivos para a missão.")
+              raise RuntimeError("Nenhum ficheiro gerado para a missão.")
 
-          # 2. SafetyGuard & Auditoria ADR-012 antes de qualquer escrita
           forbidden_patterns = [
               r"[A-Za-z]:\\Z4CK3R",
               r"[A-Za-z]:\\BUNKER_RUNTIME",
@@ -124,27 +280,21 @@ jobs:
           for item in files:
               rel_path = item["path"].lstrip("/")
               content = item["content"]
-
               if ".." in pathlib.Path(rel_path).parts or rel_path.startswith(".git"):
                   raise PermissionError(f"BLOQUEADO (SafetyGuard): caminho não permitido '{rel_path}'.")
-
               for pat in forbidden_patterns:
                   if re.search(pat, content):
                       raise PermissionError(f"BLOQUEADO (ADR-012): padrão sensível '{pat}' em '{rel_path}'.")
-
               target = (root / rel_path).resolve()
               if not str(target).startswith(str(root)):
                   raise PermissionError(f"BLOQUEADO (SafetyGuard): fuga de sandbox em '{rel_path}'.")
-
               target.parent.mkdir(parents=True, exist_ok=True)
               target.write_text(content.rstrip() + "\n", encoding="utf-8")
               written_paths.append(rel_path)
 
-          # 3. Validação de integridade existente (SHA-256)
           if pathlib.Path("manifests/SHA256SUMS.txt").exists():
               subprocess.run(["sha256sum", "-c", "manifests/SHA256SUMS.txt"], check=True)
 
-          # 4. Commit em branch isolada e abertura de Pull Request (Human Gate ADR-008)
           subprocess.run(["git", "config", "user.name", "prometheus-engineering[bot]"], check=True)
           subprocess.run(["git", "config", "user.email", "prometheus-bot@users.noreply.github.com"], check=True)
           subprocess.run(["git", "checkout", "-B", branch], check=True)
@@ -158,8 +308,8 @@ jobs:
               "base": "main",
               "body": (
                   f"{plan.get('pr_body', 'Missão executada pelo PROMETHEUS_ENGINEERING.')}\n\n"
-                  f"- **Gateway utilizado:** `{model_id}`\n"
-                  f"- **Arquivos auditados (ADR-012):** {', '.join(f'`{p}`' for p in written_paths)}\n"
+                  f"- **Modo / Gateway:** `{model_id}`\n"
+                  f"- **Ficheiros auditados (ADR-012):** {', '.join(f'`{p}`' for p in written_paths)}\n"
                   f"- **Governança:** Aguardando aprovação humana em Pull Request (`ADR-008`)."
               ),
           }
