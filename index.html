@@ -3,29 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BUNKER_CORE™ — Infraestrutura Cognitiva, Energética e Tecnológica Permanente</title>
-  <meta name="description" content="Portal institucional offline-first do BUNKER_CORE™: Fundação Constitucional (BUNKER-000 a BUNKER-011), Consulta Cognitiva ISAak™ L0, Simulador PROMETHEUS Gate-004, Matriz de Auditoria e Verificador SHA-256." />
+  <title>BUNKER_CORE™ — Infraestrutura Permanente e Núcleo Cognitivo</title>
+  <meta name="description" content="Portal institucional offline-first do BUNKER_CORE™: consulta ao ISAak™ L0, Biblioteca Constitucional (BUNKER-000 a BUNKER-011) e Auditoria." />
   <style>
     :root {
-      --bg: #080c14;
-      --surface: #0f1623;
-      --surface-alt: #151f30;
-      --border: #1e293b;
-      --border-hover: #334155;
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-soft: #161f33;
+      --border: #1f2937;
+      --border-light: #334155;
       --text: #e2e8f0;
       --text-strong: #f8fafc;
       --muted: #94a3b8;
       --accent: #10b981;
+      --accent-hover: #34d399;
       --accent-soft: rgba(16, 185, 129, 0.12);
-      --accent-border: rgba(16, 185, 129, 0.35);
-      --info: #38bdf8;
-      --info-soft: rgba(56, 189, 248, 0.12);
       --warn: #fbbf24;
       --warn-soft: rgba(245, 158, 11, 0.12);
+      --info: #38bdf8;
       --danger: #f87171;
       --danger-soft: rgba(248, 113, 113, 0.12);
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * {
@@ -34,35 +33,31 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
       line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       -webkit-font-smoothing: antialiased;
     }
 
-    code, pre {
-      font-family: var(--mono);
-    }
-
-    .topbar {
+    /* Cabeçalho limpo */
+    .header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(8, 12, 20, 0.92);
-      backdrop-filter: blur(8px);
+      z-index: 40;
+      background: rgba(9, 13, 22, 0.9);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
-    .topbar-inner {
-      max-width: 1120px;
+    .header-inner {
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0.75rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -73,13 +68,11 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      font-family: var(--mono);
+      gap: 0.55rem;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: var(--text-strong);
-      text-decoration: none;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
 
     .brand-dot {
@@ -87,1034 +80,832 @@
       height: 9px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
     }
 
-    .nav-links {
+    .tabs {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.82rem;
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
-      transition: color 0.15s, background 0.15s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text-strong);
-      background: var(--surface-alt);
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
-    }
-
-    .hero {
-      padding: 2rem 0 2.5rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-    }
-
-    .pill.accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent-border);
-    }
-
-    .pill.info {
-      background: var(--info-soft);
-      color: var(--info);
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    .hero h1 {
-      font-size: clamp(1.85rem, 4vw, 2.6rem);
-      color: var(--text-strong);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 0.85rem;
-    }
-
-    .hero p.lead {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 840px;
-      margin-bottom: 1.4rem;
-    }
-
-    .hero-principles {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .principle-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-    }
-
-    .principle-card strong {
-      display: block;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-      margin-bottom: 0.25rem;
-    }
-
-    .principle-card span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    section.panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 2.25rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 1.25rem;
-    }
-
-    .section-head h2 {
-      font-size: 1.3rem;
-      color: var(--text-strong);
-    }
-
-    .section-head p {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
-
-    /* Camadas 0 a 8 */
-    .layers-chain {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .layer-node {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.45rem 0.75rem;
-      border-radius: 7px;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .layer-node:hover,
-    .layer-node.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--text-strong);
-    }
-
-    .layer-arrow {
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 0.85rem;
-    }
-
-    .layer-detail-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 8px;
-      padding: 1rem 1.15rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .layer-detail-box h3 {
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      color: var(--accent);
-      margin-bottom: 0.25rem;
-    }
-
-    .layer-detail-box p {
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
-    /* Explorador Constitucional */
-    .explorer-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .search-input {
-      flex: 1 1 280px;
-      padding: 0.65rem 0.9rem;
-      background: var(--bg);
-      color: var(--text-strong);
-      border: 1px solid var(--border-hover);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .doc-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 0.55rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .doc-btn {
-      text-align: left;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.65rem 0.85rem;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .doc-btn:hover {
-      border-color: var(--info);
-    }
-
-    .doc-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .doc-btn .doc-code {
-      display: block;
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .doc-btn .doc-name {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--text-strong);
-      margin-top: 0.15rem;
-    }
-
-    .doc-viewer {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.15rem;
-    }
-
-    .doc-viewer-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.65rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 1rem;
-    }
-
-    .doc-viewer-title {
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      color: var(--info);
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .btn {
-      padding: 0.45rem 0.85rem;
-      border-radius: 7px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--border-hover);
-      background: var(--surface-alt);
-      color: var(--text);
-      transition: all 0.15s;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
       gap: 0.35rem;
+      background: var(--surface);
+      padding: 0.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
     }
 
-    .btn:hover:not(:disabled) {
-      border-color: var(--info);
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
       color: var(--text-strong);
     }
 
-    .btn.primary {
-      background: var(--accent);
-      color: #052e16;
-      border-color: var(--accent);
-    }
-
-    .btn.primary:hover:not(:disabled) {
-      background: #34d399;
-      color: #052e16;
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .doc-rendered h3 {
+    .tab-btn.active {
+      background: var(--surface-soft);
       color: var(--text-strong);
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
     }
 
-    .doc-rendered h4 {
-      color: var(--accent);
-      font-family: var(--mono);
-      font-size: 0.9rem;
-      margin: 1.1rem 0 0.4rem;
-    }
-
-    .doc-rendered p {
-      margin-bottom: 0.6rem;
-      font-size: 0.92rem;
-    }
-
-    .doc-rendered ul {
-      margin: 0.4rem 0 0.8rem 1.35rem;
-      font-size: 0.9rem;
-    }
-
-    .doc-rendered li {
-      margin-bottom: 0.3rem;
-    }
-
-    .doc-raw {
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-size: 0.84rem;
-      line-height: 1.55;
-      color: var(--text);
-      max-height: 460px;
-      overflow-y: auto;
-    }
-
-    /* ISAak L0 Console */
-    .status-badge {
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 0.75rem;
+      gap: 0.4rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      border: 1px solid transparent;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
     }
 
-    .status-badge.online {
+    .status-pill.online {
       background: var(--accent-soft);
       color: var(--accent);
-      border-color: var(--accent-border);
+      border-color: rgba(16, 185, 129, 0.3);
     }
 
-    .status-badge.offline {
+    .status-pill.offline {
       background: var(--warn-soft);
       color: var(--warn);
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-
-    .status-badge.checking {
-      background: var(--info-soft);
-      color: var(--info);
-      border-color: rgba(56, 189, 248, 0.35);
+      border-color: rgba(245, 158, 11, 0.3);
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: currentColor;
     }
 
-    .notice-box {
-      padding: 0.75rem 1rem;
-      margin-bottom: 1rem;
-      background: var(--bg);
-      border-left: 3px solid var(--info);
-      border-radius: 6px;
-      font-size: 0.85rem;
+    /* Container principal */
+    .main {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       ABA 1: ASSISTENTE ISAAK L0 (TELA PRINCIPAL LIMPA)
+       ========================================================= */
+    .intro-clean {
+      text-align: center;
+      max-width: 680px;
+      margin: 0.5rem auto 2rem;
+    }
+
+    .intro-clean h1 {
+      font-size: clamp(1.65rem, 3.5vw, 2.2rem);
+      color: var(--text-strong);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+
+    .intro-clean p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .chat-box {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .chat-messages {
+      padding: 1.5rem;
+      min-height: 240px;
+      max-height: 440px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 0.85rem 1.05rem;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       color: var(--text);
     }
 
-    .chips-row {
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--text-strong);
+    }
+
+    .msg.error {
+      align-self: flex-start;
+      background: var(--danger-soft);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      color: var(--danger);
+    }
+
+    .msg-author {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .msg.user .msg-author {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .offline-banner {
+      display: none;
+      padding: 0.75rem 1.25rem;
+      background: var(--warn-soft);
+      border-top: 1px solid rgba(245, 158, 11, 0.25);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+      color: var(--warn);
+      font-size: 0.85rem;
+    }
+
+    .offline-banner.visible {
+      display: block;
+    }
+
+    .suggestions {
+      padding: 0.75rem 1.25rem 0;
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      margin-bottom: 0.85rem;
+      border-top: 1px solid var(--border);
     }
 
     .chip {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border-hover);
-      border-radius: 6px;
-      padding: 0.38rem 0.7rem;
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      color: var(--muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
       font-size: 0.8rem;
       cursor: pointer;
       transition: all 0.15s;
     }
 
     .chip:hover:not(:disabled) {
-      border-color: var(--info);
       color: var(--text-strong);
+      border-color: var(--accent);
     }
 
     .chip:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
-    .isaak-textarea {
-      width: 100%;
-      min-height: 92px;
-      padding: 0.85rem;
-      background: var(--bg);
-      color: var(--text-strong);
-      border: 1px solid var(--border-hover);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      resize: vertical;
-      margin-bottom: 0.65rem;
+    .chat-input-area {
+      padding: 0.9rem 1.25rem 1.15rem;
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-end;
     }
 
-    .isaak-textarea:focus {
+    .chat-textarea {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      resize: none;
+      min-height: 46px;
+      max-height: 130px;
+    }
+
+    .chat-textarea:focus {
       outline: none;
       border-color: var(--accent);
     }
 
-    .isaak-textarea:disabled {
-      opacity: 0.6;
+    .chat-textarea:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .form-footer {
+    .send-btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 0.72rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .send-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .send-btn:disabled {
+      background: var(--border);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .pillars-strip {
+      max-width: 780px;
+      margin: 1.75rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .pillar strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-strong);
+      margin-bottom: 0.2rem;
+    }
+
+    .pillar span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       ABA 2: BIBLIOTECA (LEITOR EM 2 COLUNAS)
+       ========================================================= */
+    .library-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .library-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 0.55rem 0.8rem;
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 0.88rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+
+    .doc-item {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .doc-item:hover {
+      background: var(--surface-soft);
+    }
+
+    .doc-item.active {
+      background: var(--accent-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .doc-item small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+
+    .doc-item span {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-strong);
+    }
+
+    .reader-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .reader-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.6rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.15rem;
     }
 
-    .char-counter {
+    .reader-path {
       font-family: var(--mono);
       font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .output-box {
-      margin-top: 1.1rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
-      display: none;
+    .btn-sm {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-light);
+      color: var(--text);
+      padding: 0.38rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
     }
 
-    .output-box.visible {
-      display: block;
+    .btn-sm:hover {
+      border-color: var(--accent);
+      color: var(--text-strong);
     }
 
-    .output-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--mono);
-      font-size: 0.75rem;
+    .reader-body h3 {
+      font-size: 1.25rem;
+      color: var(--text-strong);
+      margin-bottom: 0.6rem;
+    }
+
+    .reader-body h4 {
+      font-size: 0.95rem;
       color: var(--accent);
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 0.65rem;
+      margin: 1.2rem 0 0.45rem;
     }
 
-    .output-content {
-      white-space: pre-wrap;
-      word-break: break-word;
+    .reader-body p {
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+    }
+
+    .reader-body ul {
+      margin: 0.4rem 0 0.9rem 1.35rem;
       font-size: 0.92rem;
-      line-height: 1.6;
+    }
+
+    .reader-body li {
+      margin-bottom: 0.35rem;
+    }
+
+    .raw-pre {
+      white-space: pre-wrap;
+      font-family: var(--mono);
+      font-size: 0.84rem;
       color: var(--text);
     }
 
-    .output-content.error {
-      color: var(--danger);
+    /* =========================================================
+       ABA 3: ARQUITETURA & AUDITORIA (ORGANIZADA EM CARTÕES)
+       ========================================================= */
+    .audit-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      margin-bottom: 1.5rem;
     }
 
-    /* Simulador PROMETHEUS */
-    .sim-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-bottom: 1rem;
+    .audit-block h2 {
+      font-size: 1.15rem;
+      color: var(--text-strong);
+      margin-bottom: 0.3rem;
     }
 
-    .sim-steps {
+    .audit-block p.desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .layers-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 0.65rem;
-      margin-bottom: 1rem;
     }
 
-    .sim-step {
+    .layer-item {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.8rem;
+      padding: 0.75rem 0.9rem;
     }
 
-    .sim-step.pass {
-      border-color: var(--accent-border);
-    }
-
-    .sim-step.block {
-      border-color: rgba(248, 113, 113, 0.45);
-      background: var(--danger-soft);
-    }
-
-    .sim-step.hold {
-      border-color: rgba(245, 158, 11, 0.45);
-      background: var(--warn-soft);
-    }
-
-    .sim-step .step-tag {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 0.25rem;
-    }
-
-    .sim-step strong {
+    .layer-item strong {
       display: block;
       font-size: 0.86rem;
-      color: var(--text-strong);
-      margin-bottom: 0.25rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
     }
 
-    .sim-step span.step-state {
-      font-family: var(--mono);
-      font-size: 0.75rem;
+    .layer-item span {
+      font-size: 0.82rem;
+      color: var(--text);
     }
 
-    /* Tabelas e ADRs */
     .table-wrap {
       overflow-x: auto;
-      margin-bottom: 1.5rem;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
     th, td {
       text-align: left;
-      padding: 0.7rem 0.85rem;
+      padding: 0.65rem 0.8rem;
       border-bottom: 1px solid var(--border);
     }
 
     th {
-      background: var(--surface-alt);
-      color: var(--text-strong);
-      font-family: var(--mono);
+      color: var(--muted);
       font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .state-tag {
+    .badge-state {
       display: inline-block;
       padding: 0.18rem 0.55rem;
-      border-radius: 4px;
+      border-radius: 6px;
       font-family: var(--mono);
-      font-size: 0.73rem;
-      font-weight: 600;
-      background: var(--surface-alt);
-      border: 1px solid var(--border-hover);
+      font-size: 0.74rem;
+      background: var(--surface-soft);
       color: var(--info);
+      border: 1px solid var(--border-light);
     }
 
-    .adr-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    .tool-row {
+      display: flex;
+      flex-wrap: wrap;
       gap: 0.65rem;
-      margin-top: 0.85rem;
+      margin-bottom: 0.9rem;
     }
 
-    .adr-card {
+    .tool-result {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.8rem 0.95rem;
-    }
-
-    .adr-card strong {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    .adr-card p {
-      font-size: 0.85rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.86rem;
       color: var(--text);
     }
 
-    /* Verificador SHA-256 */
-    .hash-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1rem;
+    .tool-result.ok {
+      border-left: 3px solid var(--accent);
     }
 
-    .hash-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
+    .tool-result.fail {
+      border-left: 3px solid var(--danger);
     }
 
-    .hash-card h3 {
-      font-size: 0.95rem;
-      color: var(--text-strong);
-      margin-bottom: 0.5rem;
-    }
-
-    .hash-result {
-      margin-top: 0.75rem;
-      padding: 0.65rem 0.8rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      word-break: break-all;
-      color: var(--accent);
-    }
-
-    footer {
+    .footer {
       border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      margin-top: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      font-size: 0.84rem;
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
-    footer a {
+    .footer a {
       color: var(--info);
       text-decoration: none;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
+      margin: 0 0.4rem;
     }
   </style>
 </head>
 <body>
 
-  <nav class="topbar" aria-label="Navegação principal">
-    <div class="topbar-inner">
-      <a href="#topo" class="brand">
+  <!-- BARRA SUPERIOR SIMPLIFICADA -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
         <span class="brand-dot"></span>
         <span>BUNKER_CORE™</span>
-      </a>
-      <div class="nav-links">
-        <a href="#hierarquia">Camadas 0–8</a>
-        <a href="#explorador">Constituição (000–011)</a>
-        <a href="#isaak-l0-console">ISAak™ L0</a>
-        <a href="#prometheus-sim">Simulador Gate-004</a>
-        <a href="#auditoria">Auditoria &amp; ADRs</a>
-        <a href="#verificador-sha256">SHA-256 Offline</a>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Seções do portal">
+        <button type="button" class="tab-btn active" data-tab="view-chat">Assistente ISAak™</button>
+        <button type="button" class="tab-btn" data-tab="view-docs">Biblioteca (000–011)</button>
+        <button type="button" class="tab-btn" data-tab="view-audit">Arquitetura &amp; Auditoria</button>
+      </nav>
+
+      <div id="edge-pill" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="edge-pill-text">Verificando...</span>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main id="topo" class="container">
+  <main class="main">
 
-    <!-- CABEÇALHO INSTITUCIONAL -->
-    <header class="hero">
-      <div class="hero-badges">
-        <span class="pill accent">OFFLINE-FIRST • ADR-001</span>
-        <span class="pill info">FUNDAÇÃO L0 • BUNKER-000 A BUNKER-011</span>
-        <span class="pill">ZERO DEPENDÊNCIAS EXTERNAS</span>
-      </div>
-      <h1>BUNKER_CORE™</h1>
-      <p class="lead">
-        Infraestrutura Cognitiva, Energética e Tecnológica Permanente — concebida para preservar conhecimento humano,
-        sustentar inteligência artificial local, integrar energia e produção agrícola e garantir continuidade operacional
-        e geracional independentemente de plataformas externas.
-      </p>
-      <div class="hero-principles">
-        <div class="principle-card">
-          <strong>01 · PRESERVAÇÃO</strong>
-          <span>Ativos críticos protegidos pela Regra 3-2-1+ e manifestos criptográficos SHA-256 (BUNKER-009).</span>
-        </div>
-        <div class="principle-card">
-          <strong>02 · AUTONOMIA</strong>
-          <span>Operação íntegra sem internet ou nuvem; serviços web atuam estritamente como camada opcional.</span>
-        </div>
-        <div class="principle-card">
-          <strong>03 · EVOLUÇÃO ADITIVA</strong>
-          <span>Capacidades acumuladas sem destruição histórica ou regressão documental (BUNKER-000 Art. V / BUNKER-010).</span>
-        </div>
-        <div class="principle-card">
-          <strong>04 · AUTORIDADE HUMANA</strong>
-          <span>O operador humano detém a decisão final; mutações estruturais exigem Human Gate (ADR-002 / ADR-008).</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- 1. HIERARQUIA CONSTITUCIONAL DE DEPENDÊNCIAS -->
-    <section id="hierarquia" class="panel" aria-labelledby="hierarquia-title">
-      <div class="section-head">
-        <div>
-          <h2 id="hierarquia-title">Hierarquia Constitucional de Dependências (Camadas 0 a 8)</h2>
-          <p>BUNKER-000 (Artigo XI) &amp; BUNKER-002 — Nenhuma camada superior é autônoma se a camada inferior não puder sustentá-la.</p>
-        </div>
-        <span class="pill">9 CAMADAS ARQUITETURAIS</span>
+    <!-- =========================================================
+         ABA 1: ASSISTENTE ISAAK L0 (TELA LIMPA E DIRETA)
+         ========================================================= -->
+    <section id="view-chat" class="view active">
+      <div class="intro-clean">
+        <h1>Infraestrutura Permanente de Conhecimento</h1>
+        <p>
+          Sistema offline-first projetado para preservar conhecimento, sustentar IA local e operar com autonomia.
+          Converse abaixo com o <strong>ISAak™ L0</strong> sobre a Constituição e a arquitetura do projeto.
+        </p>
       </div>
 
-      <div id="layers-chain" class="layers-chain" role="tablist" aria-label="Camadas arquiteturais"></div>
-
-      <div id="layer-detail" class="layer-detail-box" role="region" aria-live="polite">
-        <div>
-          <h3 id="layer-detail-title">Camada 0 — Existência</h3>
-          <p id="layer-detail-desc">Questão arquitetural: Quem e o que o sistema deve proteger? Base absoluta da continuidade humana e material.</p>
-        </div>
-        <span id="layer-detail-domain" class="pill accent">Domínio: 100 Survival</span>
-      </div>
-    </section>
-
-    <!-- 2. EXPLORADOR CONSTITUCIONAL L0 -->
-    <section id="explorador" class="panel" aria-labelledby="explorador-title">
-      <div class="section-head">
-        <div>
-          <h2 id="explorador-title">Explorador Constitucional L0 (BUNKER-000 a BUNKER-011)</h2>
-          <p>Os 12 documentos fundacionais canônicos embutidos localmente para leitura e pesquisa instantânea mesmo via <code>file://</code>.</p>
-        </div>
-        <span id="explorer-count" class="pill accent">12 / 12 DOCUMENTOS</span>
-      </div>
-
-      <div class="explorer-toolbar">
-        <input
-          type="search"
-          id="doc-search"
-          class="search-input"
-          placeholder="Pesquisar por termo, artigo ou princípio (ex.: LiFePO4, Regra 3-2-1+, TIER 1, CODEX_OFFLINE, Água)..."
-          aria-label="Pesquisar nos documentos fundacionais"
-        />
-      </div>
-
-      <div id="doc-grid" class="doc-grid" role="list"></div>
-
-      <div class="doc-viewer">
-        <div class="doc-viewer-bar">
-          <span id="viewer-file-label" class="doc-viewer-title">docs/foundation/BUNKER-000_CONSTITUICAO.md</span>
-          <div class="btn-group">
-            <button type="button" id="toggle-raw-btn" class="btn">Ver Markdown Bruto</button>
-            <button type="button" id="copy-doc-btn" class="btn">Copiar Texto</button>
-            <a id="download-md-link" class="btn" href="docs/foundation/BUNKER-000_CONSTITUICAO.md" target="_blank" rel="noopener">Abrir .md</a>
+      <div class="chat-box">
+        <div id="chat-messages" class="chat-messages" aria-live="polite">
+          <div class="msg assistant">
+            <span class="msg-author">ISAak™ L0</span>
+            Olá. Sou o núcleo cognitivo público do BUNKER_CORE™ (modo somente leitura). Pode perguntar sobre a Constituição (BUNKER-000 a BUNKER-011), preservação de dados, energia ou governança.
           </div>
         </div>
-        <div id="doc-rendered" class="doc-rendered"></div>
-        <pre id="doc-raw" class="doc-raw" style="display:none;"></pre>
+
+        <div id="offline-banner" class="offline-banner">
+          Modo offline ativo: a consulta remota ao ISAak™ está pausada, mas toda a Biblioteca Constitucional (aba ao lado) funciona normalmente sem internet.
+        </div>
+
+        <div class="suggestions">
+          <button type="button" class="chip" data-q="Qual é a hierarquia de dependências definida na Constituição do BUNKER_CORE?">Hierarquia de dependências</button>
+          <button type="button" class="chip" data-q="Como funciona a Regra 3-2-1+ de preservação no BUNKER-009?">Regra 3-2-1+ de preservação</button>
+          <button type="button" class="chip" data-q="Qual é a diferença entre CODEX_OFFLINE e PROMETHEUS?">CODEX_OFFLINE vs PROMETHEUS</button>
+        </div>
+
+        <form id="chat-form" class="chat-input-area">
+          <textarea
+            id="chat-input"
+            class="chat-textarea"
+            rows="1"
+            maxlength="1500"
+            placeholder="Escreva sua pergunta sobre o BUNKER_CORE..."
+            aria-label="Pergunta para o ISAak L0"
+          ></textarea>
+          <button type="submit" id="chat-send" class="send-btn">Enviar</button>
+        </form>
+      </div>
+
+      <div class="pillars-strip">
+        <div class="pillar">
+          <strong>Offline-First</strong>
+          <span>Funciona sem internet ou nuvem; serviços online são opcionais.</span>
+        </div>
+        <div class="pillar">
+          <strong>Preservação 3-2-1+</strong>
+          <span>Ativos críticos protegidos por cópias independentes e SHA-256.</span>
+        </div>
+        <div class="pillar">
+          <strong>Evolução Aditiva</strong>
+          <span>Novas capacidades somam sem apagar histórico ou documentos.</span>
+        </div>
+        <div class="pillar">
+          <strong>Controle Humano</strong>
+          <span>Ações críticas exigem validação explícita do operador.</span>
+        </div>
       </div>
     </section>
 
-    <!-- 3. ISAak™ L0 — CONSULTA COGNITIVA PÚBLICA -->
-    <section id="isaak-l0-console" class="panel" aria-labelledby="isaak-l0-title">
-      <div class="section-head">
-        <div>
-          <h2 id="isaak-l0-title">ISAak™ L0 — Consulta Cognitiva Pública</h2>
-          <p>Núcleo Cognitivo Institucional (Nível L0 · Somente Leitura · Base BUNKER-000 a BUNKER-011 &amp; ADR-001 a ADR-015).</p>
-        </div>
-        <span id="isaak-l0-status" class="status-badge checking" role="status" aria-live="polite">
-          <span class="status-dot"></span>
-          <span id="isaak-l0-status-text">VERIFICANDO CAMADA EDGE...</span>
-        </span>
-      </div>
+    <!-- =========================================================
+         ABA 2: BIBLIOTECA CONSTITUCIONAL (000 A 011)
+         ========================================================= -->
+    <section id="view-docs" class="view">
+      <div class="library-layout">
+        <aside class="sidebar">
+          <input
+            type="search"
+            id="doc-search"
+            class="search-box"
+            placeholder="Buscar nos 12 documentos..."
+            aria-label="Buscar documento"
+          />
+          <div id="doc-list" class="doc-list"></div>
+        </aside>
 
-      <div id="isaak-l0-notice" class="notice-box">
-        <strong>Arquitetura Offline-First (ADR-001):</strong> Este painel conecta-se opcionalmente ao agente público <code>/agents/isaak-l0/default</code> quando há ligação à internet. Sem rede ou aberto localmente via <code>file://</code>, a consulta remota é suspensa automaticamente e toda a documentação fundacional permanece acessível offline no portal.
-      </div>
-
-      <div class="chips-row" aria-label="Perguntas sugeridas">
-        <button type="button" class="chip" data-prompt="Qual é a hierarquia de dependências definida na Constituição do BUNKER_CORE?">Hierarquia de dependências</button>
-        <button type="button" class="chip" data-prompt="Como funciona o protocolo de preservação e a Regra 3-2-1+ no BUNKER-009?">Regra 3-2-1+ (Preservação)</button>
-        <button type="button" class="chip" data-prompt="Qual é a diferença entre CODEX_OFFLINE e PROMETHEUS na arquitetura?">CODEX_OFFLINE vs PROMETHEUS</button>
-        <button type="button" class="chip" data-prompt="Quais são os limites de autoridade humana e o papel do Human Gate (ADR-002 e ADR-008)?">Governança e Human Gate</button>
-      </div>
-
-      <form id="isaak-l0-form">
-        <textarea
-          id="isaak-l0-input"
-          class="isaak-textarea"
-          maxlength="1500"
-          placeholder="Faça uma pergunta sobre a Constituição (BUNKER-000 a BUNKER-011) ou sobre as decisões arquiteturais públicas (ADR-001 a ADR-015)..."
-          aria-label="Pergunta para o ISAak L0"
-        ></textarea>
-
-        <div class="form-footer">
-          <span id="isaak-l0-counter" class="char-counter">0 / 1500 caracteres</span>
-          <div class="btn-group">
-            <button type="button" id="isaak-l0-clear" class="btn">Limpar</button>
-            <button type="submit" id="isaak-l0-submit" class="btn primary">Consultar ISAak™ L0</button>
+        <article class="reader-card">
+          <div class="reader-top">
+            <span id="reader-path" class="reader-path">docs/foundation/BUNKER-000_CONSTITUICAO.md</span>
+            <div style="display:flex; gap:0.45rem;">
+              <button type="button" id="btn-raw" class="btn-sm">Texto Bruto</button>
+              <button type="button" id="btn-copy-doc" class="btn-sm">Copiar</button>
+              <a id="btn-open-md" class="btn-sm" href="docs/foundation/BUNKER-000_CONSTITUICAO.md" target="_blank" rel="noopener">Abrir .md</a>
+            </div>
           </div>
-        </div>
-      </form>
-
-      <div id="isaak-l0-output-wrap" class="output-box" aria-live="polite">
-        <div class="output-meta">
-          <span id="isaak-l0-meta-label">ISAak™ L0 · ONLINE_OPTIONAL_READ_ONLY</span>
-          <button type="button" id="isaak-l0-copy" class="btn" style="padding: 0.25rem 0.6rem; font-size: 0.75rem;">Copiar resposta</button>
-        </div>
-        <pre id="isaak-l0-output-text" class="output-content"></pre>
+          <div id="reader-body" class="reader-body"></div>
+          <pre id="reader-raw" class="raw-pre" style="display:none;"></pre>
+        </article>
       </div>
     </section>
 
-    <!-- 4. SIMULADOR INTERATIVO DO PIPELINE PROMETHEUS (GATE-004) -->
-    <section id="prometheus-sim" class="panel" aria-labelledby="sim-title">
-      <div class="section-head">
-        <div>
-          <h2 id="sim-title">Simulador Interativo do Pipeline PROMETHEUS (Nível L0 · Gate-004)</h2>
-          <p>Demonstração estática (100% no navegador, sem shell web) da validação semântica fail-closed antes do Human Gate (ADR-007 / ADR-008).</p>
+    <!-- =========================================================
+         ABA 3: ARQUITETURA, AUDITORIA E FERRAMENTAS
+         ========================================================= -->
+    <section id="view-audit" class="view">
+      <!-- 1. Camadas 0 a 8 -->
+      <div class="audit-block">
+        <h2>Hierarquia das 9 Camadas (BUNKER-000 Artigo XI)</h2>
+        <p class="desc">Nenhuma camada superior é autônoma se a camada inferior não puder sustentá-la.</p>
+        <div id="layers-grid" class="layers-list"></div>
+      </div>
+
+      <!-- 2. Estado Auditado -->
+      <div class="audit-block">
+        <h2>Estado Atual do Ecossistema (BUNKER-AUDIT-ARCH-001)</h2>
+        <p class="desc">Classificação transparente baseada em evidência operacional verificável (ADR-010).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>Estado</th>
+                <th>Resumo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Constituição &amp; Frameworks (000–011)</td>
+                <td><span class="badge-state">CONSOLIDADA</span></td>
+                <td>Base normativa e protocolos de preservação documentados.</td>
+              </tr>
+              <tr>
+                <td>Storage Persistente (BUNKER_CORE)</td>
+                <td><span class="badge-state">ATIVO / PARCIAL</span></td>
+                <td>Descoberta por identidade de volume e zonas read-only/writable.</td>
+              </tr>
+              <tr>
+                <td>Inferência Local (llama.cpp / GGUF)</td>
+                <td><span class="badge-state">COMPROVADO</span></td>
+                <td>Modelos locais rodando offline via endpoints loopback.</td>
+              </tr>
+              <tr>
+                <td>PROMETHEUS (Engineering &amp; Interactive)</td>
+                <td><span class="badge-state">ATIVO / PARCIAL</span></td>
+                <td>SQLite WAL, texto, TTS e contenção de caminhos sob Human Gate.</td>
+              </tr>
+              <tr>
+                <td>ISAak™ L0 (Portal Público Edge)</td>
+                <td><span class="badge-state">ONLINE_OPTIONAL</span></td>
+                <td>Consulta pública somente leitura, isolada do NODE local.</td>
+              </tr>
+              <tr>
+                <td>BUNKER_AGRO / FARM OPS</td>
+                <td><span class="badge-state">DOMÍNIO ATIVO</span></td>
+                <td>Gestão rural e telemetria offline-first em implantação.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <span class="pill info">FAIL-CLOSED SANDBOX</span>
       </div>
 
-      <div class="chips-row">
-        <button type="button" class="chip sim-preset" data-target="hello.txt">Cenário A: Caminho relativo válido (hello.txt)</button>
-        <button type="button" class="chip sim-preset" data-target="isolated/PROJECTS/BUNKER_LAB/MISSIONS/MIS-20261030-05A6011C/hello.txt">Cenário B: Prefixo redundante (Gate-004)</button>
-        <button type="button" class="chip sim-preset" data-target="../config/secrets.env">Cenário C: Path traversal (..)</button>
-        <button type="button" class="chip sim-preset" data-target="/etc/passwd">Cenário D: Caminho absoluto (/etc/passwd)</button>
-      </div>
-
-      <div class="sim-controls">
-        <input
-          type="text"
-          id="sim-target-input"
-          class="search-input"
-          value="hello.txt"
-          aria-label="Caminho alvo proposto pelo Planner"
-          placeholder="Digite um caminho relativo proposto pelo Planner..."
-        />
-        <button type="button" id="sim-run-btn" class="btn primary">Executar Validação Gate-004</button>
-      </div>
-
-      <div id="sim-steps" class="sim-steps"></div>
-      <div id="sim-log" class="notice-box" style="margin-bottom:0;"></div>
-    </section>
-
-    <!-- 5. MATRIZ DE TRANSPARÊNCIA ARQUITETURAL & ADRs -->
-    <section id="auditoria" class="panel" aria-labelledby="auditoria-title">
-      <div class="section-head">
-        <div>
-          <h2 id="auditoria-title">Matriz de Estado Auditado (BUNKER-AUDIT-ARCH-001) &amp; ADRs Públicas</h2>
-          <p>Regra de Verdade (ACHADO A-001 / ADR-010): evidência operacional prevalece sobre declaração histórica; nenhuma capacidade é declarada globalmente sem verificação.</p>
+      <!-- 3. Simulador Gate-004 -->
+      <div class="audit-block">
+        <h2>Teste Rápido de Segurança de Caminhos (PROMETHEUS Gate-004)</h2>
+        <p class="desc">Simula no navegador como o sistema bloqueia caminhos inválidos antes da aprovação humana.</p>
+        <div class="tool-row">
+          <button type="button" class="btn-sm sim-ex" data-val="hello.txt">Testar válido (hello.txt)</button>
+          <button type="button" class="btn-sm sim-ex" data-val="isolated/PROJECTS/BUNKER_LAB/hello.txt">Testar prefixo redundante</button>
+          <button type="button" class="btn-sm sim-ex" data-val="../secrets.env">Testar path traversal (..)</button>
         </div>
-        <span class="pill">ADR-001 A ADR-015</span>
+        <div class="tool-row">
+          <input type="text" id="sim-input" class="search-box" style="margin:0; flex:1;" value="hello.txt" aria-label="Caminho de teste" />
+          <button type="button" id="sim-btn" class="send-btn" style="padding:0.55rem 1rem;">Validar</button>
+        </div>
+        <div id="sim-out" class="tool-result ok"></div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Domínio / Componente</th>
-              <th>Classificação Auditada</th>
-              <th>Escopo Validado</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Constituição &amp; Governança (BUNKER-000 a 011)</td>
-              <td><span class="state-tag">CONSOLIDADA</span></td>
-              <td>Fundação normativa, leis de evolução acumulativa e protocolos de preservação.</td>
-            </tr>
-            <tr>
-              <td>Storage Fabric Persistente (BUNKER_CORE)</td>
-              <td><span class="state-tag">ATIVO / PARCIAL</span></td>
-              <td>Descoberta dinâmica por identidade de volume e contrato de zonas read-only/writable.</td>
-            </tr>
-            <tr>
-              <td>Inferência Local &amp; AI_HUB (llama.cpp / GGUF)</td>
-              <td><span class="state-tag">COMPROVADO</span></td>
-              <td>Execução offline de modelos quantizados locais via endpoints loopback.</td>
-            </tr>
-            <tr>
-              <td>PROMETHEUS (Engineering &amp; Interactive)</td>
-              <td><span class="state-tag">ATIVO / PARCIAL</span></td>
-              <td>Persistência SQLite WAL, texto, TTS e contratos de sandbox sob Human Gate.</td>
-            </tr>
-            <tr>
-              <td>ISAak™ L0 (Camada Pública Edge Read-Only)</td>
-              <td><span class="state-tag">ONLINE_OPTIONAL</span></td>
-              <td>Consulta pública somente leitura sobre BUNKER-000 a 011, isolada do NODE.</td>
-            </tr>
-            <tr>
-              <td>Knowledge System / RAG Vetorial Integrado</td>
-              <td><span class="state-tag">PLANEJADO / PARCIAL</span></td>
-              <td>Taxonomia e escala TIER 1–6 consolidadas; indexação vetorial unificada em implantação.</td>
-            </tr>
-            <tr>
-              <td>BUNKER_AGRO / FARM OPS</td>
-              <td><span class="state-tag">DOMÍNIO ATIVO</span></td>
-              <td>Infraestrutura energética, telemetria climática e gestão rural offline-first em implantação.</td>
-            </tr>
-            <tr>
-              <td>BUNKER_QUANTUM</td>
-              <td><span class="state-tag">PESQUISA ATIVA</span></td>
-              <td>Simulação local isolada em laboratório, fora do caminho crítico offline (ADR-013).</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <input
-        type="search"
-        id="adr-search"
-        class="search-input"
-        style="width:100%;"
-        placeholder="Filtrar decisões arquiteturais (ex.: ADR-001, Human Gate, SHA-256, SANITIZAÇÃO, offline)..."
-        aria-label="Filtrar ADRs"
-      />
-      <div id="adr-grid" class="adr-grid"></div>
-    </section>
-
-    <!-- 6. VERIFICADOR OFFLINE DE INTEGRIDADE SHA-256 -->
-    <section id="verificador-sha256" class="panel" aria-labelledby="sha-title">
-      <div class="section-head">
-        <div>
-          <h2 id="sha-title">Verificador Offline de Integridade SHA-256 (BUNKER-009)</h2>
-          <p>Implementação nativa em JavaScript puro — funciona 100% localmente no navegador (inclusive via <code>file://</code>) sem enviar arquivos para a rede.</p>
+      <!-- 4. Verificador SHA-256 -->
+      <div class="audit-block" style="margin-bottom:0;">
+        <h2>Verificador de Integridade SHA-256 Offline (BUNKER-009)</h2>
+        <p class="desc">Calcula o hash criptográfico localmente no navegador sem enviar arquivos para a rede.</p>
+        <div class="tool-row" style="align-items:center;">
+          <input type="file" id="sha-file" style="font-size:0.85rem; color:var(--text);" />
+          <button type="button" id="sha-doc-btn" class="btn-sm">Verificar documento aberto na Biblioteca</button>
         </div>
-        <span class="pill accent">PURE-JS FIPS 180-4</span>
-      </div>
-
-      <div class="hash-grid">
-        <div class="hash-card">
-          <h3>1. Verificar Arquivo Local (.md, .json, .zip, .html)</h3>
-          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.75rem;">
-            Selecione qualquer arquivo baixado do repositório para calcular seu digest SHA-256 localmente e comparar com <code>manifests/SHA256SUMS.txt</code>.
-          </p>
-          <input type="file" id="sha-file-input" style="font-size:0.84rem; color:var(--text);" />
-          <div id="sha-file-out" class="hash-result">Aguardando seleção de arquivo...</div>
-        </div>
-
-        <div class="hash-card">
-          <h3>2. Verificar Texto ou Documento Embutido</h3>
-          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.75rem;">
-            Calcule o SHA-256 UTF-8 de qualquer trecho ou confira diretamente o hash do documento atualmente aberto no Explorador Constitucional.
-          </p>
-          <button type="button" id="sha-current-doc-btn" class="btn">Calcular SHA-256 do Documento Ativo</button>
-          <div id="sha-doc-out" class="hash-result">Clique acima para verificar o documento ativo no explorador.</div>
-        </div>
+        <div id="sha-out" class="tool-result" style="font-family:var(--mono); font-size:0.8rem;">Selecione um arquivo ou clique no botão acima.</div>
       </div>
     </section>
-
-    <!-- RODAPÉ -->
-    <footer>
-      <span>Preservar para compreender. Compreender para construir. Construir para evoluir.</span>
-      <div>
-        <a href="manifests/BUNKER_PUBLIC_MANIFEST.json" target="_blank" rel="noopener">BUNKER_PUBLIC_MANIFEST.json</a> ·
-        <a href="manifests/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a> ·
-        <a href="README.md" target="_blank" rel="noopener">README.md</a>
-      </div>
-    </footer>
 
   </main>
+
+  <footer class="footer">
+    <span>Preservar para compreender. Compreender para construir. Construir para evoluir.</span>
+    <div style="margin-top:0.35rem;">
+      <a href="manifests/BUNKER_PUBLIC_MANIFEST.json" target="_blank" rel="noopener">Manifesto JSON</a> ·
+      <a href="manifests/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a> ·
+      <a href="README.md" target="_blank" rel="noopener">README</a>
+    </div>
+  </footer>
 
   <script>
     (function () {
       /* =====================================================================
-         1. DADOS CANÔNICOS EMBUTIDOS (OFFLINE-FIRST · BUNKER-000 A BUNKER-011)
+         NAVEGAÇÃO POR ABAS
+         ===================================================================== */
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const views = document.querySelectorAll(".view");
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const targetId = btn.getAttribute("data-tab");
+          tabBtns.forEach(function (b) { b.classList.remove("active"); });
+          views.forEach(function (v) { v.classList.remove("active"); });
+          btn.classList.add("active");
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) targetEl.classList.add("active");
+        });
+      });
+
+      /* =====================================================================
+         BASE CANÔNICA (BUNKER-000 A BUNKER-011)
          ===================================================================== */
       const LAYERS = [
-        { id: 0, name: "Existência", domain: "100 Survival", question: "Quem e o que o sistema deve proteger? Base absoluta da continuidade humana e material." },
-        { id: 1, name: "Recursos Naturais", domain: "200 Production", question: "Quais recursos materiais (água, solo, sementes, insumos) permitem continuidade física?" },
-        { id: 2, name: "Energia", domain: "300 Energy", question: "Como a infraestrutura permanece alimentada? Lei da Prioridade Energética (BUNKER-006)." },
-        { id: 3, name: "Infraestrutura", domain: "400 Infrastructure", question: "Onde os sistemas físicos, abrigueiros e redes locais isoladas operam?" },
-        { id: 4, name: "Computação", domain: "600 Computing", question: "Quais máquinas (NODE), volumes persistentes (BUNKER_CORE) e runtimes executam o núcleo?" },
-        { id: 5, name: "Conhecimento", domain: "700 Knowledge", question: "O que deve ser armazenado, classificado por TIER (1–6) e recuperado offline?" },
-        { id: 6, name: "Inteligência", domain: "800 Intelligence", question: "Como o conhecimento gera compreensão, RAG e apoio à decisão via ISAak™?" },
-        { id: 7, name: "Automação", domain: "900 Automation", question: "Como decisões transformam-se em ações repetíveis e governadas (CODEX_OFFLINE / PROMETHEUS)?" },
-        { id: 8, name: "Expansão", domain: "1100 Lab / 1200 Gov", question: "Como novas capacidades são incorporadas continuamente sem destruição ou ruptura?" }
+        { id: 0, name: "Existência", desc: "Base absoluta: vida e continuidade humana." },
+        { id: 1, name: "Recursos Naturais", desc: "Água, solo, sementes e insumos físicos." },
+        { id: 2, name: "Energia", desc: "Precedência energética (Solar, LiFePO4, contingência)." },
+        { id: 3, name: "Infraestrutura", desc: "Abrigo físico, redes locais e isolamento." },
+        { id: 4, name: "Computação", desc: "Estação NODE e armazenamento persistente BUNKER_CORE." },
+        { id: 5, name: "Conhecimento", desc: "Acervo classificado por criticidade (TIER 1 a 6)." },
+        { id: 6, name: "Inteligência", desc: "RAG local, modelos offline e núcleo ISAak™." },
+        { id: 7, name: "Automação", desc: "Engenharia governada via CODEX_OFFLINE e PROMETHEUS." },
+        { id: 8, name: "Expansão", desc: "Evolução aditiva contínua sem ruptura histórica." }
       ];
 
       const DOCS = [
@@ -1122,817 +913,383 @@
           code: "BUNKER-000",
           title: "Constituição do BUNKER_CORE™",
           path: "docs/foundation/BUNKER-000_CONSTITUICAO.md",
-          content: `# BUNKER-000 — CONSTITUIÇÃO DO BUNKER_CORE™
-**Documento Constitucional Fundacional**
-
-## PREÂMBULO
-O BUNKER_CORE nasce da necessidade de preservar, organizar, expandir e transmitir conhecimento, inteligência e capacidade operacional independentemente de infraestrutura externa. Seu propósito é garantir continuidade tecnológica, cognitiva, energética e produtiva.
-
-## ARTIGO I — DEFINIÇÃO OFICIAL
-Uma Infraestrutura Cognitiva, Energética e Tecnológica Permanente, organizada para preservar conhecimento, inteligência, memória, autonomia operacional e continuidade civilizacional.
-
-## ARTIGO II — MISSÃO
-Preservar conhecimento humano, garantir autonomia operacional, manter capacidade tecnológica local, reduzir dependências externas, promover aprendizado contínuo e assegurar continuidade em cenários adversos.
-
-## ARTIGO III — VISÃO
-Construir uma infraestrutura capaz de operar independentemente da internet, preservar conhecimento crítico, sustentar IA local e evoluir continuamente sem perda de identidade.
-
-## ARTIGO IV — PRINCÍPIOS FUNDAMENTAIS
-Continuidade, Preservação, Autonomia, Simplicidade Operacional, Modularidade, Resiliência e Utilidade.
-
-## ARTIGO V — LEI DA EVOLUÇÃO
-Nenhuma capacidade existente poderá ser destruída deliberadamente. Toda evolução deve ser aditiva, documentada e transformada em memória e conhecimento reutilizável.
-
-## ARTIGO VI — LEI DA MEMÓRIA
-Toda experiência relevante deverá ser registrada em lições, incidentes, decisões, descobertas e experiências.
-
-## ARTIGO VII — LEI DA PRESERVAÇÃO
-Manter backups, redundância, recuperação de desastres e documentação permanente.
-
-## ARTIGO VIII — LEI DA AUTONOMIA
-Buscar autonomia progressiva em conhecimento, computação, comunicação, energia, produção e automação.
-
-## ARTIGO IX — CONTINUIDADE TECNOLÓGICA
-Níveis operacionais: Normal, Crise, Emergência e Reinício.
-
-## ARTIGO X — DOMÍNIOS FUNDAMENTAIS
-Constitution (000), Survival (100), Production (200), Energy (300), Infrastructure (400), Manufacturing (500), Computing (600), Knowledge (700), Intelligence (800), Automation (900), Preservation (1000), Lab (1100) e Governance (1200).
-
-## ARTIGO XI — HIERARQUIA DAS DEPENDÊNCIAS
-Existência → Recursos Naturais → Energia → Infraestrutura → Computação → Conhecimento → Inteligência → Automação → Expansão.
-
-## ARTIGO XII — GOVERNANÇA CONSTITUCIONAL
-Toda decisão deve preservar conhecimento, aumentar autonomia, reduzir fragilidade e gerar capacidades reutilizáveis.
-
-## ARTIGO XIII — IDENTIDADE PERMANENTE
-Hardware e software podem mudar; missão, propósito e princípios permanecem.
-
-## ARTIGO XIV — DISPOSIÇÕES FINAIS
-O BUNKER_CORE não evolui por versões fechadas do ecossistema, mas por expansão contínua de capacidades.`
+          content: `# BUNKER-000 — CONSTITUIÇÃO DO BUNKER_CORE™\n\n## DEFINIÇÃO OFICIAL\nInfraestrutura Cognitiva, Energética e Tecnológica Permanente, organizada para preservar conhecimento, inteligência, memória, autonomia operacional e continuidade civilizacional.\n\n## PRINCÍPIO TÉCNICO ORIGINÁRIO\nOperação offline-first absoluta. A internet pode ampliar capacidades, mas não pode ser dependência crítica para a sobrevivência do núcleo.\n\n## LEIS CONSTITUCIONAIS\n- **Lei da Evolução (Art. V):** Nenhuma capacidade existente poderá ser destruída deliberadamente; toda evolução é aditiva.\n- **Lei da Memória (Art. VI):** Toda experiência relevante deve ser registrada em lições, incidentes, decisões e descobertas.\n- **Lei da Preservação (Art. VII):** Manter backups, redundância e documentação permanente.\n- **Lei da Autonomia (Art. VIII):** Reduzir dependências externas em conhecimento, computação, energia e produção.\n\n## HIERARQUIA DAS DEPENDÊNCIAS (ARTIGO XI)\nExistência → Recursos Naturais → Energia → Infraestrutura → Computação → Conhecimento → Inteligência → Automação → Expansão.`
         },
         {
           code: "BUNKER-001",
           title: "Manifesto do BUNKER_CORE™",
           path: "docs/foundation/BUNKER-001_MANIFESTO.md",
-          content: `# BUNKER-001 — MANIFESTO DO BUNKER_CORE™
-**Documento Fundacional**
-
-## PREÂMBULO
-O conhecimento humano é um dos ativos mais valiosos já produzidos pela civilização. O BUNKER_CORE nasce como compromisso com a continuidade do conhecimento, da autonomia e da capacidade tecnológica.
-
-## O PROBLEMA E A RESPOSTA
-O mundo moderno tornou-se dependente de internet, cadeias logísticas, plataformas centralizadas e energia abundante, criando fragilidade operacional. O BUNKER_CORE responde com resiliência, operação offline-first e preservação da capacidade de operar, produzir e evoluir.
-
-## O QUE É E O QUE NÃO É
-É uma infraestrutura permanente destinada a preservar conhecimento, expandir capacidades, fortalecer autonomia e sustentar inteligência local. Não é apenas software, aplicação isolada ou coleção estática de arquivos.
-
-## PRINCÍPIOS FILOSÓFICOS
-- **Princípio da Memória:** Nada relevante deve ser perdido. Toda experiência possui valor e deve ser registrada.
-- **Princípio da Autonomia:** Autonomia é a capacidade crescente de operar com menos dependências externas.
-- **Princípio da Evolução:** O sistema evolui por acumulação de capacidades, nunca por destruição de conhecimento.
-- **Princípio da Continuidade:** Expandir quando possível, adaptar quando necessário, preservar quando crítico e reconstruir quando indispensável.
-- **Princípio da Utilidade:** Conhecimento deve gerar capacidade. Capacidade deve gerar autonomia. Autonomia deve gerar continuidade.`
+          content: `# BUNKER-001 — MANIFESTO DO BUNKER_CORE™\n\n## O PROBLEMA E A RESPOSTA\nO mundo moderno tornou-se dependente de internet, cadeias logísticas e plataformas centralizadas. O BUNKER_CORE responde com resiliência, operação offline-first e preservação da capacidade de operar, produzir e evoluir.\n\n## PRINCÍPIOS FILOSÓFICOS\n- **Princípio da Memória:** Nada relevante deve ser perdido.\n- **Princípio da Autonomia:** Operar com cada vez menos dependências externas.\n- **Princípio da Evolução:** Evoluir por acumulação de capacidades, nunca por destruição.\n- **Princípio da Continuidade:** Expandir, adaptar, preservar e reconstruir conforme o cenário.\n- **Princípio da Utilidade:** Conhecimento deve gerar capacidade prática.`
         },
         {
           code: "BUNKER-002",
           title: "Arquitetura Permanente",
           path: "docs/foundation/BUNKER-002_ARQUITETURA_PERMANENTE.md",
-          content: `# BUNKER-002 — ARQUITETURA PERMANENTE DO BUNKER_CORE™
-**Documento Arquitetural Mestre**
-
-## 1. PRINCÍPIO ARQUITETURAL CENTRAL
-O sistema é organizado por dependências fundamentais. Toda capacidade superior depende da estabilidade da camada inferior (Camada 0 Existência até Camada 8 Expansão).
-
-## 2. FLUXOS ARQUITETURAIS FUNDAMENTAIS
-- **Arquitetura Física:** Painéis Solares → Banco de Baterias → Inversor → Núcleo BUNKER_CORE → Rede Local → Dispositivos.
-- **Arquitetura Lógica:** Dados → Conhecimento → Memória → Raciocínio → Decisão → Ação.
-- **Arquitetura Cognitiva:** Knowledge Base → Embeddings → RAG → Modelos Locais → ISAak™ → Operador.
-- **Relação entre Módulos:** Energy → Computing → Knowledge → ISAak™ → CODEX_OFFLINE → Automation → Agro.
-
-## 3. MODOS OPERACIONAIS
-Normal, Crise, Emergência e Reinício.`
+          content: `# BUNKER-002 — ARQUITETURA PERMANENTE\n\n## PRINCÍPIO CENTRAL\nO sistema é organizado em 9 camadas (Camada 0 Existência até Camada 8 Expansão). Nenhuma camada superior é autônoma se a base inferior não puder sustentá-la.\n\n## FLUXOS FUNDAMENTAIS\n- **Arquitetura Física:** Painéis Solares → Banco de Baterias → Inversor → Núcleo BUNKER_CORE → Rede Local.\n- **Arquitetura Lógica:** Dados → Conhecimento → Memória → Raciocínio → Decisão → Ação.\n- **Arquitetura Cognitiva:** Knowledge Base → Embeddings → RAG → Modelos Locais → ISAak™ → Operador.`
         },
         {
           code: "BUNKER-003",
           title: "Governança Permanente",
           path: "docs/foundation/BUNKER-003_GOVERNANCA.md",
-          content: `# BUNKER-003 — GOVERNANÇA DO BUNKER_CORE™
-**Documento Estrutural Permanente**
-
-## ARTIGO III — HIERARQUIA DOCUMENTAL
-BUNKER-000 → BUNKER-001 → BUNKER-002 → BUNKER-003 → Frameworks → Procedimentos → Operação.
-
-## ARTIGO IV — ESTRUTURA DE DECISÃO
-Necessidade → Análise → Proposta → Avaliação → Implementação → Documentação → Memória.
-
-## ARTIGO V — CLASSES DE DECISÃO
-- **Classe A (Constitucional):** Alteração da missão ou princípios fundamentais.
-- **Classe B (Arquitetural):** Nova camada, núcleo ou contrato entre módulos.
-- **Classe C (Operacional):** Mudança em procedimento, serviço ou configuração.
-- **Classe D (Experimental):** Protótipo ou pesquisa ainda não incorporada.
-
-## CONTROLES OBRIGATÓRIOS
-- Registro formal de decisões com problema, análise, alternativas e impactos;
-- Auditoria permanente de integridade, documentação, backups, dependências e capacidades;
-- ISAak™, CODEX_OFFLINE e futuros agentes operam estritamente dentro da arquitetura permanente.`
+          content: `# BUNKER-003 — GOVERNANÇA PERMANENTE\n\n## HIERARQUIA DOCUMENTAL\nBUNKER-000 → BUNKER-001 → BUNKER-002 → BUNKER-003 → Frameworks → Procedimentos → Operação.\n\n## CLASSES DE DECISÃO\n- **Classe A (Constitucional):** Missão e princípios fundamentais.\n- **Classe B (Arquitetural):** Novas camadas ou contratos entre módulos.\n- **Classe C (Operacional):** Ajustes em serviços e configurações.\n- **Classe D (Experimental):** Protótipos isolados em laboratório.`
         },
         {
           code: "BUNKER-004",
           title: "ISAak™ — Núcleo Cognitivo",
           path: "docs/foundation/BUNKER-004_ISAAK.md",
-          content: `# BUNKER-004 — ISAak™
-**Núcleo Cognitivo Permanente do BUNKER_CORE™**
-
-## DEFINIÇÃO E MISSÃO
-Núcleo Cognitivo Permanente responsável pela organização, interpretação, recuperação, análise e utilização do conhecimento preservado, apoiando decisões e coordenando agentes sob autoridade do operador humano.
-
-## POSIÇÃO E PIPELINE COGNITIVO
-- **Posição Arquitetural:** Energia → Computação → Conhecimento → ISAak™ → Automação → Operação.
-- **Pipeline Cognitivo:** Documentos → Indexação → Embeddings → Base Vetorial → RAG → Modelo Local → ISAak™ → Operador.
-
-## MEMÓRIA E AGENTES ESPECIALIZADOS
-- **Memória Permanente:** Lessons, Decisions, Incidents, Discoveries e Experiences.
-- **Agentes Especializados:** AGRO_AGENT, ENERGY_AGENT, KNOWLEDGE_AGENT, CODEX_AGENT e OPERATIONS_AGENT.
-- **Orquestrador Evolutivo:** Observar → Detectar → Analisar → Propor → Executar → Documentar → Aprender.`
+          content: `# BUNKER-004 — ISAak™\n\n## DEFINIÇÃO E PAPEL\nNúcleo Cognitivo Permanente responsável por conectar memória, conhecimento, raciocínio e agentes especializados sob supervisão do operador humano.\n\n## AGENTES ESPECIALIZADOS\nAGRO_AGENT, ENERGY_AGENT, KNOWLEDGE_AGENT, CODEX_AGENT e OPERATIONS_AGENT.`
         },
         {
           code: "BUNKER-005",
           title: "Knowledge System",
           path: "docs/foundation/BUNKER-005_KNOWLEDGE_SYSTEM.md",
-          content: `# BUNKER-005 — KNOWLEDGE SYSTEM
-**Sistema de Conhecimento Permanente do BUNKER_CORE™**
-
-## ESCALA HIERÁRQUICA DE CRITICIDADE (TIERS)
-- **TIER 1 — Vida:** Conhecimento necessário à proteção imediata da vida.
-- **TIER 2 — Sobrevivência:** Água, alimentação, abrigo, segurança e primeiros recursos.
-- **TIER 3 — Infraestrutura:** Sistemas físicos, redes, ferramentas e manutenção básica.
-- **TIER 4 — Energia:** Geração, armazenamento, distribuição e recuperação energética.
-- **TIER 5 — Engenharia:** Computação, fabricação, automação e reconstrução técnica.
-- **TIER 6 — Expansão:** Pesquisa, otimização, novas capacidades e desenvolvimento futuro.
-
-## TAXONOMIA, INDEXAÇÃO E PRESERVAÇÃO
-- **Taxonomia Oficial:** Agriculture, Energy, Engineering, Computing, Medical, Science, Survival, Manufacturing, Operations e History.
-- **Indexação:** Título, Categoria, TIER, Fonte, Data e Palavras-chave.
-- **Preservação Crítica:** Backup Primário, Backup Secundário e Arquivo Histórico.`
+          content: `# BUNKER-005 — KNOWLEDGE SYSTEM\n\n## ESCALA DE CRITICIDADE (TIERS)\n- **TIER 1 — Vida:** Proteção imediata da vida.\n- **TIER 2 — Sobrevivência:** Água, alimentação, abrigo e segurança.\n- **TIER 3 — Infraestrutura:** Sistemas físicos, redes e manutenção.\n- **TIER 4 — Energia:** Geração, armazenamento e contingência.\n- **TIER 5 — Engenharia:** Computação, automação e reconstrução.\n- **TIER 6 — Expansão:** Pesquisa e novas capacidades.`
         },
         {
           code: "BUNKER-006",
           title: "Energy Framework",
           path: "docs/foundation/BUNKER-006_ENERGY_FRAMEWORK.md",
-          content: `# BUNKER-006 — ENERGY FRAMEWORK
-**Estrutura Energética Permanente do BUNKER_CORE™**
-
-## LEI DA PRIORIDADE ENERGÉTICA
-Energia possui precedência operacional sobre computação, conhecimento, inteligência e automação. Toda expansão tecnológica deve ser compatível com a capacidade energética disponível.
-
-## FONTES, ARMAZENAMENTO E CARGAS
-- **Hierarquia de Fontes:** Solar, Hidráulica, Eólica, Biocombustíveis e Combustíveis Fósseis (contingência).
-- **Arquitetura Energética Oficial:** Painéis Solares → MPPT → Banco de Baterias (LiFePO4 prioritário) → Barramento Principal → Inversor → Distribuição → Cargas.
-- **Classificação de Cargas:** Classe A Críticas, Classe B Importantes e Classe C Auxiliares.
-- **Modos Energéticos:** Normal, Conservação, Crise, Emergência e Sobrevivência.`
+          content: `# BUNKER-006 — ENERGY FRAMEWORK\n\n## LEI DA PRIORIDADE ENERGÉTICA\nA energia precede computação, inteligência e automação.\n\n## FONTES E ARMAZENAMENTO\n- **Fontes:** Solar, Hidráulica, Eólica, Biocombustíveis e Fósseis (contingência).\n- **Armazenamento:** Banco de baterias LiFePO4 prioritário.\n- **Modos:** Normal, Conservação, Crise, Emergência e Sobrevivência.`
         },
         {
           code: "BUNKER-007",
           title: "Agro Framework",
           path: "docs/foundation/BUNKER-007_AGRO_FRAMEWORK.md",
-          content: `# BUNKER-007 — AGRO FRAMEWORK
-**Estrutura Agroprodutiva Permanente do BUNKER_CORE™**
-
-## HIERARQUIA E SOBERANIA PRODUTIVA
-- **Hierarquia Agroprodutiva:** Água → Solo → Sementes → Produção → Armazenamento → Distribuição.
-- **Lei da Soberania Produtiva:** Priorizar capacidades que aumentem a produção local de recursos essenciais.
-
-## DOMÍNIOS E AUTOMAÇÃO GOVERNADA
-- **Domínios Agrícolas:** Agriculture, Irrigation, Seeds, Soil, Livestock, Agroforestry, Storage e Processing.
-- **Automação Agrícola:** Integração com telemetria local (ESP32, MQTT, sensores) e apoio agronômico do ISAak™, exigindo limites físicos, intertravamento, estado seguro e confirmação humana para ações críticas.`
+          content: `# BUNKER-007 — AGRO FRAMEWORK\n\n## HIERARQUIA AGROPRODUTIVA\nÁgua → Solo → Sementes → Produção → Armazenamento → Distribuição.\n\n## AUTOMAÇÃO GOVERNADA\nIntegração com sensores locais e apoio agronômico do ISAak™, exigindo limites físicos, intertravamento e confirmação humana para ações críticas.`
         },
         {
           code: "BUNKER-008",
           title: "CODEX_OFFLINE",
           path: "docs/foundation/BUNKER-008_CODEX_OFFLINE.md",
-          content: `# BUNKER-008 — CODEX_OFFLINE
-**Infraestrutura Permanente de Engenharia e Desenvolvimento do BUNKER_CORE™**
-
-## LEIS DE ENGENHARIA E MATERIALIZAÇÃO
-- **Princípio Fundamental:** Procedimento → Script → Sistema → Automação → Capacidade.
-- **Lei da Materialização:** Conhecimento relevante deve ser transformável em ferramenta, software ou automação reproduzível.
-
-## ARQUITETURA FUNCIONAL E AGENTES
-- **Fluxo de Engenharia:** Necessidade → Contexto e Evidências → Especificação → Projeto Técnico → Implementação → Testes → Implantação Controlada → Memória do Projeto.
-- **Componentes Permanentes:** Models, Projects, Automations, Scripts, Templates, APIs, Docs e Tests.
-- **Agentes Especializados:** Python Agent, Linux Agent, Network Agent, Agro Agent e Automation Agent.`
+          content: `# BUNKER-008 — CODEX_OFFLINE\n\n## LEI DA MATERIALIZAÇÃO\nProcedimento → Script → Sistema → Automação → Capacidade.\n\n## FUNÇÃO\nInfraestrutura permanente de engenharia local que transforma conhecimento e decisões em software e automações reproduzíveis.`
         },
         {
           code: "BUNKER-009",
           title: "Preservation Protocol",
           path: "docs/foundation/BUNKER-009_PRESERVATION_PROTOCOL.md",
-          content: `# BUNKER-009 — PRESERVATION PROTOCOL
-**Protocolo Permanente de Preservação do BUNKER_CORE™**
-
-## CLASSES, REGRA 3-2-1+ E INTEGRIDADE
-- **Classes de Preservação:** Classe A Crítica, Classe B Estratégica e Classe C Operacional.
-- **Regra 3-2-1+:** Pelo menos 3 cópias dos ativos críticos, em pelo menos 2 mídias ou sistemas independentes, 1 cópia offline separada do ambiente principal e 1 arquivo histórico permanente.
-- **Integridade:** Verificação periódica por hashes criptográficos SHA-256, manifestos de arquivos e testes reais de restauração.
-- **Modos de Recuperação:** Arquivo, Projeto, Domínio, Sistema e Reconstrução Total.`
+          content: `# BUNKER-009 — PRESERVATION PROTOCOL\n\n## REGRA 3-2-1+\n- Pelo menos **3 cópias** dos ativos críticos;\n- Em pelo menos **2 mídias** ou sistemas independentes;\n- **1 cópia offline** separada do ambiente principal;\n- **1 arquivo histórico** permanente.\n\n## INTEGRIDADE\nVerificação periódica por hashes SHA-256 e testes reais de restauração.`
         },
         {
           code: "BUNKER-010",
           title: "Evolution Law",
           path: "docs/foundation/BUNKER-010_EVOLUTION_LAW.md",
-          content: `# BUNKER-010 — EVOLUTION LAW
-**Lei da Evolução Permanente do BUNKER_CORE™**
-
-## PRINCÍPIOS EVOLUTIVOS
-- **Princípio Fundamental:** Toda evolução deve aumentar capacidades sem destruir capacidades, memória ou acesso histórico existentes.
-- **Rejeição de Versões Fechadas do Ecossistema:** O BUNKER_CORE evolui por capacidades e mutações acumuladas, enquanto componentes técnicos individuais mantêm versionamento, commits, tags e hashes.
-- **Leis Consolidadas:** Lei da Acumulação, Lei da Memória Evolutiva, Lei da Identidade Permanente, Lei da Não Regressão, Lei da Compatibilidade Histórica, Lei da Adaptabilidade e Lei da Reversibilidade Proporcional.`
+          content: `# BUNKER-010 — EVOLUTION LAW\n\n## PRINCÍPIO EVOLUTIVO\nO ecossistema BUNKER_CORE não utiliza versões fechadas do todo: ele evolui por acumulação contínua de capacidades, mantendo versionamento técnico, commits e hashes nos componentes individuais.`
         },
         {
           code: "BUNKER-011",
           title: "Executive Overview",
           path: "docs/foundation/BUNKER-011_EXECUTIVE_OVERVIEW.md",
-          content: `# BUNKER-011 — EXECUTIVE OVERVIEW
-**Visão Estratégica Oficial do BUNKER_CORE™ (Master Edition)**
-
-## SÍNTESE INSTITUCIONAL
-O BUNKER_CORE™ é uma Infraestrutura Cognitiva, Energética e Tecnológica Permanente concebida para preservar conhecimento, sustentar inteligência artificial local, integrar energia e produção agrícola e garantir continuidade operacional e geracional independentemente de plataformas centralizadas.
-
-## VISÃO DE 10 ANOS
-Biblioteca offline massiva classificada por criticidade, IA local especializada, automação rural governada, gestão energética resiliente e continuidade geracional do conhecimento humano.`
+          content: `# BUNKER-011 — EXECUTIVE OVERVIEW\n\n## VISÃO DE 10 ANOS\nBiblioteca offline massiva classificada por criticidade, IA local especializada, automação rural governada, gestão energética resiliente e continuidade geracional do conhecimento humano.`
         }
       ];
 
-      const ADRS = [
-        { id: "ADR-001", text: "BUNKER_CORE permanece estritamente offline-first e modular; serviços online são camadas opcionais." },
-        { id: "ADR-002", text: "O operador humano é a autoridade estratégica final sobre todo o ecossistema." },
-        { id: "ADR-003", text: "CODEX_OFFLINE é a função permanente de engenharia; PROMETHEUS é sua implementação evolutiva." },
-        { id: "ADR-004", text: "Patrimônio histórico é preservado em modo read-only até promoção controlada com hash." },
-        { id: "ADR-005", text: "Volumes persistentes são descobertos por identidade e manifesto, nunca por letra fixa." },
-        { id: "ADR-006", text: "Modelos locais são acessados por gateway ou runtime padronizado." },
-        { id: "ADR-007", text: "Ferramentas são tipadas e allowlisted; não existe shell genérico exposto na Web." },
-        { id: "ADR-008", text: "Ações críticas e mutações estruturais exigem Human Gate explícito." },
-        { id: "ADR-009", text: "Componentes técnicos mantêm versionamento, commits, tags e hashes SHA-256." },
-        { id: "ADR-010", text: "Evidência operacional verificável prevalece sobre declaração histórica." },
-        { id: "ADR-011", text: "Detector de wake word dedicado sem fallback silencioso." },
-        { id: "ADR-012", text: "Sanitização pública obrigatória: áudio bruto, caminhos locais e IPs privados nunca integram artefatos públicos." },
-        { id: "ADR-013", text: "BUNKER_QUANTUM permanece opcional e isolado fora do caminho crítico offline." },
-        { id: "ADR-014", text: "Sincronização de arquivos não substitui backup restaurável (Regra 3-2-1+)." },
-        { id: "ADR-015", text: "Nenhum projeto crítico depende exclusivamente da memória efêmera de conversas." }
-      ];
-
       /* =====================================================================
-         2. RENDERIZAÇÃO DAS CAMADAS 0 A 8
-         ===================================================================== */
-      const layersChain = document.getElementById("layers-chain");
-      const layerDetailTitle = document.getElementById("layer-detail-title");
-      const layerDetailDesc = document.getElementById("layer-detail-desc");
-      const layerDetailDomain = document.getElementById("layer-detail-domain");
-
-      function selectLayer(idx) {
-        const layer = LAYERS[idx];
-        if (!layer) return;
-        document.querySelectorAll(".layer-node").forEach(function (el, i) {
-          el.classList.toggle("active", i === idx);
-        });
-        layerDetailTitle.textContent = "Camada " + layer.id + " — " + layer.name;
-        layerDetailDesc.textContent = layer.question;
-        layerDetailDomain.textContent = "Domínio: " + layer.domain;
-      }
-
-      LAYERS.forEach(function (layer, idx) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "layer-node" + (idx === 0 ? " active" : "");
-        btn.textContent = layer.id + ". " + layer.name;
-        btn.addEventListener("click", function () { selectLayer(idx); });
-        layersChain.appendChild(btn);
-
-        if (idx < LAYERS.length - 1) {
-          const arrow = document.createElement("span");
-          arrow.className = "layer-arrow";
-          arrow.textContent = "→";
-          layersChain.appendChild(arrow);
-        }
-      });
-
-      /* =====================================================================
-         3. EXPLORADOR CONSTITUCIONAL L0
-         ===================================================================== */
-      const docSearch = document.getElementById("doc-search");
-      const docGrid = document.getElementById("doc-grid");
-      const explorerCount = document.getElementById("explorer-count");
-      const viewerFileLabel = document.getElementById("viewer-file-label");
-      const docRendered = document.getElementById("doc-rendered");
-      const docRaw = document.getElementById("doc-raw");
-      const toggleRawBtn = document.getElementById("toggle-raw-btn");
-      const copyDocBtn = document.getElementById("copy-doc-btn");
-      const downloadMdLink = document.getElementById("download-md-link");
-
-      let activeDocIndex = 0;
-      let isRawMode = false;
-
-      function escapeHtml(str) {
-        return str
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;");
-      }
-
-      function renderMarkdownSafe(md) {
-        const lines = md.split("\n");
-        let html = "";
-        let inList = false;
-
-        lines.forEach(function (rawLine) {
-          const line = rawLine.trim();
-          if (!line) {
-            if (inList) {
-              html += "</ul>";
-              inList = false;
-            }
-            return;
-          }
-
-          if (line.startsWith("# ")) {
-            if (inList) { html += "</ul>"; inList = false; }
-            html += "<h3>" + escapeHtml(line.slice(2)) + "</h3>";
-          } else if (line.startsWith("## ")) {
-            if (inList) { html += "</ul>"; inList = false; }
-            html += "<h4>" + escapeHtml(line.slice(3)) + "</h4>";
-          } else if (line.startsWith("- ")) {
-            if (!inList) {
-              html += "<ul>";
-              inList = true;
-            }
-            const itemHtml = escapeHtml(line.slice(2)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-            html += "<li>" + itemHtml + "</li>";
-          } else {
-            if (inList) { html += "</ul>"; inList = false; }
-            const pHtml = escapeHtml(line).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-            html += "<p>" + pHtml + "</p>";
-          }
-        });
-
-        if (inList) html += "</ul>";
-        return html;
-      }
-
-      function showDocument(idx) {
-        activeDocIndex = idx;
-        const doc = DOCS[idx];
-        viewerFileLabel.textContent = doc.path;
-        downloadMdLink.href = doc.path;
-        docRaw.textContent = doc.content;
-        docRendered.innerHTML = renderMarkdownSafe(doc.content);
-
-        document.querySelectorAll(".doc-btn").forEach(function (btn) {
-          btn.classList.toggle("active", Number(btn.getAttribute("data-idx")) === idx);
-        });
-      }
-
-      function renderDocList(filterText) {
-        const q = (filterText || "").trim().toLowerCase();
-        docGrid.innerHTML = "";
-        let matched = 0;
-
-        DOCS.forEach(function (doc, idx) {
-          const haystack = (doc.code + " " + doc.title + " " + doc.content).toLowerCase();
-          if (q && haystack.indexOf(q) === -1) return;
-          matched++;
-
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "doc-btn" + (idx === activeDocIndex ? " active" : "");
-          btn.setAttribute("data-idx", String(idx));
-          btn.innerHTML = '<span class="doc-code">' + escapeHtml(doc.code) + '</span>' +
-                          '<span class="doc-name">' + escapeHtml(doc.title) + '</span>';
-          btn.addEventListener("click", function () { showDocument(idx); });
-          docGrid.appendChild(btn);
-        });
-
-        explorerCount.textContent = matched + " / " + DOCS.length + " DOCUMENTOS";
-      }
-
-      docSearch.addEventListener("input", function () {
-        renderDocList(docSearch.value);
-      });
-
-      toggleRawBtn.addEventListener("click", function () {
-        isRawMode = !isRawMode;
-        docRendered.style.display = isRawMode ? "none" : "block";
-        docRaw.style.display = isRawMode ? "block" : "none";
-        toggleRawBtn.textContent = isRawMode ? "Ver Formatado" : "Ver Markdown Bruto";
-      });
-
-      copyDocBtn.addEventListener("click", function () {
-        const doc = DOCS[activeDocIndex];
-        navigator.clipboard.writeText(doc.content).then(function () {
-          const prev = copyDocBtn.textContent;
-          copyDocBtn.textContent = "Copiado!";
-          setTimeout(function () { copyDocBtn.textContent = prev; }, 1600);
-        });
-      });
-
-      renderDocList("");
-      showDocument(0);
-
-      /* =====================================================================
-         4. ISAak™ L0 — CONSULTA COGNITIVA PÚBLICA (ONLINE_OPTIONAL)
+         CHAT ISAAK L0
          ===================================================================== */
       const ENDPOINT = "/agents/isaak-l0/default";
-      const MAX_CHARS = 1500;
+      const edgePill = document.getElementById("edge-pill");
+      const edgePillText = document.getElementById("edge-pill-text");
+      const offlineBanner = document.getElementById("offline-banner");
+      const chatMessages = document.getElementById("chat-messages");
+      const chatForm = document.getElementById("chat-form");
+      const chatInput = document.getElementById("chat-input");
+      const chatSend = document.getElementById("chat-send");
+      const chips = document.querySelectorAll(".chip");
 
-      const statusBadge = document.getElementById("isaak-l0-status");
-      const statusText = document.getElementById("isaak-l0-status-text");
-      const noticeBox = document.getElementById("isaak-l0-notice");
-      const form = document.getElementById("isaak-l0-form");
-      const input = document.getElementById("isaak-l0-input");
-      const counter = document.getElementById("isaak-l0-counter");
-      const submitBtn = document.getElementById("isaak-l0-submit");
-      const clearBtn = document.getElementById("isaak-l0-clear");
-      const copyBtn = document.getElementById("isaak-l0-copy");
-      const outputWrap = document.getElementById("isaak-l0-output-wrap");
-      const outputMeta = document.getElementById("isaak-l0-meta-label");
-      const outputText = document.getElementById("isaak-l0-output-text");
-      const chips = document.querySelectorAll("#isaak-l0-console .chip");
+      let agentOnline = false;
+      let busy = false;
 
-      let isEdgeAvailable = false;
-      let isRequestRunning = false;
-
-      function setInteractiveState(enabled, modeClass, badgeLabel, noticeHtml) {
-        isEdgeAvailable = enabled;
-        statusBadge.className = "status-badge " + modeClass;
-        statusText.textContent = badgeLabel;
-        if (noticeHtml) {
-          noticeBox.innerHTML = noticeHtml;
-        }
-        input.disabled = !enabled || isRequestRunning;
-        submitBtn.disabled = !enabled || isRequestRunning || !input.value.trim();
-        chips.forEach(function (chip) {
-          chip.disabled = !enabled || isRequestRunning;
-        });
+      function setChatAvailability(online, label) {
+        agentOnline = online;
+        edgePill.className = "status-pill " + (online ? "online" : "offline");
+        edgePillText.textContent = label;
+        offlineBanner.classList.toggle("visible", !online);
+        chatInput.disabled = !online || busy;
+        chatSend.disabled = !online || busy;
+        chips.forEach(function (c) { c.disabled = !online || busy; });
       }
 
-      async function checkAgentAvailability() {
-        if (window.location.protocol === "file:") {
-          setInteractiveState(
-            false,
-            "offline",
-            "OFFLINE_LOCAL (FILE://)",
-            "<strong>Modo Air-Gap / Arquivo Local Ativo (ADR-001):</strong> O portal foi aberto diretamente do armazenamento local (<code>file://</code>). A inferência remota foi desativada automaticamente; utilize o Explorador Constitucional acima para pesquisar todos os documentos offline."
-          );
+      async function checkAgent() {
+        if (window.location.protocol === "file:" || !navigator.onLine) {
+          setChatAvailability(false, "Modo Offline");
           return;
         }
-
-        if (!navigator.onLine) {
-          setInteractiveState(
-            false,
-            "offline",
-            "OFFLINE_FIRST (SEM REDE)",
-            "<strong>Sem Ligação à Internet (ADR-001):</strong> O navegador está offline. A consulta cognitiva remota está suspensa, mas toda a base documental embutida neste portal continua operacional."
-          );
-          return;
-        }
-
         try {
-          const controller = new AbortController();
-          const timer = setTimeout(function () { controller.abort(); }, 4500);
-          const res = await fetch(ENDPOINT, { method: "GET", signal: controller.signal });
-          clearTimeout(timer);
-
+          const ctrl = new AbortController();
+          const t = setTimeout(function () { ctrl.abort(); }, 4000);
+          const res = await fetch(ENDPOINT, { method: "GET", signal: ctrl.signal });
+          clearTimeout(t);
           if (res.ok) {
             const data = await res.json();
             if (data && data.status === "ONLINE_L0") {
-              setInteractiveState(
-                true,
-                "online",
-                "ONLINE_L0 · READ-ONLY",
-                "<strong>Camada Cognitiva L0 Conectada:</strong> Respostas geradas em modo somente leitura sobre a Constituição (BUNKER-000 a BUNKER-011) e ADRs públicas. Sem acesso a dados privados, escrita ou execução no NODE (ADR-008 / ADR-012)."
-              );
+              setChatAvailability(true, "ISAak™ L0 Online");
               return;
             }
           }
-        } catch (_) {
-          // Falha silenciosa para manter integridade offline-first
-        }
-
-        setInteractiveState(
-          false,
-          "offline",
-          "OFFLINE_FALLBACK (EDGE INDISPONÍVEL)",
-          "<strong>Camada Edge Indisponível no Momento:</strong> Não foi possível alcançar o endpoint <code>/agents/isaak-l0/default</code>. O portal mantém a operação estática offline sem perda de acesso aos documentos fundacionais."
-        );
+        } catch (_) {}
+        setChatAvailability(false, "Modo Offline");
       }
 
-      function updateCounter() {
-        const len = input.value.length;
-        counter.textContent = len + " / " + MAX_CHARS + " caracteres";
-        submitBtn.disabled = !isEdgeAvailable || isRequestRunning || len === 0;
+      function appendMessage(role, author, text) {
+        const div = document.createElement("div");
+        div.className = "msg " + role;
+        const span = document.createElement("span");
+        span.className = "msg-author";
+        span.textContent = author;
+        div.appendChild(span);
+        div.appendChild(document.createTextNode(text));
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return div;
       }
-
-      input.addEventListener("input", updateCounter);
 
       chips.forEach(function (chip) {
         chip.addEventListener("click", function () {
-          if (!isEdgeAvailable || isRequestRunning) return;
-          input.value = chip.getAttribute("data-prompt") || "";
-          updateCounter();
-          input.focus();
+          if (!agentOnline || busy) return;
+          chatInput.value = chip.getAttribute("data-q") || "";
+          chatForm.dispatchEvent(new Event("submit"));
         });
       });
 
-      clearBtn.addEventListener("click", function () {
-        input.value = "";
-        updateCounter();
-        outputWrap.classList.remove("visible");
-        outputText.textContent = "";
+      chatInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          chatForm.dispatchEvent(new Event("submit"));
+        }
       });
 
-      copyBtn.addEventListener("click", function () {
-        if (!outputText.textContent) return;
-        navigator.clipboard.writeText(outputText.textContent).then(function () {
-          const prev = copyBtn.textContent;
-          copyBtn.textContent = "Copiado!";
-          setTimeout(function () { copyBtn.textContent = prev; }, 1600);
-        });
-      });
+      chatForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const prompt = chatInput.value.trim();
+        if (!prompt || !agentOnline || busy) return;
 
-      form.addEventListener("submit", async function (ev) {
-        ev.preventDefault();
-        const prompt = input.value.trim();
-        if (!prompt || !isEdgeAvailable || isRequestRunning) return;
-
-        isRequestRunning = true;
-        submitBtn.textContent = "Consultando...";
-        setInteractiveState(true, "checking", "PROCESSANDO CONSULTA L0...", null);
-
-        outputWrap.classList.add("visible");
-        outputText.classList.remove("error");
-        outputMeta.textContent = "ISAak™ L0 · WORKERS AI (LLAMA 3.3 70B)";
-        outputText.textContent = "Aguardando síntese constitucional...";
+        busy = true;
+        chatInput.value = "";
+        setChatAvailability(true, "Processando...");
+        appendMessage("user", "Você", prompt);
+        const pending = appendMessage("assistant", "ISAak™ L0", "Consultando base constitucional...");
 
         try {
-          const response = await fetch(ENDPOINT, {
+          const res = await fetch(ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json; charset=utf-8" },
             body: JSON.stringify({ prompt: prompt })
           });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok) throw new Error(data.error || "Erro HTTP " + res.status);
 
-          const data = await response.json().catch(function () { return {}; });
-
-          if (!response.ok) {
-            throw new Error(data.error || "Falha HTTP " + response.status + " ao consultar o agente.");
-          }
-
-          outputMeta.textContent = (data.agent || "ISAak™ L0") + " · " + (data.mode || "ONLINE_OPTIONAL_READ_ONLY");
-          outputText.textContent = data.answer || "Nenhuma resposta retornada pelo modelo.";
+          pending.lastChild.nodeValue = data.answer || "Sem resposta.";
         } catch (err) {
-          outputText.classList.add("error");
-          outputMeta.textContent = "FALHA DE COMUNICAÇÃO · MODO OFFLINE PRESERVADO";
-          outputText.textContent = (err && err.message) ? err.message : "Erro ao comunicar com o endpoint público.";
+          pending.className = "msg error";
+          pending.firstChild.textContent = "Aviso";
+          pending.lastChild.nodeValue = (err && err.message) ? err.message : "Falha na comunicação.";
         } finally {
-          isRequestRunning = false;
-          submitBtn.textContent = "Consultar ISAak™ L0";
-          checkAgentAvailability();
+          busy = false;
+          checkAgent();
         }
       });
 
-      window.addEventListener("online", checkAgentAvailability);
-      window.addEventListener("offline", checkAgentAvailability);
-
-      updateCounter();
-      checkAgentAvailability();
+      window.addEventListener("online", checkAgent);
+      window.addEventListener("offline", checkAgent);
+      checkAgent();
 
       /* =====================================================================
-         5. SIMULADOR INTERATIVO PROMETHEUS (GATE-004)
+         BIBLIOTECA (000 A 011)
          ===================================================================== */
-      const simInput = document.getElementById("sim-target-input");
-      const simRunBtn = document.getElementById("sim-run-btn");
-      const simStepsEl = document.getElementById("sim-steps");
-      const simLogEl = document.getElementById("sim-log");
+      const docSearch = document.getElementById("doc-search");
+      const docList = document.getElementById("doc-list");
+      const readerPath = document.getElementById("reader-path");
+      const readerBody = document.getElementById("reader-body");
+      const readerRaw = document.getElementById("reader-raw");
+      const btnRaw = document.getElementById("btn-raw");
+      const btnCopyDoc = document.getElementById("btn-copy-doc");
+      const btnOpenMd = document.getElementById("btn-open-md");
 
-      function validateRelativeTarget(rawPath) {
-        const cleaned = (rawPath || "").trim().replace(/\\/g, "/");
-        if (!cleaned) {
-          return { ok: false, reason: "SemanticPathError: target_file vazio." };
-        }
-        if (cleaned.startsWith("/") || /^[a-zA-Z]:/.test(cleaned)) {
-          return { ok: false, reason: "SemanticPathError: caminho absoluto bloqueado ('" + cleaned + "')." };
-        }
-        const parts = cleaned.split("/");
-        if (parts.indexOf("..") !== -1) {
-          return { ok: false, reason: "SemanticPathError: tentativa de path traversal ('..') bloqueada." };
-        }
-        const redundantPrefixes = ["isolated", "projects", "bunker_lab", "missions"];
-        const firstLower = parts[0].toLowerCase();
-        if (redundantPrefixes.indexOf(firstLower) !== -1 || /^mis-[0-9a-z-]+$/i.test(parts[0])) {
-          return {
-            ok: false,
-            reason: "SemanticPathError (Gate-004): prefixo estrutural redundante '" + parts[0] + "/' rejeitado sem reescrita silenciosa."
-          };
-        }
-        return { ok: true, normalized: cleaned };
+      let currentDoc = 0;
+      let rawMode = false;
+
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       }
 
-      function runGateSimulation() {
-        const target = simInput.value;
-        const verdict = validateRelativeTarget(target);
-
-        const steps = [
-          {
-            tag: "ETAPA 01",
-            title: "Especificação",
-            state: "PASS · Missão recebida",
-            cls: "pass"
-          },
-          {
-            tag: "ETAPA 02",
-            title: "Planner JSON",
-            state: "PASS · target_file proposto",
-            cls: "pass"
-          },
-          {
-            tag: "ETAPA 03 · GATE-004",
-            title: "Validação Semântica",
-            state: verdict.ok ? "PASS · Relativo válido" : "BLOCKED · Fail-Closed",
-            cls: verdict.ok ? "pass" : "block"
-          },
-          {
-            tag: "ETAPA 04 · ADR-008",
-            title: "Human Gate",
-            state: verdict.ok ? "AWAITING_HUMAN_APPROVAL" : "ABORTADO ANTES DO GATE",
-            cls: verdict.ok ? "hold" : "block"
-          },
-          {
-            tag: "ETAPA 05 · NODE",
-            title: "Sandbox Offline",
-            state: verdict.ok ? "PRONTO P/ SANDBOX ISOLADA" : "BLOQUEADO (ZERO ESCRITA)",
-            cls: verdict.ok ? "pass" : "block"
+      function renderMd(md) {
+        let html = "";
+        let inList = false;
+        md.split("\n").forEach(function (raw) {
+          const line = raw.trim();
+          if (!line) {
+            if (inList) { html += "</ul>"; inList = false; }
+            return;
           }
-        ];
+          if (line.startsWith("# ")) {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += "<h3>" + esc(line.slice(2)) + "</h3>";
+          } else if (line.startsWith("## ")) {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += "<h4>" + esc(line.slice(3)) + "</h4>";
+          } else if (line.startsWith("- ")) {
+            if (!inList) { html += "<ul>"; inList = true; }
+            html += "<li>" + esc(line.slice(2)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") + "</li>";
+          } else {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += "<p>" + esc(line).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") + "</p>";
+          }
+        });
+        if (inList) html += "</ul>";
+        return html;
+      }
 
-        simStepsEl.innerHTML = steps.map(function (s) {
-          return '<div class="sim-step ' + s.cls + '">' +
-                 '<span class="step-tag">' + s.tag + '</span>' +
-                 '<strong>' + s.title + '</strong>' +
-                 '<span class="step-state">' + s.state + '</span>' +
-                 '</div>';
-        }).join("");
+      function openDoc(idx) {
+        currentDoc = idx;
+        const d = DOCS[idx];
+        readerPath.textContent = d.path;
+        btnOpenMd.href = d.path;
+        readerBody.innerHTML = renderMd(d.content);
+        readerRaw.textContent = d.content;
+        document.querySelectorAll(".doc-item").forEach(function (el) {
+          el.classList.toggle("active", Number(el.getAttribute("data-i")) === idx);
+        });
+      }
 
-        if (verdict.ok) {
-          simLogEl.style.borderLeftColor = "var(--accent)";
-          simLogEl.innerHTML =
-            "<strong>Resultado Gate-004 (APROVADO PARA HUMAN GATE):</strong> O caminho <code>" +
-            escapeHtml(verdict.normalized) +
-            "</code> passou na validação semântica e aguarda aprovação explícita do operador humano (<code>ADR-008</code>) antes de ser resolvido dentro da sandbox isolada do NODE offline.";
-        } else {
-          simLogEl.style.borderLeftColor = "var(--danger)";
-          simLogEl.innerHTML =
-            "<strong>Resultado Gate-004 (BLOQUEADO FAIL-CLOSED):</strong> " +
-            escapeHtml(verdict.reason) +
-            " A execução foi interrompida antes do Human Gate para impedir aninhamento indevido de diretórios.";
+      function renderDocMenu(q) {
+        const term = (q || "").trim().toLowerCase();
+        docList.innerHTML = "";
+        DOCS.forEach(function (d, i) {
+          if (term && (d.code + " " + d.title + " " + d.content).toLowerCase().indexOf(term) === -1) return;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "doc-item" + (i === currentDoc ? " active" : "");
+          b.setAttribute("data-i", String(i));
+          b.innerHTML = "<small>" + esc(d.code) + "</small><span>" + esc(d.title) + "</span>";
+          b.addEventListener("click", function () { openDoc(i); });
+          docList.appendChild(b);
+        });
+      }
+
+      docSearch.addEventListener("input", function () { renderDocMenu(docSearch.value); });
+
+      btnRaw.addEventListener("click", function () {
+        rawMode = !rawMode;
+        readerBody.style.display = rawMode ? "none" : "block";
+        readerRaw.style.display = rawMode ? "block" : "none";
+        btnRaw.textContent = rawMode ? "Ver Formatado" : "Texto Bruto";
+      });
+
+      btnCopyDoc.addEventListener("click", function () {
+        navigator.clipboard.writeText(DOCS[currentDoc].content).then(function () {
+          btnCopyDoc.textContent = "Copiado!";
+          setTimeout(function () { btnCopyDoc.textContent = "Copiar"; }, 1500);
+        });
+      });
+
+      renderDocMenu("");
+      openDoc(0);
+
+      /* =====================================================================
+         ABA 3: CAMADAS, SIMULADOR E SHA-256
+         ===================================================================== */
+      const layersGrid = document.getElementById("layers-grid");
+      LAYERS.forEach(function (l) {
+        const card = document.createElement("div");
+        card.className = "layer-item";
+        card.innerHTML = "<strong>Camada " + l.id + " · " + esc(l.name) + "</strong><span>" + esc(l.desc) + "</span>";
+        layersGrid.appendChild(card);
+      });
+
+      const simInput = document.getElementById("sim-input");
+      const simBtn = document.getElementById("sim-btn");
+      const simOut = document.getElementById("sim-out");
+
+      function runSim() {
+        const val = (simInput.value || "").trim().replace(/\\/g, "/");
+        if (!val || val.startsWith("/") || val.split("/").indexOf("..") !== -1) {
+          simOut.className = "tool-result fail";
+          simOut.textContent = "BLOQUEADO (Gate-004): Caminho absoluto, vazio ou traversal ('..') rejeitado antes do Human Gate.";
+          return;
         }
+        const first = val.split("/")[0].toLowerCase();
+        if (["isolated", "projects", "bunker_lab", "missions"].indexOf(first) !== -1) {
+          simOut.className = "tool-result fail";
+          simOut.textContent = "BLOQUEADO (Gate-004): Prefixo redundante '" + first + "/' rejeitado sem reescrita silenciosa.";
+          return;
+        }
+        simOut.className = "tool-result ok";
+        simOut.textContent = "APROVADO (Gate-004): '" + val + "' válido. Aguardando confirmação humana (ADR-008) para execução isolada.";
       }
 
-      document.querySelectorAll(".sim-preset").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          simInput.value = btn.getAttribute("data-target") || "";
-          runGateSimulation();
+      document.querySelectorAll(".sim-ex").forEach(function (b) {
+        b.addEventListener("click", function () {
+          simInput.value = b.getAttribute("data-val") || "";
+          runSim();
         });
       });
+      simBtn.addEventListener("click", runSim);
+      runSim();
 
-      simRunBtn.addEventListener("click", runGateSimulation);
-      runGateSimulation();
-
-      /* =====================================================================
-         6. RENDERIZAÇÃO DAS ADRs PÚBLICAS (ADR-001 A ADR-015)
-         ===================================================================== */
-      const adrSearch = document.getElementById("adr-search");
-      const adrGrid = document.getElementById("adr-grid");
-
-      function renderAdrs(filter) {
-        const q = (filter || "").trim().toLowerCase();
-        adrGrid.innerHTML = "";
-        ADRS.forEach(function (adr) {
-          if (q && (adr.id + " " + adr.text).toLowerCase().indexOf(q) === -1) return;
-          const card = document.createElement("div");
-          card.className = "adr-card";
-          card.innerHTML = "<strong>" + escapeHtml(adr.id) + "</strong><p>" + escapeHtml(adr.text) + "</p>";
-          adrGrid.appendChild(card);
-        });
-      }
-
-      adrSearch.addEventListener("input", function () {
-        renderAdrs(adrSearch.value);
-      });
-      renderAdrs("");
-
-      /* =====================================================================
-         7. VERIFICADOR OFFLINE SHA-256 EM JAVASCRIPT PURO (FIPS 180-4)
-         ===================================================================== */
-      const SHA256_K = new Uint32Array([
-        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      /* Pure-JS SHA-256 */
+      const K = new Uint32Array([
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
       ]);
-
-      function rotr(n, x) {
-        return (x >>> n) | (x << (32 - n));
-      }
-
-      function sha256Bytes(bytes) {
+      function rotr(n, x) { return (x >>> n) | (x << (32 - n)); }
+      function sha256(bytes) {
         const len = bytes.length;
-        const bitLenHi = Math.floor((len * 8) / 0x100000000);
-        const bitLenLo = (len * 8) >>> 0;
-
         const padLen = (((len + 8) >> 6) + 1) << 6;
-        const padded = new Uint8Array(padLen);
-        padded.set(bytes);
-        padded[len] = 0x80;
-
-        const view = new DataView(padded.buffer);
-        view.setUint32(padLen - 8, bitLenHi, false);
-        view.setUint32(padLen - 4, bitLenLo, false);
-
-        let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
-        let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
-
+        const p = new Uint8Array(padLen);
+        p.set(bytes);
+        p[len] = 0x80;
+        const v = new DataView(p.buffer);
+        v.setUint32(padLen - 8, Math.floor((len * 8) / 0x100000000), false);
+        v.setUint32(padLen - 4, (len * 8) >>> 0, false);
+        let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
         const w = new Uint32Array(64);
-
-        for (let offset = 0; offset < padLen; offset += 64) {
-          for (let i = 0; i < 16; i++) {
-            w[i] = view.getUint32(offset + i * 4, false);
-          }
+        for (let off = 0; off < padLen; off += 64) {
+          for (let i = 0; i < 16; i++) w[i] = v.getUint32(off + i * 4, false);
           for (let i = 16; i < 64; i++) {
-            const s0 = rotr(7, w[i - 15]) ^ rotr(18, w[i - 15]) ^ (w[i - 15] >>> 3);
-            const s1 = rotr(17, w[i - 2]) ^ rotr(19, w[i - 2]) ^ (w[i - 2] >>> 10);
-            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+            const s0 = rotr(7,w[i-15]) ^ rotr(18,w[i-15]) ^ (w[i-15]>>>3);
+            const s1 = rotr(17,w[i-2]) ^ rotr(19,w[i-2]) ^ (w[i-2]>>>10);
+            w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
           }
-
-          let a = h0, b = h1, c = h2, d = h3;
-          let e = h4, f = h5, g = h6, h = h7;
-
+          let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
           for (let i = 0; i < 64; i++) {
-            const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+            const S1 = rotr(6,e) ^ rotr(11,e) ^ rotr(25,e);
             const ch = (e & f) ^ ((~e) & g);
-            const temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) | 0;
-            const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+            const t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+            const S0 = rotr(2,a) ^ rotr(13,a) ^ rotr(22,a);
             const maj = (a & b) ^ (a & c) ^ (b & c);
-            const temp2 = (S0 + maj) | 0;
-
-            h = g;
-            g = f;
-            f = e;
-            e = (d + temp1) | 0;
-            d = c;
-            c = b;
-            b = a;
-            a = (temp1 + temp2) | 0;
+            const t2 = (S0 + maj) | 0;
+            h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
           }
-
-          h0 = (h0 + a) | 0;
-          h1 = (h1 + b) | 0;
-          h2 = (h2 + c) | 0;
-          h3 = (h3 + d) | 0;
-          h4 = (h4 + e) | 0;
-          h5 = (h5 + f) | 0;
-          h6 = (h6 + g) | 0;
-          h7 = (h7 + h) | 0;
+          h0=(h0+a)|0; h1=(h1+b)|0; h2=(h2+c)|0; h3=(h3+d)|0; h4=(h4+e)|0; h5=(h5+f)|0; h6=(h6+g)|0; h7=(h7+h)|0;
         }
-
-        return [h0, h1, h2, h3, h4, h5, h6, h7]
-          .map(function (x) { return (x >>> 0).toString(16).padStart(8, "0"); })
-          .join("");
+        return [h0,h1,h2,h3,h4,h5,h6,h7].map(function(x){return (x>>>0).toString(16).padStart(8,"0");}).join("");
       }
 
-      const shaFileInput = document.getElementById("sha-file-input");
-      const shaFileOut = document.getElementById("sha-file-out");
-      const shaCurrentDocBtn = document.getElementById("sha-current-doc-btn");
-      const shaDocOut = document.getElementById("sha-doc-out");
+      const shaFile = document.getElementById("sha-file");
+      const shaDocBtn = document.getElementById("sha-doc-btn");
+      const shaOut = document.getElementById("sha-out");
 
-      shaFileInput.addEventListener("change", function () {
-        const file = shaFileInput.files && shaFileInput.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function () {
-          const bytes = new Uint8Array(reader.result);
-          const digest = sha256Bytes(bytes);
-          shaFileOut.textContent = file.name + " (" + bytes.length + " bytes)\nSHA-256: " + digest;
+      shaFile.addEventListener("change", function () {
+        const f = shaFile.files && shaFile.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = function () {
+          const b = new Uint8Array(r.result);
+          shaOut.textContent = f.name + " → " + sha256(b);
         };
-        reader.readAsArrayBuffer(file);
+        r.readAsArrayBuffer(f);
       });
 
-      shaCurrentDocBtn.addEventListener("click", function () {
-        const doc = DOCS[activeDocIndex];
-        const encoder = new TextEncoder();
-        const bytes = encoder.encode(doc.content.trim() + "\n");
-        const digest = sha256Bytes(bytes);
-        shaDocOut.textContent = doc.code + " (" + bytes.length + " bytes UTF-8)\nSHA-256: " + digest;
+      shaDocBtn.addEventListener("click", function () {
+        const d = DOCS[currentDoc];
+        const b = new TextEncoder().encode(d.content.trim() + "\n");
+        shaOut.textContent = d.code + " → " + sha256(b);
       });
     })();
   </script>
