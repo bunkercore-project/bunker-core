@@ -1,0 +1,12 @@
+{
+  "name": "bunker-core-edge",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "agents": "^0.0.85"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}
