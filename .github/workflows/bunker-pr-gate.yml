@@ -1,0 +1,44 @@
+name: BUNKER_CORE PR Gate (ADR-012 & SHA-256)
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  audit-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar integridade SHA-256 dos documentos fundacionais
+        run: sha256sum -c manifests/SHA256SUMS.txt
+
+      - name: Auditoria de privacidade e sanitização (ADR-012)
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys
+
+          forbidden = [
+              r"[A-Za-z]:\\Z4CK3R",
+              r"[A-Za-z]:\\BUNKER_RUNTIME",
+              r"[A-Za-z]:\\NODE_AUDIT",
+              r"/content/",
+              r"/home/antigravity",
+              r"192\.168\.\d+\.\d+",
+              r"10\.\d+\.\d+\.\d+",
+              r"(ghp|hf)_[A-Za-z0-9]{20,}",
+          ]
+          violations = []
+          for p in pathlib.Path(".").rglob("*"):
+              if not p.is_file() or ".git" in p.parts or ".github" in p.parts:
+                  continue
+              if p.suffix.lower() in {".md", ".html", ".json", ".txt", ".ts", ".js", ".py", ".yml", ".yaml"}:
+                  text = p.read_text(encoding="utf-8", errors="ignore")
+                  for pat in forbidden:
+                      if re.search(pat, text):
+                          violations.append(f"{p}: padrão proibido '{pat}'")
+          if violations:
+              print("\n".join(violations))
+              sys.exit(1)
+          print("ADR-012 PASS: zero vazamentos detectados.")
+          EOF
