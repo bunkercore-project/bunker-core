@@ -1,0 +1,246 @@
+{
+  "schema": "bunker.knowledge.layers_feed.v1",
+  "governance": {
+    "constitution": "BUNKER-000",
+    "architecture": "BUNKER-002",
+    "cognitive_core": "BUNKER-004",
+    "knowledge_system": "BUNKER-005",
+    "preservation": "BUNKER-009",
+    "sanitization": "ADR-012"
+  },
+  "ingestion_pipeline": [
+    "Fonte Original (Manual, Livro, Datasheet, Procedimento)",
+    "Curadoria (Relevância, Confiabilidade, Permanência)",
+    "Atribuição de Metadados (Título, Categoria, TIER, Versão, Modelo, SHA-256)",
+    "Preservação Original (Regra 3-2-1+)",
+    "Chunking e Embeddings Locais",
+    "Indexação Vetorial e Recuperação RAG por Camada"
+  ],
+  "required_metadata_fields": [
+    "title",
+    "layer_id",
+    "domain_code",
+    "taxonomy_category",
+    "criticality_tier",
+    "preservation_class",
+    "source_type",
+    "equipment_or_software_model",
+    "version_or_edition",
+    "validation_status",
+    "sha256"
+  ],
+  "layers": [
+    {
+      "layer_id": 0,
+      "name": "Existência",
+      "domain": "100 Survival",
+      "criticality_tier": "TIER 1 — Vida / TIER 2 — Sobrevivência",
+      "preservation_class": "Classe A — Crítica",
+      "responsible_agent": "OPERATIONS_AGENT",
+      "architectural_question": "Quem e o que o sistema deve proteger?",
+      "accepted_knowledge_bases": [
+        "Manuais de primeiros socorros, atendimento pré-hospitalar e emergência médica",
+        "Guias de potabilização, filtragem biológica/química e segurança hídrica",
+        "Protocolos de abrigo, evacuação e continuidade em modos Crise, Emergência e Reinício"
+      ],
+      "cataloged_manuals": [
+        {
+          "id": "MAN-L0-001",
+          "title": "BUNKER-000 Constituição (Artigos IX e XI) & BUNKER-005 TIER 1–2",
+          "type": "Normativo Fundacional",
+          "status": "CONSOLIDADO"
+        }
+      ]
+    },
+    {
+      "layer_id": 1,
+      "name": "Recursos Naturais",
+      "domain": "200 Production",
+      "criticality_tier": "TIER 2 — Sobrevivência",
+      "preservation_class": "Classe A — Crítica",
+      "responsible_agent": "AGRO_AGENT",
+      "architectural_question": "Quais recursos materiais permitem continuidade física?",
+      "accepted_knowledge_bases": [
+        "Manuais agronômicos por cultura (abacate, laranja, caju, café, banana, pitaia)",
+        "Manuais técnicos de motobombas, bombeamento trifásico e dimensionamento hidráulico de irrigação",
+        "Guias de fertilidade do solo, análise química, matéria orgânica, fitopatologia e entomologia (BUNKER AGRO SCIENCE)",
+        "Protocolos de preservação de sementes, viveiros e meteorologia satelital (GOES-19 / Anel Climático)"
+      ],
+      "cataloged_manuals": [
+        {
+          "id": "MAN-L1-001",
+          "title": "BUNKER-007 Agro Framework — Hierarquia Água → Solo → Sementes → Produção",
+          "type": "Framework Operacional",
+          "status": "CONSOLIDADO"
+        },
+        {
+          "id": "MAN-L1-002",
+          "title": "Manual Operacional Anel Climático do Araguaia (ACA v2.1 — GOES-19)",
+          "type": "Manual Técnico / Meteorologia",
+          "status": "DOCUMENTADO"
+        }
+      ]
+    },
+    {
+      "layer_id": 2,
+      "name": "Energia",
+      "domain": "300 Energy",
+      "criticality_tier": "TIER 4 — Energia",
+      "preservation_class": "Classe A — Crítica",
+      "responsible_agent": "ENERGY_AGENT",
+      "architectural_question": "Como a infraestrutura permanece alimentada?",
+      "accepted_knowledge_bases": [
+        "Manuais de inversores solares off-grid/híbridos, controladores de carga MPPT e diagramas unifilares",
+        "Datasheets e manuais de BMS para bancos de baterias LiFePO4 (ciclos, tensão de corte, balanceamento)",
+        "Manuais de manutenção de geradores de contingência (biocombustíveis / fósseis) e quadros de transferência",
+        "Tabelas de classificação de cargas (Classe A Críticas, Classe B Importantes, Classe C Auxiliares)"
+      ],
+      "cataloged_manuals": [
+        {
+          "id": "MAN-L2-001",
+          "title": "BUNKER-006 Energy Framework — Lei da Prioridade Energética e Arquitetura LiFePO4",
+          "type": "Framework Operacional",
+          "status": "CONSOLIDADO"
+        }
+      ]
+    },
+    {
+      "layer_id": 3,
+      "name": "Infraestrutura",
+      "domain": "400 Infrastructure / 500 Manufacturing",
+      "criticality_tier": "TIER 3 — Infraestrutura",
+      "preservation_class": "Classe B — Estratégica",
+      "responsible_agent": "NETWORK_AGENT / OPERATIONS_AGENT",
+      "architectural_question": "Onde os sistemas físicos e redes locais isoladas operam?",
+      "accepted_knowledge_bases": [
+        "Manuais de configuração de roteadores, switches e enlaces sem fio locais (Mikrotik / LAN isolada)",
+        "Datasheets de microcontroladores ESP32, barramento MQTT e sensores de campo (pressão, vazão, umidade)",
+        "Manuais de manutenção elétrica, aterramento, proteção contra surtos e fabricação/reparo mecânico"
+      ],
+      "cataloged_manuals": [
+        {
+          "id": "MAN-L3-001",
+          "title": "Ciclo de Manutenção Física e Telemetria Rural (BUNKER-006 Art. XVI & BUNKER-007 Art. VIII)",
+          "type": "Procedimento Técnico",
+          "status": "CONSOLIDADO"
+        }
+      ]
+    },
+    {
+      "layer_id": 4,
+      "name": "Computação",
+      "domain": "600 Computing",
+      "criticality_tier": "TIER 5 — Engenharia",
+      "preservation_class": "Classe A — Crítica",
+      "responsible_agent": "CODEX_AGENT / LINUX_AGENT",
+      "architectural_question": "Quais máquinas, sistemas e runtimes executam o núcleo?",
+      "accepted_knowledge_bases": [
+        "Manuais de hardware e pinagem de placas-mãe, processadores, memória DDR5 e armazenamento NVMe/USB",
+        "Documentação de administração Windows PowerShell, Linux systemd e bancos SQLite WAL / PostgreSQL",
+        "Manuais de compilação e execução offline de runtimes de IA (llama.cpp, llama-server, Ollama, formato GGUF)"
+      ],
+      "cataloged_manuals": [
+        {
+          "id": "MAN-L4-001",
+          "title": "Manual Técnico Placa-Mãe MSI PRO B840M-P WIFI6E / PRO B840M-P (Soquete AM5, DDR5 até 256 GB)",
+          "type": "Manual de Hardware (PDF Catalogado)",
+          "status": "CATALOGADO"
+        },
+        {
+          "id": "MAN-L4-002",
+          "title": "Contrato de Storage Persistente BUNKER_CORE (Descoberta por Identidade — ADR-005)",
+          "type": "Especificação de Infraestrutura",
+          "status": "CONSOLIDADO"
+        }
+      ]
+    },
+    {
+      "layer_id": 5,
+      "name": "Conhecimento",
+      "domain": "700 Knowledge / 1000 Preservation",
+      "criticality_tier": "TIER 1 a TIER 6",
+      "preservation_class": "Classe A — Crítica",
+      "responsible_agent": "KNOWLEDGE_AGENT",
+      "architectural_question": "O que deve ser armazenado, classificado e recuperado?",
+      "accepted_knowledge_bases": [
+        "Documentos fundacionais e frameworks canônicos (BUNKER-000 a BUNKER-011)",
+        "Manifestos criptográficos SHA-256, índices de supersessão documental e registros de duplicatas",
+        "Guias de curadoria, taxonomia em 10 domínios e protocolos de backup 3-2-1+ e restauração"
+      ],
+      "cataloged_manuals": [
+        {
+          "id": "MAN-L5-001",
+          "title": "BUNKER-005 Knowledge System & BUNKER-009 Preservation Protocol (Regra 3-2-1+)",
+          "type": "Framework Normativo",
+          "status": "CONSOLIDADO"
+        }
+      ]
+    },
+    {
+      "layer_id": 6,
+      "name": "Inteligência",
+      "domain": "800 Intelligence",
+      "criticality_tier": "TIER 5 — Engenharia",
+      "preservation_class": "Classe B — Estratégica",
+      "responsible_agent": "ISAak™ / KNOWLEDGE_AGENT",
+      "architectural_question": "Como o conhecimento gera compreensão e decisão?",
+      "accepted_knowledge_bases": [
+        "Especificações de chunking semântico, modelos de embeddings e índices vetoriais locais",
+        "Manifestos de modelos GGUF homologados (quantização, janela de contexto, consumo de RAM, licença)",
+        "Registros estruturados da memória permanente (Lessons, Decisions, Incidents, Discoveries, Procedures, Experiences)"
+      ],
+      "cataloged_manuals": [
+        {
+          "id": "MAN-L6-001",
+          "title": "BUNKER-004 ISAak™ — Núcleo Cognitivo Permanente & Contrato de Gateway (ADR-006)",
+          "type": "Especificação Cognitiva",
+          "status": "CONSOLIDADO"
+        }
+      ]
+    },
+    {
+      "layer_id": 7,
+      "name": "Automação",
+      "domain": "900 Automation",
+      "criticality_tier": "TIER 5 — Engenharia",
+      "preservation_class": "Classe B — Estratégica",
+      "responsible_agent": "CODEX_AGENT / AUTOMATION_AGENT",
+      "architectural_question": "Como decisões transformam-se em ações repetíveis?",
+      "accepted_knowledge_bases": [
+        "Contratos de ferramentas tipadas e allowlisted (Tool Registry — ADR-007)",
+        "Especificações de validação semântica fail-closed (PROMETHEUS Gate-004) e Human Gates (ADR-008)",
+        "Manuais de pipelines Python, automação rural com intertravamento físico e testes unitários"
+      ],
+      "cataloged_manuals": [
+        {
+          "id": "MAN-L7-001",
+          "title": "BUNKER-008 CODEX_OFFLINE & Especificação PROMETHEUS Gate-004",
+          "type": "Especificação de Engenharia",
+          "status": "CONSOLIDADO"
+        }
+      ]
+    },
+    {
+      "layer_id": 8,
+      "name": "Expansão",
+      "domain": "1100 Lab / 1200 Governance",
+      "criticality_tier": "TIER 6 — Expansão",
+      "preservation_class": "Classe B / Classe C",
+      "responsible_agent": "OPERATIONS_AGENT",
+      "architectural_question": "Como novas capacidades são incorporadas sem ruptura?",
+      "accepted_knowledge_bases": [
+        "Registros de mutações acumuladas (MUT-AAAA-NNNN), auditorias arquiteturais e decisões ADR-001 a ADR-015",
+        "Protocolos de laboratório isolado (BUNKER_QUANTUM — ADR-013) e aceleração externa opcional",
+        "Regras de sanitização pública (ADR-012) e pacotes de distribuição comunitária"
+      ],
+      "cataloged_manuals": [
+        {
+          "id": "MAN-L8-001",
+          "title": "BUNKER-003 Governança, BUNKER-010 Evolution Law & BUNKER-011 Executive Overview",
+          "type": "Fundação Estratégica",
+          "status": "CONSOLIDADO"
+        }
+      ]
+    }
+  ]
+}
