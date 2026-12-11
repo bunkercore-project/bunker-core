@@ -1,122 +1,149 @@
 {
-  "schema_version": "1.0.0",
-  "package": "bunker-core-public",
-  "project": "BUNKER_CORE™",
-  "release_level": "L0_PUBLIC_READONLY",
-  "license": "Apache-2.0",
-  "generated_at_utc": "2026-12-08T04:35:00Z",
-  "offline_first": true,
-  "external_cdns": 0,
-  "adr_012_sanitized": true,
-  "sha256sums_verified": "12/12",
-  "source_bundle": "BUNKER_CORE_FONTES_ORGANIZADAS-v2",
-  "source_generated_at_utc": "2026-12-07T10:15:10.245506+00:00",
-  "foundation_documents": [
+  "project": "BUNKER_CORE",
+  "release_type": "L0_PUBLIC_FOUNDATION_AND_KNOWLEDGE_FEED",
+  "generated_at_utc": "2026-12-11T03:32:56.892517+00:00",
+  "governance": {
+    "offline_first": "ADR-001",
+    "human_gate": "ADR-008",
+    "sanitization": "ADR-012",
+    "preservation": "BUNKER-009"
+  },
+  "total_files": 27,
+  "files": [
     {
-      "id": "BUNKER-000",
-      "title": "BUNKER-000 — CONSTITUIÇÃO DO BUNKER_CORE™",
+      "path": "index.html",
+      "bytes": 63490,
+      "sha256": "5cf309b59a7011c57f8643818a3313b81cb47ff71aa6b89c5e1a811bfddc207d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6512,
+      "sha256": "2ce03a060608c606a2cb9b95e9d0e4d8e98317f44c69e9148172ded15a178402"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 10747,
+      "sha256": "fffdb2bb462f481341a6656effb89f9ce85cf0d03f6f5202ac7b9a4f5f85eb01"
+    },
+    {
+      "path": "_headers",
+      "bytes": 907,
+      "sha256": "5221cf0bec9c7ac54ec32143954ba59cf377ced2df0534cd965d9eaed333e7e1"
+    },
+    {
       "path": "docs/foundation/BUNKER-000_CONSTITUICAO.md",
-      "sha256": "b7297a2188ae7f48546a97380fc6442550048cc49119270053786e0926fc18af",
-      "bytes": 3057
+      "bytes": 3057,
+      "sha256": "b7297a2188ae7f48546a97380fc6442550048cc49119270053786e0926fc18af"
     },
     {
-      "id": "BUNKER-001",
-      "title": "BUNKER-001 — MANIFESTO DO BUNKER_CORE™",
       "path": "docs/foundation/BUNKER-001_MANIFESTO.md",
-      "sha256": "8332c3c2025bb120f681cac48d1e35b7e160da8b6074efc9467b66b14e5c213a",
-      "bytes": 2358
+      "bytes": 2358,
+      "sha256": "8332c3c2025bb120f681cac48d1e35b7e160da8b6074efc9467b66b14e5c213a"
     },
     {
-      "id": "BUNKER-002",
-      "title": "BUNKER-002 — ARQUITETURA PERMANENTE DO BUNKER_CORE™",
       "path": "docs/foundation/BUNKER-002_ARQUITETURA_PERMANENTE.md",
-      "sha256": "eaa8b7dc235864c50770d7a31f67945ac8f276690662ae1c5daff9e6954084b9",
-      "bytes": 2331
+      "bytes": 2331,
+      "sha256": "eaa8b7dc235864c50770d7a31f67945ac8f276690662ae1c5daff9e6954084b9"
     },
     {
-      "id": "BUNKER-003",
-      "title": "BUNKER-003 — GOVERNANÇA DO BUNKER_CORE™",
       "path": "docs/foundation/BUNKER-003_GOVERNANCA.md",
-      "sha256": "3b571a74f62c40b694dfa9f8fb47538977fb65354264267af93fc501e6b8a838",
-      "bytes": 2567
+      "bytes": 2567,
+      "sha256": "3b571a74f62c40b694dfa9f8fb47538977fb65354264267af93fc501e6b8a838"
     },
     {
-      "id": "BUNKER-004",
-      "title": "BUNKER-004 — ISAak™",
       "path": "docs/foundation/BUNKER-004_ISAAK.md",
-      "sha256": "7f524e598ea07bcc5cb90fa72e828dfa5670d24aaa0e89da7d58467be3743379",
-      "bytes": 2421
+      "bytes": 2421,
+      "sha256": "7f524e598ea07bcc5cb90fa72e828dfa5670d24aaa0e89da7d58467be3743379"
     },
     {
-      "id": "BUNKER-005",
-      "title": "BUNKER-005 — KNOWLEDGE SYSTEM",
       "path": "docs/foundation/BUNKER-005_KNOWLEDGE_SYSTEM.md",
-      "sha256": "3643ca0cece9e7cb070ad6823cd63334a61723739c22d631472e6cee8e13b11b",
-      "bytes": 2756
+      "bytes": 2756,
+      "sha256": "3643ca0cece9e7cb070ad6823cd63334a61723739c22d631472e6cee8e13b11b"
     },
     {
-      "id": "BUNKER-006",
-      "title": "BUNKER-006 — ENERGY FRAMEWORK",
       "path": "docs/foundation/BUNKER-006_ENERGY_FRAMEWORK.md",
-      "sha256": "1ef2d3072489f0f9784381b5d7edaa2e2e6733226e1c5b2e7d9d8909e27dc5ce",
-      "bytes": 2863
+      "bytes": 2863,
+      "sha256": "1ef2d3072489f0f9784381b5d7edaa2e2e6733226e1c5b2e7d9d8909e27dc5ce"
     },
     {
-      "id": "BUNKER-007",
-      "title": "BUNKER-007 — AGRO FRAMEWORK",
       "path": "docs/foundation/BUNKER-007_AGRO_FRAMEWORK.md",
-      "sha256": "46b3d6d81c184142b2f90066e1e4006f07a60ee2e434bf6f7a6f16926a8ef0e2",
-      "bytes": 2895
+      "bytes": 2895,
+      "sha256": "46b3d6d81c184142b2f90066e1e4006f07a60ee2e434bf6f7a6f16926a8ef0e2"
     },
     {
-      "id": "BUNKER-008",
-      "title": "BUNKER-008 — CODEX_OFFLINE",
       "path": "docs/foundation/BUNKER-008_CODEX_OFFLINE.md",
-      "sha256": "8235649c45d0e76f04ed49e0b54db3ed2f77f2bc31d175bf3cc86b0f317076b8",
-      "bytes": 3103
+      "bytes": 3103,
+      "sha256": "8235649c45d0e76f04ed49e0b54db3ed2f77f2bc31d175bf3cc86b0f317076b8"
     },
     {
-      "id": "BUNKER-009",
-      "title": "BUNKER-009 — PRESERVATION PROTOCOL",
       "path": "docs/foundation/BUNKER-009_PRESERVATION_PROTOCOL.md",
-      "sha256": "88268ae93b3ce54eacb112e909c0750627da6c1c016ebff6c73f16ec278cfa84",
-      "bytes": 2975
+      "bytes": 2975,
+      "sha256": "88268ae93b3ce54eacb112e909c0750627da6c1c016ebff6c73f16ec278cfa84"
     },
     {
-      "id": "BUNKER-010",
-      "title": "BUNKER-010 — EVOLUTION LAW",
       "path": "docs/foundation/BUNKER-010_EVOLUTION_LAW.md",
-      "sha256": "b7a12ee65bcbf69d5e371e1b92cf0e45103e610dc2f486664e629d531022cd69",
-      "bytes": 3269
+      "bytes": 3269,
+      "sha256": "b7a12ee65bcbf69d5e371e1b92cf0e45103e610dc2f486664e629d531022cd69"
     },
     {
-      "id": "BUNKER-011",
-      "title": "BUNKER-011 — EXECUTIVE OVERVIEW",
       "path": "docs/foundation/BUNKER-011_EXECUTIVE_OVERVIEW.md",
-      "sha256": "7355269d71286e150522408cf94341074fc5320f7ccadaf89e04b6e7d0ab5b6d",
-      "bytes": 2324
+      "bytes": 2324,
+      "sha256": "7355269d71286e150522408cf94341074fc5320f7ccadaf89e04b6e7d0ab5b6d"
+    },
+    {
+      "path": "docs/manuals/MAN-L0-BOOT-01_SOBREVIVENCIA_AGUA_SANEAMENTO.md",
+      "bytes": 1983,
+      "sha256": "4a200a986a4df35d776b391f803e5c98c28915e45e795aea7da21d381dbbf684"
+    },
+    {
+      "path": "docs/manuals/MAN-L1-BOOT-01_AGRONOMIA_MEDIEVAL_ROTACAO_SOLO.md",
+      "bytes": 1790,
+      "sha256": "5e3366492a6c16814093f9382d92f2093eabfa2da4b84a0e2aade92cff79e0cb"
+    },
+    {
+      "path": "docs/manuals/MAN-L2-BOOT-01_RODAS_AGUA_MOINHOS_EOLICOS.md",
+      "bytes": 2019,
+      "sha256": "c13ce3be43fef5901be9fddd44385fdd2f75062137011ed88d736a0c9ed04763"
+    },
+    {
+      "path": "docs/manuals/MAN-L3-BOOT-01_ARQUITETURA_MEDIEVAL_ENXAIMEL_PEDRA_CAL.md",
+      "bytes": 1722,
+      "sha256": "6e244c4e9c01ae7765ec540c30df0993eb5c6da8e2032669c76edeea58c67762"
+    },
+    {
+      "path": "docs/manuals/MAN-L4-BOOT-01_METALURGIA_BLOOMERY_FORJA_FERRAMENTAS.md",
+      "bytes": 2117,
+      "sha256": "c0ac605516af66c5263e52f63d69c425a203facdb9811ecebb3f9ffa56a38480"
+    },
+    {
+      "path": "docs/manuals/MAN-L7-BOOT-01_AUTOMACAO_MECANICA_CARNEIRO_HIDRAULICO.md",
+      "bytes": 1218,
+      "sha256": "3be82b1f2e5962404fc254b25297de5f8ba8c00ef7d0b7bfb10e9f5d0f273290"
+    },
+    {
+      "path": "docs/manuals/MAN-L8-BOOT-01_FEUDALISMO_GUILDAS_GOVERNANCA_AUTONOMA.md",
+      "bytes": 2049,
+      "sha256": "9978d196083da2dc62bc31eb679da8f6c5af6d1e0ffa8dafc55ace66b8b44605"
+    },
+    {
+      "path": "manifests/KNOWLEDGE_LAYERS_FEED.json",
+      "bytes": 17644,
+      "sha256": "84fe5bd41f989f811002ad6424e62cf98398932e26b0e1844c182da346055754"
+    },
+    {
+      "path": "manifests/knowledge_chunks.jsonl",
+      "bytes": 17226,
+      "sha256": "861c2eeed6ef8a69ba4b681019ac1ce91f1670c0df29eb71d1e5386a59f13afb"
+    },
+    {
+      "path": "scripts/build_knowledge_manuals.py",
+      "bytes": 20392,
+      "sha256": "efe3c9a4918252348cabeb8a6ff4ad917aeca2a8a64e653a0bd2820cfac12fcf"
+    },
+    {
+      "path": "src/worker.ts",
+      "bytes": 15231,
+      "sha256": "e052526ea2d2ac0429c30b750d30cb4bf8d1c96dcba948390349f38edde3f098"
     }
-  ],
-  "release_artifacts": {
-    "index.html": {
-      "sha256": "df09522447b98f226176023c5e04f2660d9d1851d3825db21cb23591e631f750",
-      "bytes": 160947
-    },
-    "_headers": {
-      "sha256": "5221cf0bec9c7ac54ec32143954ba59cf377ced2df0534cd965d9eaed333e7e1",
-      "bytes": 907
-    },
-    "README.md": {
-      "sha256": "2ce03a060608c606a2cb9b95e9d0e4d8e98317f44c69e9148172ded15a178402",
-      "bytes": 6512
-    },
-    "LICENSE": {
-      "sha256": "fffdb2bb462f481341a6656effb89f9ce85cf0d03f6f5202ac7b9a4f5f85eb01",
-      "bytes": 10747
-    },
-    "manifests/SHA256SUMS.txt": {
-      "sha256": "03776248b41beb40454abada4cf2602a15818b22e5daf95433e9540aa40dff0e",
-      "bytes": 1333
-    }
-  }
+  ]
 }
