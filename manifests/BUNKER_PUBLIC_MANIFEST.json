@@ -1,7 +1,7 @@
 {
   "project": "BUNKER_CORE",
   "release_type": "L0_PUBLIC_FOUNDATION_AND_KNOWLEDGE_FEED",
-  "generated_at_utc": "2026-12-11T03:50:20.877937+00:00",
+  "generated_at_utc": "2026-12-11T04:05:20.492774+00:00",
   "governance": {
     "offline_first": "ADR-001",
     "human_gate": "ADR-008",
