@@ -684,4 +684,899 @@
 
       <div class="audit-block">
         <h2>Estado Atual do Ecossistema (BUNKER-AUDIT-ARCH-001)</h2>
-        <p class="desc">Classificação transparente baseada em evidência op
+        <p class="desc">Classificação transparente baseada em evidência operacional verificável (ADR-010).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>Estado</th>
+                <th>Resumo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Constituição &amp; Frameworks (000–011)</td>
+                <td><span class="badge-state">CONSOLIDADA</span></td>
+                <td>Base normativa completa e protocolos de preservação documentados.</td>
+              </tr>
+              <tr>
+                <td>Storage Persistente (BUNKER_CORE)</td>
+                <td><span class="badge-state">ATIVO / PARCIAL</span></td>
+                <td>Descoberta por identidade de volume e zonas read-only/writable.</td>
+              </tr>
+              <tr>
+                <td>Inferência Local (llama.cpp / GGUF)</td>
+                <td><span class="badge-state">COMPROVADO</span></td>
+                <td>Modelos locais rodando offline via endpoints loopback.</td>
+              </tr>
+              <tr>
+                <td>PROMETHEUS (Engineering &amp; Interactive)</td>
+                <td><span class="badge-state">ATIVO / PARCIAL</span></td>
+                <td>SQLite WAL, texto, TTS e contenção de caminhos sob Human Gate.</td>
+              </tr>
+              <tr>
+                <td>ISAak™ L0 (Portal Público Edge)</td>
+                <td><span class="badge-state">ONLINE_OPTIONAL</span></td>
+                <td>Consulta pública somente leitura sobre BUNKER-000 a 011 e catálogo de camadas.</td>
+              </tr>
+              <tr>
+                <td>BUNKER_AGRO / FARM OPS</td>
+                <td><span class="badge-state">DOMÍNIO ATIVO</span></td>
+                <td>Gestão rural e telemetria offline-first em implantação.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="audit-block">
+        <h2>Teste Rápido de Segurança de Caminhos (PROMETHEUS Gate-004)</h2>
+        <p class="desc">Simula no navegador como o sistema bloqueia caminhos inválidos antes da aprovação humana.</p>
+        <div class="tool-row">
+          <button type="button" class="btn-sm sim-ex" data-val="hello.txt">Testar válido (hello.txt)</button>
+          <button type="button" class="btn-sm sim-ex" data-val="isolated/PROJECTS/BUNKER_LAB/hello.txt">Testar prefixo redundante</button>
+          <button type="button" class="btn-sm sim-ex" data-val="../secrets.env">Testar path traversal (..)</button>
+        </div>
+        <div class="tool-row">
+          <input type="text" id="sim-input" class="search-box" style="margin:0; flex:1;" value="hello.txt" aria-label="Caminho de teste" />
+          <button type="button" id="sim-btn" class="send-btn" style="padding:0.55rem 1rem;">Validar</button>
+        </div>
+        <div id="sim-out" class="tool-result ok"></div>
+      </div>
+
+      <div class="audit-block" style="margin-bottom:0;">
+        <h2>Verificador de Integridade SHA-256 Offline (BUNKER-009)</h2>
+        <p class="desc">Calcula o hash criptográfico localmente no navegador sem enviar arquivos para a rede.</p>
+        <div class="tool-row" style="align-items:center;">
+          <input type="file" id="sha-file" style="font-size:0.85rem; color:var(--text);" />
+          <button type="button" id="sha-doc-btn" class="btn-sm">Verificar documento aberto na Biblioteca</button>
+        </div>
+        <div id="sha-out" class="tool-result" style="font-family:var(--mono); font-size:0.8rem;">Selecione um arquivo ou clique no botão acima.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Preservar para compreender. Compreender para construir. Construir para evoluir.</span>
+    <div style="margin-top:0.35rem;">
+      <a href="manifests/KNOWLEDGE_LAYERS_FEED.json" target="_blank" rel="noopener">KNOWLEDGE_LAYERS_FEED.json</a> ·
+      <a href="manifests/BUNKER_PUBLIC_MANIFEST.json" target="_blank" rel="noopener">Manifesto JSON</a> ·
+      <a href="manifests/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* =====================================================================
+         NAVEGAÇÃO POR ABAS
+         ===================================================================== */
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const views = document.querySelectorAll(".view");
+
+      function switchTab(targetId) {
+        tabBtns.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tab") === targetId);
+        });
+        views.forEach(function (v) {
+          v.classList.toggle("active", v.id === targetId);
+        });
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      /* =====================================================================
+         BASE DE ALIMENTAÇÃO DAS 9 CAMADAS (MANUAIS, TIERs E AGENTES)
+         ===================================================================== */
+      const LAYERS_FEED = [
+        {
+          id: 0,
+          name: "Existência",
+          domain: "100 Survival",
+          tier: "TIER 1 Vida · TIER 2 Sobrevivência",
+          agent: "OPERATIONS_AGENT",
+          manuals: [
+            "Manuais de primeiros socorros, atendimento pré-hospitalar e emergência médica",
+            "Guias de potabilização, filtragem biológica/química e segurança hídrica",
+            "Protocolos de abrigo e continuidade (Modos Normal, Crise, Emergência e Reinício)"
+          ]
+        },
+        {
+          id: 1,
+          name: "Recursos Naturais",
+          domain: "200 Production",
+          tier: "TIER 2 Sobrevivência",
+          agent: "AGRO_AGENT",
+          manuals: [
+            "Manuais agronômicos por cultura (abacate, laranja, caju, café, banana, pitaia)",
+            "Manuais de motobombas, bombeamento trifásico e setores de irrigação",
+            "Guias de solo, nutrição mineral, fitopatologia e meteorologia GOES-19 (ACA v2.1)"
+          ]
+        },
+        {
+          id: 2,
+          name: "Energia",
+          domain: "300 Energy",
+          tier: "TIER 4 Energia",
+          agent: "ENERGY_AGENT",
+          manuals: [
+            "Manuais de inversores solares off-grid/híbridos, MPPT e diagramas unifilares",
+            "Datasheets e manuais de BMS para bancos de baterias LiFePO4",
+            "Manuais de geradores de contingência e classificação de cargas Classes A, B e C"
+          ]
+        },
+        {
+          id: 3,
+          name: "Infraestrutura",
+          domain: "400 Infra / 500 Manuf.",
+          tier: "TIER 3 Infraestrutura",
+          agent: "NETWORK_AGENT",
+          manuals: [
+            "Manuais de roteadores, switches e enlaces de rádio locais (Mikrotik / LAN)",
+            "Datasheets de microcontroladores ESP32, barramento MQTT e sensores de campo",
+            "Manuais de aterramento elétrico, proteção contra surtos e manutenção mecânica"
+          ]
+        },
+        {
+          id: 4,
+          name: "Computação",
+          domain: "600 Computing",
+          tier: "TIER 5 Engenharia",
+          agent: "CODEX_AGENT / LINUX_AGENT",
+          manuals: [
+            "Manual técnico Placa-Mãe AM5 MSI PRO B840M-P WIFI6E / PRO B840M-P (DDR5 até 256 GB)",
+            "Documentação Python 3.12, SQLite WAL, Linux/systemd e contrato de volume BUNKER_CORE",
+            "Guias de compilação e parâmetros offline de runtimes GGUF (llama.cpp / Ollama)"
+          ]
+        },
+        {
+          id: 5,
+          name: "Conhecimento",
+          domain: "700 Know. / 1000 Pres.",
+          tier: "TIER 1 a TIER 6",
+          agent: "KNOWLEDGE_AGENT",
+          manuals: [
+            "Série Constitucional completa BUNKER-000 a BUNKER-011",
+            "Manifestos SHA256SUMS.txt e índices de supersessão documental (RECON-007)",
+            "Guias de curadoria, taxonomia em 10 áreas e protocolo de backup Regra 3-2-1+"
+          ]
+        },
+        {
+          id: 6,
+          name: "Inteligência",
+          domain: "800 Intelligence",
+          tier: "TIER 5 Engenharia",
+          agent: "ISAak™ / KNOWLEDGE_AGENT",
+          manuals: [
+            "Especificações de chunking semântico, embeddings e bases vetoriais locais",
+            "Manifestos de modelos GGUF homologados (quantização, RAM, contexto e licença)",
+            "Estrutura de memória permanente (Lessons, Decisions, Incidents, Discoveries, Procedures)"
+          ]
+        },
+        {
+          id: 7,
+          name: "Automação",
+          domain: "900 Automation",
+          tier: "TIER 5 Engenharia",
+          agent: "AUTOMATION_AGENT",
+          manuals: [
+            "Contratos de ferramentas tipadas e allowlisted (Tool Registry — ADR-007)",
+            "Especificação de validação semântica fail-closed PROMETHEUS Gate-004 e Human Gates",
+            "Manuais de automação rural com intertravamento físico e estado seguro"
+          ]
+        },
+        {
+          id: 8,
+          name: "Expansão",
+          domain: "1100 Lab / 1200 Gov.",
+          tier: "TIER 6 Expansão",
+          agent: "OPERATIONS_AGENT",
+          manuals: [
+            "Registro de mutações acumuladas (BUNKER-010) e auditorias (BUNKER-AUDIT-ARCH-001)",
+            "Protocolos de laboratório isolado (BUNKER_QUANTUM — ADR-013) e GPU externa opcional",
+            "Regras de sanitização pública (ADR-012) e empacotamento comunitário"
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         DOCUMENTOS REAIS COMPLETOS (BUNKER-000 A BUNKER-011 + CATÁLOGO)
+         ===================================================================== */
+      const DOCS = [
+        {
+          code: "BUNKER-000",
+          title: "Constituição do BUNKER_CORE™",
+          path: "docs/foundation/BUNKER-000_CONSTITUICAO.md",
+          content: `# BUNKER-000 — CONSTITUIÇÃO DO BUNKER_CORE™
+**Documento Constitucional Fundacional**
+
+## PREÂMBULO
+O BUNKER_CORE nasce da necessidade de preservar, organizar, expandir e transmitir conhecimento, inteligência e capacidade operacional independentemente de infraestrutura externa. Seu propósito é garantir continuidade tecnológica, cognitiva, energética e produtiva.
+
+## ARTIGO I — DEFINIÇÃO OFICIAL
+Uma Infraestrutura Cognitiva, Energética e Tecnológica Permanente, organizada para preservar conhecimento, inteligência, memória, autonomia operacional e continuidade civilizacional.
+
+## ARTIGO II — MISSÃO
+Preservar conhecimento humano, garantir autonomia operacional, manter capacidade tecnológica local, reduzir dependências externas, promover aprendizado contínuo e assegurar continuidade em cenários adversos.
+
+## ARTIGO III — VISÃO
+Construir uma infraestrutura capaz de operar independentemente da internet, preservar conhecimento crítico, sustentar IA local e evoluir continuamente sem perda de identidade.
+
+## ARTIGO IV — PRINCÍPIOS FUNDAMENTAIS
+Continuidade, Preservação, Autonomia, Simplicidade Operacional, Modularidade, Resiliência e Utilidade.
+
+## ARTIGO V — LEI DA EVOLUÇÃO
+Nenhuma capacidade existente poderá ser destruída deliberadamente. Toda evolução deve ser aditiva, documentada e transformada em memória e conhecimento reutilizável.
+
+## ARTIGO VI — LEI DA MEMÓRIA
+Toda experiência relevante deverá ser registrada em lições, incidentes, decisões, descobertas e experiências.
+
+## ARTIGO VII — LEI DA PRESERVAÇÃO
+Manter backups, redundância, recuperação de desastres e documentação permanente.
+
+## ARTIGO VIII — LEI DA AUTONOMIA
+Buscar autonomia progressiva em conhecimento, computação, comunicação, energia, produção e automação.
+
+## ARTIGO IX — CONTINUIDADE TECNOLÓGICA
+Níveis operacionais: Normal, Crise, Emergência e Reinício.
+
+## ARTIGO X — DOMÍNIOS FUNDAMENTAIS
+Constitution (000), Survival (100), Production (200), Energy (300), Infrastructure (400), Manufacturing (500), Computing (600), Knowledge (700), Intelligence (800), Automation (900), Preservation (1000), Lab (1100) e Governance (1200).
+
+## ARTIGO XI — HIERARQUIA DAS DEPENDÊNCIAS
+Existência → Recursos Naturais → Energia → Infraestrutura → Computação → Conhecimento → Inteligência → Automação → Expansão.
+
+## ARTIGO XII — GOVERNANÇA CONSTITUCIONAL
+Toda decisão deve preservar conhecimento, aumentar autonomia, reduzir fragilidade e gerar capacidades reutilizáveis.
+
+## ARTIGO XIII — IDENTIDADE PERMANENTE
+Hardware e software podem mudar; missão, propósito e princípios permanecem.
+
+## ARTIGO XIV — DISPOSIÇÕES FINAIS
+O BUNKER_CORE não evolui por versões fechadas do ecossistema, mas por expansão contínua de capacidades.
+
+## DECLARAÇÃO CONSTITUCIONAL
+O BUNKER_CORE existe para preservar conhecimento, ampliar capacidades, fortalecer autonomia e garantir continuidade tecnológica através de uma infraestrutura permanente, adaptativa e acumulativa.`
+        },
+        {
+          code: "BUNKER-001",
+          title: "Manifesto do BUNKER_CORE™",
+          path: "docs/foundation/BUNKER-001_MANIFESTO.md",
+          content: `# BUNKER-001 — MANIFESTO DO BUNKER_CORE™
+**Documento Fundacional**
+
+## PREÂMBULO
+O conhecimento humano é um dos ativos mais valiosos já produzidos pela civilização. O BUNKER_CORE nasce como compromisso com a continuidade do conhecimento, da autonomia e da capacidade tecnológica.
+
+## NOSSA CRENÇA FUNDAMENTAL
+Acreditamos que conhecimento deve ser preservado, inteligência cultivada, autonomia fortalecida e evolução mantida continuamente.
+
+## O PROBLEMA
+O mundo moderno tornou-se dependente de internet, cadeias logísticas, plataformas centralizadas e energia abundante, criando fragilidade operacional.
+
+## NOSSA RESPOSTA
+O BUNKER_CORE busca resiliência, continuidade e preservação da capacidade de operar, produzir e evoluir.
+
+## O QUE É E O QUE NÃO É
+- **O que é:** Uma infraestrutura permanente destinada a preservar conhecimento, expandir capacidades, fortalecer autonomia e sustentar inteligência local.
+- **O que não é:** Não é apenas software, aplicação isolada, coleção estática de arquivos ou bunker físico. É uma infraestrutura viva e evolutiva.
+
+## PRINCÍPIOS FILOSÓFICOS
+- **Princípio da Memória:** Nada relevante deve ser perdido. Toda experiência possui valor e deve ser registrada.
+- **Princípio da Autonomia:** Autonomia é a capacidade crescente de operar com menos dependências externas.
+- **Princípio da Evolução:** O sistema evolui por acumulação de capacidades, nunca por destruição de conhecimento.
+- **Princípio da Continuidade:** Expandir quando possível, adaptar quando necessário, preservar quando crítico e reconstruir quando indispensável.
+- **Princípio da Utilidade:** Conhecimento deve gerar capacidade. Capacidade deve gerar autonomia. Autonomia deve gerar continuidade.
+
+## HIERARQUIA NATURAL
+Existência → Recursos Naturais → Energia → Infraestrutura → Computação → Conhecimento → Inteligência → Automação → Expansão.`
+        },
+        {
+          code: "BUNKER-002",
+          title: "Arquitetura Permanente",
+          path: "docs/foundation/BUNKER-002_ARQUITETURA_PERMANENTE.md",
+          content: `# BUNKER-002 — ARQUITETURA PERMANENTE DO BUNKER_CORE™
+**Documento Arquitetural Mestre**
+
+## 1. PROPÓSITO E PRINCÍPIO CENTRAL
+Definir a estrutura operacional, lógica, física e cognitiva do BUNKER_CORE. O sistema é organizado por dependências fundamentais: toda capacidade superior depende da estabilidade da camada inferior.
+
+## 2. AS 9 CAMADAS ARQUITETURAIS (0 A 8)
+- **Camada 0 — Existência:** Quem e o que o sistema deve proteger?
+- **Camada 1 — Recursos Naturais:** Quais recursos permitem continuidade material?
+- **Camada 2 — Energia:** Como a infraestrutura permanece alimentada?
+- **Camada 3 — Infraestrutura:** Onde os sistemas físicos e redes locais operam?
+- **Camada 4 — Computação:** Quais máquinas, sistemas e runtimes executam o núcleo?
+- **Camada 5 — Conhecimento:** O que deve ser armazenado, classificado e recuperado?
+- **Camada 6 — Inteligência:** Como o conhecimento gera compreensão e decisão?
+- **Camada 7 — Automação:** Como decisões transformam-se em ações repetíveis?
+- **Camada 8 — Expansão:** Como novas capacidades são incorporadas sem ruptura?
+
+## 3. DOMÍNIOS PERMANENTES (000 A 1200)
+000 Constitution, 100 Survival, 200 Production, 300 Energy, 400 Infrastructure, 500 Manufacturing, 600 Computing, 700 Knowledge, 800 Intelligence, 900 Automation, 1000 Preservation, 1100 Lab, 1200 Governance.
+
+## 4. FLUXOS ARQUITETURAIS FUNDAMENTAIS
+- **Arquitetura Física:** Painéis Solares → Banco de Baterias → Inversor → Núcleo BUNKER_CORE → Rede Local → Dispositivos.
+- **Arquitetura Lógica:** Dados → Conhecimento → Memória → Raciocínio → Decisão → Ação.
+- **Arquitetura Cognitiva:** Knowledge Base → Embeddings → RAG → Modelos Locais → ISAak™ → Operador.
+- **Relação entre Módulos:** Energy → Computing → Knowledge → ISAak™ → CODEX_OFFLINE → Automation → Agro.
+
+## 5. MODOS OPERACIONAIS
+Normal, Crise, Emergência e Reinício.`
+        },
+        {
+          code: "BUNKER-003",
+          title: "Governança Permanente",
+          path: "docs/foundation/BUNKER-003_GOVERNANCA.md",
+          content: `# BUNKER-003 — GOVERNANÇA DO BUNKER_CORE™
+**Documento Estrutural Permanente**
+
+## ARTIGO I E II — FINALIDADE E PRINCÍPIOS
+Preservar identidade, garantir coerência arquitetural, registrar decisões, controlar mudanças e proteger a continuidade operacional sob os princípios de Continuidade, Preservação, Autonomia, Utilidade, Resiliência e Compatibilidade.
+
+## ARTIGO III — HIERARQUIA DOCUMENTAL
+BUNKER-000 → BUNKER-001 → BUNKER-002 → BUNKER-003 → Frameworks → Procedimentos → Operação.
+
+## ARTIGO IV — ESTRUTURA DE DECISÃO
+Necessidade → Análise → Proposta → Avaliação → Implementação → Documentação → Memória.
+
+## ARTIGO V — CLASSES DE DECISÃO
+- **Classe A (Constitucional):** Alteração da missão ou princípios fundamentais.
+- **Classe B (Arquitetural):** Nova camada, núcleo ou contrato entre módulos.
+- **Classe C (Operacional):** Mudança em procedimento, serviço ou configuração.
+- **Classe D (Experimental):** Protótipo ou pesquisa ainda não incorporada.
+
+## ARTIGO VI A XVI — CONTROLES OBRIGATÓRIOS
+- Domínio de Governança: Charter, Strategy, Decisions, Standards, Policies, Roadmap e Audits.
+- Registro formal de decisões com problema, análise, alternativas e impactos;
+- Todo componente deve possuir identificação, documentação, dependências e estado operacional;
+- Auditoria permanente de integridade, documentação, backups, dependências e capacidades;
+- ISAak™, CODEX_OFFLINE e futuros agentes operam estritamente dentro da arquitetura permanente.`
+        },
+        {
+          code: "BUNKER-004",
+          title: "ISAak™ — Núcleo Cognitivo",
+          path: "docs/foundation/BUNKER-004_ISAAK.md",
+          content: `# BUNKER-004 — ISAak™
+**Núcleo Cognitivo Permanente do BUNKER_CORE™**
+
+## PREÂMBULO E DEFINIÇÃO (ARTIGOS I A III)
+Núcleo Cognitivo Permanente responsável pela organização, interpretação, recuperação, análise e utilização do conhecimento preservado, apoiando decisões e coordenando agentes sob autoridade do operador humano.
+- **Posição Arquitetural:** Energia → Computação → Conhecimento → ISAak™ → Automação → Operação.
+
+## FUNÇÕES E ARQUITETURA COGNITIVA (ARTIGOS IV E V)
+- **Funções Principais:** Memória, Conhecimento, Raciocínio, Orquestração e Assistência.
+- **Pipeline Cognitivo:** Documentos → Indexação → Embeddings → Base Vetorial → RAG → Modelo Local → ISAak™ → Operador.
+
+## MEMÓRIA PERMANENTE E CRITICIDADE (ARTIGOS VI E VII)
+- **Classes de Memória:** Lessons, Decisions, Incidents, Discoveries e Experiences.
+- **Escala de Criticidade:** TIER 1 Vida, TIER 2 Sobrevivência, TIER 3 Infraestrutura, TIER 4 Energia, TIER 5 Engenharia, TIER 6 Expansão.
+
+## ORQUESTRADOR E AGENTES ESPECIALIZADOS (ARTIGOS VIII A XII)
+- **Ciclo Evolutivo:** Observar → Detectar → Analisar → Propor → Executar → Documentar → Aprender.
+- **Agentes Especializados:** AGRO_AGENT, ENERGY_AGENT, KNOWLEDGE_AGENT, CODEX_AGENT e OPERATIONS_AGENT.
+- **Relação com CODEX_OFFLINE:** ISAak™ coordena e fornece contexto; CODEX_OFFLINE executa tarefas especializadas de desenvolvimento.
+- **Modos Operacionais:** Normal, Crise, Emergência e Reinício.`
+        },
+        {
+          code: "BUNKER-005",
+          title: "Knowledge System",
+          path: "docs/foundation/BUNKER-005_KNOWLEDGE_SYSTEM.md",
+          content: `# BUNKER-005 — KNOWLEDGE SYSTEM
+**Sistema de Conhecimento Permanente do BUNKER_CORE™**
+
+## ARTIGO I A III — DEFINIÇÃO, MISSÃO E PRINCÍPIOS
+Conjunto de estruturas, processos e mecanismos responsáveis por preservar, organizar, recuperar, contextualizar, expandir e transmitir conhecimento sob os princípios de Preservação, Utilidade, Acessibilidade, Contextualização e Evolução.
+
+## ARTIGO IV — ESCALA HIERÁRQUICA DE CRITICIDADE (TIERS)
+- **TIER 1 — Vida:** Conhecimento necessário à proteção imediata da vida.
+- **TIER 2 — Sobrevivência:** Água, alimentação, abrigo, segurança e primeiros recursos.
+- **TIER 3 — Infraestrutura:** Sistemas físicos, redes, ferramentas e manutenção básica.
+- **TIER 4 — Energia:** Geração, armazenamento, distribuição e recuperação energética.
+- **TIER 5 — Engenharia:** Computação, fabricação, automação e reconstrução técnica.
+- **TIER 6 — Expansão:** Pesquisa, otimização, novas capacidades e desenvolvimento futuro.
+
+## ARTIGO V A VII — TAXONOMIA, FONTES E MEMÓRIA
+- **Taxonomia Oficial:** Agriculture, Energy, Engineering, Computing, Medical, Science, Survival, Manufacturing, Operations e History.
+- **Fontes Aceitas:** Livros, artigos científicos, documentação técnica, manuais de equipamentos/procedimentos, cursos e experiências operacionais.
+- **Memória Operacional:** Lessons, Decisions, Incidents, Discoveries e Procedures.
+
+## ARTIGO VIII A XX — INDEXAÇÃO, RAG E PRESERVAÇÃO
+- **Metadados de Indexação:** Título, Categoria, TIER, Fonte, Data e Palavras-chave.
+- **Pipeline de Busca:** Palavras-chave → Busca Semântica → RAG → ISAak™ (Documento → Chunking → Embeddings → Base Vetorial).
+- **Conhecimento Crítico:** Backup Primário, Backup Secundário e Arquivo Histórico.`
+        },
+        {
+          code: "BUNKER-006",
+          title: "Energy Framework",
+          path: "docs/foundation/BUNKER-006_ENERGY_FRAMEWORK.md",
+          content: `# BUNKER-006 — ENERGY FRAMEWORK
+**Estrutura Energética Permanente do BUNKER_CORE™**
+
+## ARTIGO III E XIX — LEI DA PRIORIDADE ENERGÉTICA
+Energia possui precedência operacional sobre computação, conhecimento, inteligência e automação. Toda expansão tecnológica deve ser compatível com a capacidade energética disponível.
+
+## ARTIGO IV A VIII — FONTES, ARMAZENAMENTO E CARGAS
+- **Hierarquia de Fontes:** Solar, Hidráulica, Eólica, Biocombustíveis e Combustíveis Fósseis (contingência).
+- **Arquitetura Energética Oficial:** Painéis Solares → MPPT → Banco de Baterias (LiFePO4 prioritário) → Barramento Principal → Inversor → Distribuição → Cargas.
+- **Classificação de Cargas:** Classe A (Críticas: núcleo computacional, comunicação essencial, refrigeração vital), Classe B (Importantes) e Classe C (Auxiliares/não essenciais).
+- **Modos Energéticos:** Normal, Conservação, Crise, Emergência e Sobrevivência.
+
+## ARTIGO XVI — CICLO DE MANUTENÇÃO ENERGÉTICA
+Inspecionar → Medir → Diagnosticar → Intervir → Testar → Registrar → Aprender.`
+        },
+        {
+          code: "BUNKER-007",
+          title: "Agro Framework",
+          path: "docs/foundation/BUNKER-007_AGRO_FRAMEWORK.md",
+          content: `# BUNKER-007 — AGRO FRAMEWORK
+**Estrutura Agroprodutiva Permanente do BUNKER_CORE™**
+
+## ARTIGO III, IV E XXI — PRINCÍPIOS E HIERARQUIA AGROPRODUTIVA
+- **Princípios:** Produção, Sustentabilidade, Regeneração, Diversificação, Resiliência e Continuidade.
+- **Hierarquia Agroprodutiva:** Água → Solo → Sementes → Produção → Armazenamento → Distribuição.
+- **Lei da Soberania Produtiva:** Priorizar capacidades que aumentem a produção local de recursos essenciais.
+
+## ARTIGO V A XIII — DOMÍNIOS, ÁGUA, SOLO E AUTOMAÇÃO
+- **8 Domínios Agrícolas:** Agriculture, Irrigation, Seeds, Soil, Livestock, Agroforestry, Storage e Processing.
+- **Gestão Hídrica:** Captação → Armazenamento → Bombeamento → Filtragem → Distribuição → Aplicação → Medição → Manutenção.
+- **Sistema de Solo:** Monitoramento de fertilidade química, matéria orgânica, estrutura, compactação, umidade e atividade biológica.
+- **Automação Agrícola:** Integração com ESP32, MQTT, sensores e apoio agronômico do ISAak™, exigindo limites físicos, intertravamento, estado seguro e confirmação humana para ações críticas.`
+        },
+        {
+          code: "BUNKER-008",
+          title: "CODEX_OFFLINE",
+          path: "docs/foundation/BUNKER-008_CODEX_OFFLINE.md",
+          content: `# BUNKER-008 — CODEX_OFFLINE
+**Infraestrutura Permanente de Engenharia e Desenvolvimento do BUNKER_CORE™**
+
+## ARTIGO I A IV — DEFINIÇÃO, MISSÃO E MATERIALIZAÇÃO
+Infraestrutura permanente de engenharia, desenvolvimento, automação e geração de software do BUNKER_CORE.
+- **Princípio Fundamental:** Procedimento → Script → Sistema → Automação → Capacidade.
+- **Papel Arquitetural:** Knowledge System → ISAak™ → CODEX_OFFLINE → Automação → Infraestrutura.
+
+## ARTIGO VI A XVII — FLUXO, COMPONENTES E AGENTES
+- **Fluxo Funcional:** Ideia → Prompt → ISAak™ → CODEX → Código → Teste → Implantação.
+- **8 Componentes:** Models, Projects, Automations, Scripts, Templates, APIs, Docs e Tests.
+- **Agentes Especializados:** Python Agent, Linux Agent, Network Agent, Agro Agent e Automation Agent.
+- **Laboratório de Ideias:** Ideia → Protótipo → Teste → Validação → Produção.`
+        },
+        {
+          code: "BUNKER-009",
+          title: "Preservation Protocol",
+          path: "docs/foundation/BUNKER-009_PRESERVATION_PROTOCOL.md",
+          content: `# BUNKER-009 — PRESERVATION PROTOCOL
+**Protocolo Permanente de Preservação do BUNKER_CORE™**
+
+## ARTIGO I A VIII — MISSÃO, CLASSES E REGRA 3-2-1+
+- **Princípio Fundamental:** Nenhum conhecimento crítico deve existir em apenas um local.
+- **Pilares:** Memória, Documentação, Redundância, Recuperação e Continuidade.
+- **Estrutura Oficial:** Backups, Archives, Snapshots, Recovery, History e Audits.
+- **Classes de Ativos:** Classe A (Crítica), Classe B (Estratégica) e Classe C (Operacional).
+- **Regra 3-2-1+:** Mínimo 3 cópias dos ativos críticos, em pelo menos 2 mídias ou sistemas independentes, 1 cópia offline separada do ambiente principal e 1 arquivo histórico permanente.
+
+## ARTIGO XV A XX — INTEGRIDADE E RECUPERAÇÃO
+- **Preservação de IA:** Modelos, embeddings, bases vetoriais e agentes preservados com manifestos SHA-256.
+- **Ciclo de Recuperação de Desastre:** Falha → Diagnóstico → Recuperação → Validação → Retorno Operacional.
+- **5 Modos de Recuperação:** Arquivo, Projeto, Domínio, Sistema e Reconstrução Total.
+- **Continuidade Geracional:** Transferência estruturada de conhecimento entre gerações.`
+        },
+        {
+          code: "BUNKER-010",
+          title: "Evolution Law",
+          path: "docs/foundation/BUNKER-010_EVOLUTION_LAW.md",
+          content: `# BUNKER-010 — EVOLUTION LAW
+**Lei da Evolução Permanente do BUNKER_CORE™**
+
+## PRINCÍPIOS E LEIS EVOLUTIVAS
+- **Princípio Fundamental:** Toda evolução deve aumentar capacidades sem destruir capacidades, memória ou acesso histórico existentes.
+- **Rejeição de Versões Fechadas do Ecossistema:** O BUNKER_CORE evolui por capacidades e mutações acumuladas (MUT-AAAA-NNNN), enquanto componentes técnicos individuais mantêm versionamento, commits, tags e hashes.
+- **Leis Consolidadas:** Lei da Acumulação, Lei da Memória Evolutiva, Lei da Identidade Permanente, Lei da Não Regressão, Lei da Compatibilidade Histórica, Lei da Adaptabilidade e Lei da Reversibilidade Proporcional.
+- **Classes de Evolução:** Constitucional, Arquitetural, Operacional e Experimental.`
+        },
+        {
+          code: "BUNKER-011",
+          title: "Executive Overview",
+          path: "docs/foundation/BUNKER-011_EXECUTIVE_OVERVIEW.md",
+          content: `# BUNKER-011 — EXECUTIVE OVERVIEW
+**Visão Estratégica Oficial do BUNKER_CORE™ (Master Edition)**
+
+## A PERGUNTA FUNDADORA E SÍNTESE
+Como preservar conhecimento, inteligência e capacidade operacional independentemente das mudanças tecnológicas?
+O BUNKER_CORE™ responde integrando infraestrutura física, energia, biblioteca offline classificada, IA local (ISAak™), engenharia local (CODEX_OFFLINE) e produção agrícola governada.
+
+## APLICAÇÃO E VISÃO DE 10 ANOS
+- **Aplicação na Fazenda:** Integra sensores, irrigação, meteorologia local, IA offline e conhecimento agronômico em uma única arquitetura operacional.
+- **Visão de 10 Anos:** Biblioteca offline massiva classificada por criticidade, IA local especializada, automação rural governada, gestão energética resiliente e continuidade geracional do conhecimento humano.`
+        },
+        {
+          code: "FEED-000",
+          title: "Catálogo de Bases & Manuais por Camada (0–8)",
+          path: "manifests/KNOWLEDGE_LAYERS_FEED.json",
+          content: `# CATÁLOGO DE ALIMENTAÇÃO DE INFORMAÇÕES E MANUAIS (CAMADAS 0 A 8)
+**Contrato Operacional para Agentes (BUNKER-004 / BUNKER-005 / BUNKER-009)**
+
+## PIPELINE OFICIAL DE INGESTÃO DE MANUAIS E FONTES
+Fonte Original → Curadoria → Metadados e TIER → Armazenamento Original (Regra 3-2-1+) → Chunking e Embeddings Locais → Índice de Busca → RAG e ISAak™.
+
+## METADADOS OBRIGATÓRIOS POR MANUAL / DOCUMENTO
+Título, Camada (0–8), Domínio (000–1200), Categoria Taxonômica, Criticidade (TIER 1–6), Classe de Preservação (A/B/C), Modelo de Equipamento ou Software, Versão/Edição, Estado de Validação e Hash SHA-256.
+
+## BASES E MANUAIS CATALOGADOS POR CAMADA
+- **Camada 0 — Existência (TIER 1–2 | OPERATIONS_AGENT):** Manuais de primeiros socorros, emergência médica, potabilização de água e planos de contingência.
+- **Camada 1 — Recursos Naturais (TIER 2 | AGRO_AGENT):** Manuais agronômicos (abacate, laranja, caju, café, banana, pitaia), manuais de bombas trifásicas/irrigação, guias de solo/nutrição/fitopatologia (BUNKER AGRO SCIENCE) e manual meteorológico GOES-19 (ACA v2.1).
+- **Camada 2 — Energia (TIER 4 | ENERGY_AGENT):** Manuais de inversores off-grid/híbridos, MPPT, BMS/baterias LiFePO4, diagramas unifilares e geradores de contingência.
+- **Camada 3 — Infraestrutura (TIER 3 | NETWORK_AGENT):** Manuais de roteadores/enlaces locais (Mikrotik), datasheets ESP32/MQTT/sensores e manutenção elétrica/mecânica.
+- **Camada 4 — Computação (TIER 5 | CODEX_AGENT):** Manual técnico da placa-mãe AM5 MSI PRO B840M-P WIFI6E / PRO B840M-P (DDR5 até 256 GB, M.2, BIOS), Python 3.12, SQLite WAL, Linux/systemd, llama.cpp/GGUF e contrato de armazenamento persistente BUNKER_CORE (ADR-005).
+- **Camada 5 — Conhecimento (TIER 1–6 | KNOWLEDGE_AGENT):** Documentos BUNKER-000 a BUNKER-011, manifestos SHA256SUMS.txt, índices de supersessão documental e protocolos 3-2-1+.
+- **Camada 6 — Inteligência (TIER 5 | ISAak™):** Especificações de embeddings/RAG, manifestos de modelos GGUF homologados (ADR-006) e memória estruturada (Lessons, Decisions, Incidents, Discoveries, Procedures, Experiences).
+- **Camada 7 — Automação (TIER 5 | AUTOMATION_AGENT):** Tool Registry tipado/allowlisted (ADR-007), validação semântica fail-closed PROMETHEUS Gate-004 e Human Gates (ADR-008).
+- **Camada 8 — Expansão (TIER 6 | OPERATIONS_AGENT):** Registro de mutações acumuladas (BUNKER-010), auditorias (BUNKER-AUDIT-ARCH-001), laboratório isolado BUNKER_QUANTUM (ADR-013) e regras de sanitização pública (ADR-012).`
+        }
+      ];
+
+      /* =====================================================================
+         CHAT ISAAK L0
+         ===================================================================== */
+      const ENDPOINT = "/agents/isaak-l0/default";
+      const edgePill = document.getElementById("edge-pill");
+      const edgePillText = document.getElementById("edge-pill-text");
+      const offlineBanner = document.getElementById("offline-banner");
+      const chatMessages = document.getElementById("chat-messages");
+      const chatForm = document.getElementById("chat-form");
+      const chatInput = document.getElementById("chat-input");
+      const chatSend = document.getElementById("chat-send");
+      const chips = document.querySelectorAll(".chip");
+
+      let agentOnline = false;
+      let busy = false;
+
+      function setChatAvailability(online, label) {
+        agentOnline = online;
+        edgePill.className = "status-pill " + (online ? "online" : "offline");
+        edgePillText.textContent = label;
+        offlineBanner.classList.toggle("visible", !online);
+        chatInput.disabled = !online || busy;
+        chatSend.disabled = !online || busy;
+        chips.forEach(function (c) { c.disabled = !online || busy; });
+      }
+
+      async function checkAgent() {
+        if (window.location.protocol === "file:" || !navigator.onLine) {
+          setChatAvailability(false, "Modo Offline");
+          return;
+        }
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(function () { ctrl.abort(); }, 4000);
+          const res = await fetch(ENDPOINT, { method: "GET", signal: ctrl.signal });
+          clearTimeout(t);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.status === "ONLINE_L0") {
+              setChatAvailability(true, "ISAak™ L0 Online");
+              return;
+            }
+          }
+        } catch (_) {}
+        setChatAvailability(false, "Modo Offline");
+      }
+
+      function appendMessage(role, author, text) {
+        const div = document.createElement("div");
+        div.className = "msg " + role;
+        const span = document.createElement("span");
+        span.className = "msg-author";
+        span.textContent = author;
+        div.appendChild(span);
+        div.appendChild(document.createTextNode(text));
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return div;
+      }
+
+      function askIsaakDirect(question) {
+        switchTab("view-chat");
+        if (!agentOnline || busy) return;
+        chatInput.value = question;
+        chatForm.dispatchEvent(new Event("submit"));
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          askIsaakDirect(chip.getAttribute("data-q") || "");
+        });
+      });
+
+      chatInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          chatForm.dispatchEvent(new Event("submit"));
+        }
+      });
+
+      chatForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const prompt = chatInput.value.trim();
+        if (!prompt || !agentOnline || busy) return;
+
+        busy = true;
+        chatInput.value = "";
+        setChatAvailability(true, "Processando...");
+        appendMessage("user", "Você", prompt);
+        const pending = appendMessage("assistant", "ISAak™ L0", "Consultando base constitucional e catálogo de camadas...");
+
+        try {
+          const res = await fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json; charset=utf-8" },
+            body: JSON.stringify({ prompt: prompt })
+          });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok) throw new Error(data.error || "Erro HTTP " + res.status);
+
+          pending.lastChild.nodeValue = data.answer || "Sem resposta.";
+        } catch (err) {
+          pending.className = "msg error";
+          pending.firstChild.textContent = "Aviso";
+          pending.lastChild.nodeValue = (err && err.message) ? err.message : "Falha na comunicação.";
+        } finally {
+          busy = false;
+          checkAgent();
+        }
+      });
+
+      window.addEventListener("online", checkAgent);
+      window.addEventListener("offline", checkAgent);
+      checkAgent();
+
+      /* =====================================================================
+         BIBLIOTECA & CATÁLOGO DE MANUAIS
+         ===================================================================== */
+      const docSearch = document.getElementById("doc-search");
+      const docList = document.getElementById("doc-list");
+      const readerPath = document.getElementById("reader-path");
+      const readerBody = document.getElementById("reader-body");
+      const readerRaw = document.getElementById("reader-raw");
+      const btnRaw = document.getElementById("btn-raw");
+      const btnCopyDoc = document.getElementById("btn-copy-doc");
+      const btnOpenMd = document.getElementById("btn-open-md");
+
+      let currentDoc = 0;
+      let rawMode = false;
+
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function renderMd(md) {
+        let html = "";
+        let inList = false;
+        md.split("\n").forEach(function (raw) {
+          const line = raw.trim();
+          if (!line) {
+            if (inList) { html += "</ul>"; inList = false; }
+            return;
+          }
+          if (line.startsWith("# ")) {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += "<h3>" + esc(line.slice(2)) + "</h3>";
+          } else if (line.startsWith("## ")) {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += "<h4>" + esc(line.slice(3)) + "</h4>";
+          } else if (line.startsWith("- ")) {
+            if (!inList) { html += "<ul>"; inList = true; }
+            html += "<li>" + esc(line.slice(2)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") + "</li>";
+          } else {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += "<p>" + esc(line).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") + "</p>";
+          }
+        });
+        if (inList) html += "</ul>";
+        return html;
+      }
+
+      function openDoc(idx) {
+        currentDoc = idx;
+        const d = DOCS[idx];
+        readerPath.textContent = d.path;
+        btnOpenMd.href = d.path;
+        readerBody.innerHTML = renderMd(d.content);
+        readerRaw.textContent = d.content;
+        document.querySelectorAll(".doc-item").forEach(function (el) {
+          el.classList.toggle("active", Number(el.getAttribute("data-i")) === idx);
+        });
+      }
+
+      function renderDocMenu(q) {
+        const term = (q || "").trim().toLowerCase();
+        docList.innerHTML = "";
+        DOCS.forEach(function (d, i) {
+          if (term && (d.code + " " + d.title + " " + d.content).toLowerCase().indexOf(term) === -1) return;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "doc-item" + (i === currentDoc ? " active" : "");
+          b.setAttribute("data-i", String(i));
+          b.innerHTML = "<small>" + esc(d.code) + "</small><span>" + esc(d.title) + "</span>";
+          b.addEventListener("click", function () { openDoc(i); });
+          docList.appendChild(b);
+        });
+      }
+
+      docSearch.addEventListener("input", function () { renderDocMenu(docSearch.value); });
+
+      btnRaw.addEventListener("click", function () {
+        rawMode = !rawMode;
+        readerBody.style.display = rawMode ? "none" : "block";
+        readerRaw.style.display = rawMode ? "block" : "none";
+        btnRaw.textContent = rawMode ? "Ver Formatado" : "Texto Bruto";
+      });
+
+      btnCopyDoc.addEventListener("click", function () {
+        navigator.clipboard.writeText(DOCS[currentDoc].content).then(function () {
+          btnCopyDoc.textContent = "Copiado!";
+          setTimeout(function () { btnCopyDoc.textContent = "Copiar"; }, 1500);
+        });
+      });
+
+      renderDocMenu("");
+      openDoc(0);
+
+      /* =====================================================================
+         ABA 3: RENDERIZAÇÃO DAS CAMADAS ALIMENTADAS + SIMULADOR + SHA-256
+         ===================================================================== */
+      const layersGrid = document.getElementById("layers-grid");
+      LAYERS_FEED.forEach(function (l) {
+        const card = document.createElement("div");
+        card.className = "layer-item";
+
+        const itemsHtml = l.manuals.map(function (m) {
+          return "<li>" + esc(m) + "</li>";
+        }).join("");
+
+        card.innerHTML =
+          '<div>' +
+            '<div class="layer-head">' +
+              '<strong>Camada ' + l.id + ' · ' + esc(l.name) + '</strong>' +
+              '<span class="layer-tag">' + esc(l.domain) + '</span>' +
+            '</div>' +
+            '<div class="layer-meta" style="margin:0.35rem 0 0.55rem;">' + esc(l.tier) + ' · Agente: ' + esc(l.agent) + '</div>' +
+            '<ul class="layer-manuals">' + itemsHtml + '</ul>' +
+          '</div>' +
+          '<div class="layer-actions">' +
+            '<span class="layer-meta">Base BUNKER-005</span>' +
+            '<button type="button" class="btn-sm layer-ask-btn">Perguntar ao ISAak™</button>' +
+          '</div>';
+
+        const askBtn = card.querySelector(".layer-ask-btn");
+        askBtn.addEventListener("click", function () {
+          askIsaakDirect("Quais bases de informação, manuais e critérios alimentam a Camada " + l.id + " (" + l.name + ") no BUNKER_CORE?");
+        });
+
+        layersGrid.appendChild(card);
+      });
+
+      const simInput = document.getElementById("sim-input");
+      const simBtn = document.getElementById("sim-btn");
+      const simOut = document.getElementById("sim-out");
+
+      function runSim() {
+        const val = (simInput.value || "").trim().replace(/\\/g, "/");
+        if (!val || val.startsWith("/") || val.split("/").indexOf("..") !== -1) {
+          simOut.className = "tool-result fail";
+          simOut.textContent = "BLOQUEADO (Gate-004): Caminho absoluto, vazio ou traversal ('..') rejeitado antes do Human Gate.";
+          return;
+        }
+        const first = val.split("/")[0].toLowerCase();
+        if (["isolated", "projects", "bunker_lab", "missions"].indexOf(first) !== -1) {
+          simOut.className = "tool-result fail";
+          simOut.textContent = "BLOQUEADO (Gate-004): Prefixo redundante '" + first + "/' rejeitado sem reescrita silenciosa.";
+          return;
+        }
+        simOut.className = "tool-result ok";
+        simOut.textContent = "APROVADO (Gate-004): '" + val + "' válido. Aguardando confirmação humana (ADR-008) para execução isolada.";
+      }
+
+      document.querySelectorAll(".sim-ex").forEach(function (b) {
+        b.addEventListener("click", function () {
+          simInput.value = b.getAttribute("data-val") || "";
+          runSim();
+        });
+      });
+      simBtn.addEventListener("click", runSim);
+      runSim();
+
+      /* Pure-JS SHA-256 */
+      const K = new Uint32Array([
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ]);
+      function rotr(n, x) { return (x >>> n) | (x << (32 - n)); }
+      function sha256(bytes) {
+        const len = bytes.length;
+        const padLen = (((len + 8) >> 6) + 1) << 6;
+        const p = new Uint8Array(padLen);
+        p.set(bytes);
+        p[len] = 0x80;
+        const v = new DataView(p.buffer);
+        v.setUint32(padLen - 8, Math.floor((len * 8) / 0x100000000), false);
+        v.setUint32(padLen - 4, (len * 8) >>> 0, false);
+        let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+        const w = new Uint32Array(64);
+        for (let off = 0; off < padLen; off += 64) {
+          for (let i = 0; i < 16; i++) w[i] = v.getUint32(off + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(7,w[i-15]) ^ rotr(18,w[i-15]) ^ (w[i-15]>>>3);
+            const s1 = rotr(17,w[i-2]) ^ rotr(19,w[i-2]) ^ (w[i-2]>>>10);
+            w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
+          }
+          let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(6,e) ^ rotr(11,e) ^ rotr(25,e);
+            const ch = (e & f) ^ ((~e) & g);
+            const t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+            const S0 = rotr(2,a) ^ rotr(13,a) ^ rotr(22,a);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) | 0;
+            h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+          }
+          h0=(h0+a)|0; h1=(h1+b)|0; h2=(h2+c)|0; h3=(h3+d)|0; h4=(h4+e)|0; h5=(h5+f)|0; h6=(h6+g)|0; h7=(h7+h)|0;
+        }
+        return [h0,h1,h2,h3,h4,h5,h6,h7].map(function(x){return (x>>>0).toString(16).padStart(8,"0");}).join("");
+      }
+
+      const shaFile = document.getElementById("sha-file");
+      const shaDocBtn = document.getElementById("sha-doc-btn");
+      const shaOut = document.getElementById("sha-out");
+
+      shaFile.addEventListener("change", function () {
+        const f = shaFile.files && shaFile.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = function () {
+          const b = new Uint8Array(r.result);
+          shaOut.textContent = f.name + " → " + sha256(b);
+        };
+        r.readAsArrayBuffer(f);
+      });
+
+      shaDocBtn.addEventListener("click", function () {
+        const d = DOCS[currentDoc];
+        const b = new TextEncoder().encode(d.content.trim() + "\n");
+        shaOut.textContent = d.code + " → " + sha256(b);
+      });
+    })();
+  </script>
+</body>
+</html>
