@@ -4,10 +4,18 @@
   "main": "src/worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "404-page"
+  },
+  "vars": {
+    "AI_GATEWAY_ID": "bunker-gateway",
+    "CHAT_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "EMBEDDING_MODEL": "@cf/baai/bge-small-en-v1.5"
   },
   "ai": {
     "binding": "AI"
@@ -24,6 +32,25 @@
     {
       "tag": "v1",
       "new_sqlite_classes": ["IsaakPublicAgent"]
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bunker_core_l0",
+      "database_id": "b5a7e46d-6032-4954-a464-c9523259bb7b"
+    }
+  ],
+  "vectorize": [
+    {
+      "binding": "VECTOR_INDEX",
+      "index_name": "bunker-catalog-v2"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUNKER_ASSETS",
+      "bucket_name": "bunker-airgap-assets"
     }
   ]
 }
