@@ -1,25 +1,28 @@
 {
-  "schema": "bunker.knowledge.layers_feed.v1",
+  "schema": "bunker.knowledge.layers_feed.v2",
+  "scope": "Modern Stack + Civilizational Reconstruction Tech Tree (Level 0 -> Middle Ages -> Modern Era)",
   "governance": {
     "constitution": "BUNKER-000",
     "architecture": "BUNKER-002",
     "cognitive_core": "BUNKER-004",
     "knowledge_system": "BUNKER-005",
     "preservation": "BUNKER-009",
+    "evidence_rule": "ADR-010",
     "sanitization": "ADR-012"
   },
   "ingestion_pipeline": [
-    "Fonte Original (Manual, Livro, Datasheet, Procedimento)",
+    "Fonte Original (Manual Moderno, Tratado Histórico, Datasheet, Procedimento)",
     "Curadoria (Relevância, Confiabilidade, Permanência)",
-    "Atribuição de Metadados (Título, Categoria, TIER, Versão, Modelo, SHA-256)",
+    "Atribuição de Metadados (Título, Camada, Era Tecnológica, TIER, Modelo, SHA-256)",
     "Preservação Original (Regra 3-2-1+)",
     "Chunking e Embeddings Locais",
-    "Indexação Vetorial e Recuperação RAG por Camada"
+    "Indexação Vetorial e Recuperação RAG por Camada e Era"
   ],
   "required_metadata_fields": [
     "title",
     "layer_id",
     "domain_code",
+    "tech_era",
     "taxonomy_category",
     "criticality_tier",
     "preservation_class",
@@ -38,10 +41,16 @@
       "preservation_class": "Classe A — Crítica",
       "responsible_agent": "OPERATIONS_AGENT",
       "architectural_question": "Quem e o que o sistema deve proteger?",
-      "accepted_knowledge_bases": [
+      "modern_knowledge_bases": [
         "Manuais de primeiros socorros, atendimento pré-hospitalar e emergência médica",
         "Guias de potabilização, filtragem biológica/química e segurança hídrica",
-        "Protocolos de abrigo, evacuação e continuidade em modos Crise, Emergência e Reinício"
+        "Protocolos de abrigo e continuidade em modos Normal, Crise, Emergência e Reinício"
+      ],
+      "civilizational_bootstrap_bases": [
+        "Purificação de água sem eletricidade (filtros lentos de areia, carvão vegetal ativado, cerâmica porosa e destilação solar/térmica)",
+        "Conservação de alimentos sem refrigeração (salga a seco, salmoura, defumação a frio/quente, fermentação lática e adegas subterrâneas)",
+        "Saneamento básico isolado (fossas secas compostáveis, gestão de resíduos e produção de sabão a partir de cinzas/potassa e gorduras)",
+        "Medicina de contingência, assepsia, redução de fraturas e farmacopeia botânica básica"
       ],
       "cataloged_manuals": [
         {
@@ -49,6 +58,12 @@
           "title": "BUNKER-000 Constituição (Artigos IX e XI) & BUNKER-005 TIER 1–2",
           "type": "Normativo Fundacional",
           "status": "CONSOLIDADO"
+        },
+        {
+          "id": "MAN-L0-BOOT-01",
+          "title": "Guia de Potabilização, Saneamento e Conservação Pré-Industrial (Nível 0)",
+          "type": "Especificação de Curadoria (Bootstrap)",
+          "status": "CATALOGADO_PARA_INGESTAO"
         }
       ]
     },
@@ -60,11 +75,16 @@
       "preservation_class": "Classe A — Crítica",
       "responsible_agent": "AGRO_AGENT",
       "architectural_question": "Quais recursos materiais permitem continuidade física?",
-      "accepted_knowledge_bases": [
+      "modern_knowledge_bases": [
         "Manuais agronômicos por cultura (abacate, laranja, caju, café, banana, pitaia)",
         "Manuais técnicos de motobombas, bombeamento trifásico e dimensionamento hidráulico de irrigação",
-        "Guias de fertilidade do solo, análise química, matéria orgânica, fitopatologia e entomologia (BUNKER AGRO SCIENCE)",
-        "Protocolos de preservação de sementes, viveiros e meteorologia satelital (GOES-19 / Anel Climático)"
+        "Guias de fertilidade do solo, nutrição mineral, fitopatologia e meteorologia satelital GOES-19 (ACA v2.1)"
+      ],
+      "civilizational_bootstrap_bases": [
+        "Sistema agrário medieval de rotação trienal (cereal de inverno, leguminosa de primavera fixadora de nitrogênio e pousio/pastagem)",
+        "Tecnologia agrária histórica: arado pesado de aiveca (carruca), grade de dentes, coleira peitoral rígida de tração animal e ferraduras",
+        "Correção de solo sem fertilizantes sintéticos (calagem com calcário calcinado, cinzas de madeira, esterco curtido, biochar e adubação verde)",
+        "Seleção, secagem e armazenamento hermético de sementes crioulas, apicultura e piscicultura em tanques escavados"
       ],
       "cataloged_manuals": [
         {
@@ -78,6 +98,12 @@
           "title": "Manual Operacional Anel Climático do Araguaia (ACA v2.1 — GOES-19)",
           "type": "Manual Técnico / Meteorologia",
           "status": "DOCUMENTADO"
+        },
+        {
+          "id": "MAN-L1-BOOT-01",
+          "title": "Tratado de Rotação Trienal, Tração Animal, Biochar e Sementes Crioulas",
+          "type": "Especificação de Curadoria (Bootstrap)",
+          "status": "CATALOGADO_PARA_INGESTAO"
         }
       ]
     },
@@ -89,11 +115,16 @@
       "preservation_class": "Classe A — Crítica",
       "responsible_agent": "ENERGY_AGENT",
       "architectural_question": "Como a infraestrutura permanece alimentada?",
-      "accepted_knowledge_bases": [
-        "Manuais de inversores solares off-grid/híbridos, controladores de carga MPPT e diagramas unifilares",
+      "modern_knowledge_bases": [
+        "Manuais de inversores solares off-grid/híbridos, controladores MPPT e diagramas unifilares",
         "Datasheets e manuais de BMS para bancos de baterias LiFePO4 (ciclos, tensão de corte, balanceamento)",
-        "Manuais de manutenção de geradores de contingência (biocombustíveis / fósseis) e quadros de transferência",
-        "Tabelas de classificação de cargas (Classe A Críticas, Classe B Importantes, Classe C Auxiliares)"
+        "Manuais de geradores de contingência e classificação de cargas Classes A, B e C"
+      ],
+      "civilizational_bootstrap_bases": [
+        "Engenharia de Rodas d'Água medievais e pré-industriais: roda inferior (undershot), roda de peito (breastshot) e roda de cubos superiores (overshot, ~70-85% eficiência) com calhas e açudes",
+        "Engenharia de Moinhos Eólicos: moinho de poste giratório (post mill) e moinho de torre fixa com cúpula orientável (tower mill), velas de treliça e freio de cinta",
+        "Transmissão mecânica de potência: eixos horizontais/verticais, engrenagens de coroa e carreto (lantern pinion), cames (cams) e martelos pilões hidráulicos (trip hammers)",
+        "Transição eletromecânica: enrolamento de bobinas de cobre, ímãs permanentes, dínamos de corrente contínua, alternadores e micro-hidrelétricas"
       ],
       "cataloged_manuals": [
         {
@@ -101,6 +132,12 @@
           "title": "BUNKER-006 Energy Framework — Lei da Prioridade Energética e Arquitetura LiFePO4",
           "type": "Framework Operacional",
           "status": "CONSOLIDADO"
+        },
+        {
+          "id": "MAN-L2-BOOT-01",
+          "title": "Manual de Dimensionamento Hidráulico e Eólico: Rodas d'Água, Moinhos e Transmissões Mecânicas",
+          "type": "Especificação de Curadoria (Bootstrap)",
+          "status": "CATALOGADO_PARA_INGESTAO"
         }
       ]
     },
@@ -112,10 +149,16 @@
       "preservation_class": "Classe B — Estratégica",
       "responsible_agent": "NETWORK_AGENT / OPERATIONS_AGENT",
       "architectural_question": "Onde os sistemas físicos e redes locais isoladas operam?",
-      "accepted_knowledge_bases": [
-        "Manuais de configuração de roteadores, switches e enlaces sem fio locais (Mikrotik / LAN isolada)",
-        "Datasheets de microcontroladores ESP32, barramento MQTT e sensores de campo (pressão, vazão, umidade)",
-        "Manuais de manutenção elétrica, aterramento, proteção contra surtos e fabricação/reparo mecânico"
+      "modern_knowledge_bases": [
+        "Manuais de roteadores, switches e enlaces de rádio locais (Mikrotik / LAN isolada)",
+        "Datasheets de microcontroladores ESP32, barramento MQTT e sensores de campo",
+        "Manuais de aterramento elétrico, proteção contra surtos e manutenção mecânica"
+      ],
+      "civilizational_bootstrap_bases": [
+        "Arquitetura residencial medieval e vernacular: enxaimel (timber framing com encaixes de espiga, mecha e cavilhas de madeira sem pregos metálicos)",
+        "Paredes de pau-a-pique (wattle and daub: trama de varas entrelaçadas rebocada com barro, palha e cal) e adobe/taipa de pilão",
+        "Alvenaria de pedra seca e pedra argamassada: calcinação de pedra calcária (~900 °C) para cal aérea e argamassas pozolânicas",
+        "Coberturas de colmo (thatch), telha cerâmica queimada e ardósia; lareiras com chaminé de tiragem, cisternas abobadadas e pontes em arco de compressão"
       ],
       "cataloged_manuals": [
         {
@@ -123,26 +166,39 @@
           "title": "Ciclo de Manutenção Física e Telemetria Rural (BUNKER-006 Art. XVI & BUNKER-007 Art. VIII)",
           "type": "Procedimento Técnico",
           "status": "CONSOLIDADO"
+        },
+        {
+          "id": "MAN-L3-BOOT-01",
+          "title": "Guia de Arquitetura Vernacular, Enxaimel, Alvenaria de Pedra e Fornos de Cal",
+          "type": "Especificação de Curadoria (Bootstrap)",
+          "status": "CATALOGADO_PARA_INGESTAO"
         }
       ]
     },
     {
       "layer_id": 4,
       "name": "Computação",
-      "domain": "600 Computing",
+      "domain": "600 Computing / 500 Manufacturing",
       "criticality_tier": "TIER 5 — Engenharia",
       "preservation_class": "Classe A — Crítica",
       "responsible_agent": "CODEX_AGENT / LINUX_AGENT",
-      "architectural_question": "Quais máquinas, sistemas e runtimes executam o núcleo?",
-      "accepted_knowledge_bases": [
-        "Manuais de hardware e pinagem de placas-mãe, processadores, memória DDR5 e armazenamento NVMe/USB",
-        "Documentação de administração Windows PowerShell, Linux systemd e bancos SQLite WAL / PostgreSQL",
-        "Manuais de compilação e execução offline de runtimes de IA (llama.cpp, llama-server, Ollama, formato GGUF)"
+      "architectural_question": "Quais máquinas, ferramentas e runtimes executam o núcleo?",
+      "modern_knowledge_bases": [
+        "Manual técnico Placa-Mãe AM5 MSI PRO B840M-P WIFI6E / PRO B840M-P (DDR5 até 256 GB, M.2, BIOS)",
+        "Documentação Python 3.12, SQLite WAL, Linux/systemd e contrato de volume BUNKER_CORE (ADR-005)",
+        "Guias de compilação e execução offline de runtimes GGUF (llama.cpp / Ollama)"
+      ],
+      "civilizational_bootstrap_bases": [
+        "Escada de Ferramentas Nível 0 (Lítica & Madeira): lascamento de sílex/quartzo, cordoaria de fibras vegetais e torno mecânico a pedal (pole lathe)",
+        "Pirotecnologia e Carvoaria: construção de medas de carvão vegetal (pirólise controlada) e fornos de cerâmica refratária para atingir >1.100 °C",
+        "Metalurgia Primária Medieval (Bloomery): redução direta de minério de ferro com carvão vegetal em forno de lupa e consolidação na bigorna",
+        "Forja de Ferreiro e Siderurgia: fole de câmara dupla contínua, cementação (aço), têmpera e revenimento para produzir machados, serras, formões, brocas e limas",
+        "Transição para Máquinas-Ferramenta de Precisão: alto-forno, torno mecânico metálico, padronização de roscas, válvulas e eletrônica discreta"
       ],
       "cataloged_manuals": [
         {
           "id": "MAN-L4-001",
-          "title": "Manual Técnico Placa-Mãe MSI PRO B840M-P WIFI6E / PRO B840M-P (Soquete AM5, DDR5 até 256 GB)",
+          "title": "Manual Técnico Placa-Mãe AM5 MSI PRO B840M-P WIFI6E / PRO B840M-P (DDR5 até 256 GB)",
           "type": "Manual de Hardware (PDF Catalogado)",
           "status": "CATALOGADO"
         },
@@ -151,6 +207,12 @@
           "title": "Contrato de Storage Persistente BUNKER_CORE (Descoberta por Identidade — ADR-005)",
           "type": "Especificação de Infraestrutura",
           "status": "CONSOLIDADO"
+        },
+        {
+          "id": "MAN-L4-BOOT-01",
+          "title": "Manual de Reconstrução Industrial: Carvoaria, Forno Bloomery, Forja de Aço e Tornos Mecânicos",
+          "type": "Especificação de Curadoria (Bootstrap)",
+          "status": "CATALOGADO_PARA_INGESTAO"
         }
       ]
     },
@@ -162,10 +224,14 @@
       "preservation_class": "Classe A — Crítica",
       "responsible_agent": "KNOWLEDGE_AGENT",
       "architectural_question": "O que deve ser armazenado, classificado e recuperado?",
-      "accepted_knowledge_bases": [
+      "modern_knowledge_bases": [
         "Documentos fundacionais e frameworks canônicos (BUNKER-000 a BUNKER-011)",
-        "Manifestos criptográficos SHA-256, índices de supersessão documental e registros de duplicatas",
-        "Guias de curadoria, taxonomia em 10 domínios e protocolos de backup 3-2-1+ e restauração"
+        "Manifestos criptográficos SHA-256, índices de supersessão documental e protocolos Regra 3-2-1+"
+      ],
+      "civilizational_bootstrap_bases": [
+        "Tratados históricos clássicos de engenharia, metalurgia e artes mecânicas (ex.: De Re Metallica de Georgius Agricola; De Diversis Artibus de Teófilo Presbítero)",
+        "Enciclopédias de reconstrução técnica e tabelas matemáticas, trigonométricas, químicas e astronômicas",
+        "Fabricação de suportes físicos de longa duração: papel de trapos de algodão/linho, tintas ferrogálicas estáveis, encadernação costurada e prensa tipográfica de tipos móveis"
       ],
       "cataloged_manuals": [
         {
@@ -173,6 +239,12 @@
           "title": "BUNKER-005 Knowledge System & BUNKER-009 Preservation Protocol (Regra 3-2-1+)",
           "type": "Framework Normativo",
           "status": "CONSOLIDADO"
+        },
+        {
+          "id": "MAN-L5-BOOT-01",
+          "title": "Índice de Tratados Clássicos de Metalurgia, Química Básica e Suportes Físicos Permanentes",
+          "type": "Especificação de Curadoria (Bootstrap)",
+          "status": "CATALOGADO_PARA_INGESTAO"
         }
       ]
     },
@@ -184,10 +256,13 @@
       "preservation_class": "Classe B — Estratégica",
       "responsible_agent": "ISAak™ / KNOWLEDGE_AGENT",
       "architectural_question": "Como o conhecimento gera compreensão e decisão?",
-      "accepted_knowledge_bases": [
-        "Especificações de chunking semântico, modelos de embeddings e índices vetoriais locais",
-        "Manifestos de modelos GGUF homologados (quantização, janela de contexto, consumo de RAM, licença)",
-        "Registros estruturados da memória permanente (Lessons, Decisions, Incidents, Discoveries, Procedures, Experiences)"
+      "modern_knowledge_bases": [
+        "Especificações de chunking semântico, embeddings e bases vetoriais locais",
+        "Manifestos de modelos GGUF homologados (ADR-006) e memória estruturada (Lessons, Decisions, Incidents, Discoveries, Procedures)"
+      ],
+      "civilizational_bootstrap_bases": [
+        "Instrumentação analógica e cálculo sem eletricidade: régua de cálculo logarítmica, ábaco, astrolábio, quadrante, bússola magnética e cronômetros mecânicos",
+        "Mapeamento de rotas de contingência no ISAak™: traduzir problemas modernos em soluções mecânicas/pré-industriais quando faltam peças eletrônicas"
       ],
       "cataloged_manuals": [
         {
@@ -206,10 +281,13 @@
       "preservation_class": "Classe B — Estratégica",
       "responsible_agent": "CODEX_AGENT / AUTOMATION_AGENT",
       "architectural_question": "Como decisões transformam-se em ações repetíveis?",
-      "accepted_knowledge_bases": [
+      "modern_knowledge_bases": [
         "Contratos de ferramentas tipadas e allowlisted (Tool Registry — ADR-007)",
-        "Especificações de validação semântica fail-closed (PROMETHEUS Gate-004) e Human Gates (ADR-008)",
-        "Manuais de pipelines Python, automação rural com intertravamento físico e testes unitários"
+        "Especificação de validação semântica fail-closed PROMETHEUS Gate-004 e Human Gates (ADR-008)"
+      ],
+      "civilizational_bootstrap_bases": [
+        "Automação hidráulica e mecânica autônoma sem eletricidade: carneiro hidráulico (hydraulic ram pump) para elevação contínua de água usando apenas golpe de aríete",
+        "Reguladores mecânicos: válvulas de boia para nível de reservatórios, regulador centrífugo de bolas (Watt), escapamentos de relojoaria e comportas automáticas de contrapeso"
       ],
       "cataloged_manuals": [
         {
@@ -217,6 +295,12 @@
           "title": "BUNKER-008 CODEX_OFFLINE & Especificação PROMETHEUS Gate-004",
           "type": "Especificação de Engenharia",
           "status": "CONSOLIDADO"
+        },
+        {
+          "id": "MAN-L7-BOOT-01",
+          "title": "Manual de Automação Mecânica Zero-Eletricidade: Carneiro Hidráulico e Reguladores",
+          "type": "Especificação de Curadoria (Bootstrap)",
+          "status": "CATALOGADO_PARA_INGESTAO"
         }
       ]
     },
@@ -228,10 +312,14 @@
       "preservation_class": "Classe B / Classe C",
       "responsible_agent": "OPERATIONS_AGENT",
       "architectural_question": "Como novas capacidades são incorporadas sem ruptura?",
-      "accepted_knowledge_bases": [
-        "Registros de mutações acumuladas (MUT-AAAA-NNNN), auditorias arquiteturais e decisões ADR-001 a ADR-015",
-        "Protocolos de laboratório isolado (BUNKER_QUANTUM — ADR-013) e aceleração externa opcional",
-        "Regras de sanitização pública (ADR-012) e pacotes de distribuição comunitária"
+      "modern_knowledge_bases": [
+        "Registro de mutações acumuladas (BUNKER-010) e auditorias (BUNKER-AUDIT-ARCH-001)",
+        "Laboratório isolado BUNKER_QUANTUM (ADR-013) e regras de sanitização pública (ADR-012)"
+      ],
+      "civilizational_bootstrap_bases": [
+        "Análise histórica de sistemas descentralizados: Feudalismo europeu (estrutura territorial pós-colapso imperial: suserania/vassalagem, manso senhorial, manso servil e terras comunais)",
+        "Corporações de ofício e Guildas medievais (aprendiz → oficial → mestre): transmissão estruturada de ofícios técnicos e padrões de qualidade",
+        "Contraste Constitucional BUNKER_CORE: aproveita a autossuficiência modular e o aprendizado técnico das guildas sem servidão, substituindo a coerção feudal por governança constitucional (BUNKER-003) e autoridade humana livre (ADR-002)"
       ],
       "cataloged_manuals": [
         {
@@ -239,6 +327,12 @@
           "title": "BUNKER-003 Governança, BUNKER-010 Evolution Law & BUNKER-011 Executive Overview",
           "type": "Fundação Estratégica",
           "status": "CONSOLIDADO"
+        },
+        {
+          "id": "MAN-L8-BOOT-01",
+          "title": "Análise Histórica de Sistemas Descentralizados: Feudalismo, Guildas e Governança Autônoma",
+          "type": "Especificação de Curadoria (History / Governance)",
+          "status": "CATALOGADO_PARA_INGESTAO"
         }
       ]
     }
