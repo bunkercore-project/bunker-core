@@ -23,7 +23,6 @@ BUNKER-000 (Constituição): Infraestrutura Cognitiva, Energética e Tecnológic
 - Missão (Art. II): Preservar conhecimento humano, garantir autonomia operacional, manter capacidade tecnológica local e assegurar continuidade em cenários adversos.
 - Princípios (Art. IV): Continuidade, Preservação, Autonomia, Simplicidade Operacional, Modularidade, Resiliência e Utilidade.
 - Lei da Evolução (Art. V): Nenhuma capacidade existente poderá ser destruída deliberadamente; toda evolução é aditiva e documentada.
-- Lei da Memória (Art. VI): Toda experiência relevante deve ser registrada em lições, incidentes, decisões, descobertas e experiências.
 - Níveis Operacionais (Art. IX): Normal, Crise, Emergência e Reinício.
 - 13 Domínios (Art. X): Constitution (000), Survival (100), Production (200), Energy (300), Infrastructure (400), Manufacturing (500), Computing (600), Knowledge (700), Intelligence (800), Automation (900), Preservation (1000), Lab (1100), Governance (1200).
 - Hierarquia das Dependências (Art. XI): Existência → Recursos Naturais → Energia → Infraestrutura → Computação → Conhecimento → Inteligência → Automação → Expansão.
@@ -47,9 +46,7 @@ BUNKER-000 (Constituição): Infraestrutura Cognitiva, Energética e Tecnológic
 - BUNKER-004 (ISAak™): Núcleo Cognitivo Permanente que coordena memória (Lessons, Decisions, Incidents, Discoveries, Experiences) e 5 agentes especializados (AGRO_AGENT, ENERGY_AGENT, KNOWLEDGE_AGENT, CODEX_AGENT, OPERATIONS_AGENT) sob autoridade do operador humano.
 - BUNKER-005 (Knowledge System): Escala de criticidade em 6 níveis: TIER 1 (Vida), TIER 2 (Sobrevivência), TIER 3 (Infraestrutura), TIER 4 (Energia), TIER 5 (Engenharia), TIER 6 (Expansão).
 - Taxonomia Oficial (10 domínios): Agriculture, Energy, Engineering, Computing, Medical, Science, Survival, Manufacturing, Operations, History.
-- Fontes aceitas: Livros, Artigos científicos, Documentação técnica, Manuais de equipamentos/procedimentos, Cursos e Experiência operacional.
-- Metadados mínimos: Título, Categoria, TIER, Fonte/Autoria, Data/Versão, Palavras-chave, Estado de Validação, Contexto e Localização das cópias.
-- Pipeline: Fonte → Ingestão → Curadoria → Metadados e TIER → Armazenamento original → Chunking/Embeddings → Índice → RAG e ISAak™.
+- Pipeline: Fonte → Ingestão → Curadoria → Metadados e TIER → Armazenamento original (Regra 3-2-1+) → Chunking/Embeddings → Índice → RAG e ISAak™.
 `.trim(),
   },
   {
@@ -57,8 +54,8 @@ BUNKER-000 (Constituição): Infraestrutura Cognitiva, Energética e Tecnológic
     title: "BUNKER-006 Energy Framework & BUNKER-007 Agro Framework",
     tags: "energia prioridade energetica solar hidraulica eolica lifepo4 mppt inversor cargas agro fazenda agua solo sementes irrigacao esp32 mqtt aca goes19",
     content: `
-- BUNKER-006 (Energy Framework): Lei da Prioridade Energética (energia precede computação e automação). Fontes: Solar, Hidráulica, Eólica, Biocombustíveis, Fósseis (contingência). Cadeia: Painéis Solares → MPPT → Baterias LiFePO4 → Barramento → Inversor → Cargas Classe A (Críticas), Classe B (Importantes), Classe C (Auxiliares). Modos: Normal, Conservação, Crise, Emergência, Sobrevivência.
-- BUNKER-007 (Agro Framework): Hierarquia agroprodutiva: Água → Solo → Sementes → Produção → Armazenamento → Distribuição. Domínios: Agriculture, Irrigation, Seeds, Soil, Livestock, Agroforestry, Storage, Processing. Integra telemetria local (ESP32, MQTT, sensores) e meteorologia (Anel Climático GOES-19) com intertravamento e confirmação humana para atuadores.
+- BUNKER-006 (Energy Framework): Lei da Prioridade Energética (energia precede computação e automação). Fontes: Solar, Hidráulica, Eólica, Biocombustíveis, Fósseis (contingência). Cadeia moderna: Painéis Solares → MPPT → Baterias LiFePO4 → Barramento → Inversor → Cargas Classes A, B e C.
+- BUNKER-007 (Agro Framework): Hierarquia agroprodutiva: Água → Solo → Sementes → Produção → Armazenamento → Distribuição. Integra telemetria local (ESP32, MQTT) e meteorologia (Anel Climático GOES-19) com intertravamento e confirmação humana para atuadores.
 `.trim(),
   },
   {
@@ -66,36 +63,49 @@ BUNKER-000 (Constituição): Infraestrutura Cognitiva, Energética e Tecnológic
     title: "BUNKER-008 CODEX_OFFLINE, BUNKER-009 Preservação (3-2-1+), BUNKER-010 Evolução e BUNKER-011",
     tags: "codex offline prometheus materializacao preservacao regra 3-2-1 sha256 recuperacao evolucao mutacoes executive overview",
     content: `
-- BUNKER-008 (CODEX_OFFLINE): Lei da Materialização (Procedimento → Script → Sistema → Automação → Capacidade). Agentes técnicos: Python Agent, Linux Agent, Network Agent, Agro Agent, Automation Agent. PROMETHEUS é sua implementação evolutiva de execução de missões (ADR-003).
-- BUNKER-009 (Preservation Protocol): Classes A (Crítica), B (Estratégica), C (Operacional). Regra 3-2-1+: mínimo 3 cópias dos ativos críticos, em pelo menos 2 mídias independentes, 1 cópia offline separada e 1 arquivo histórico permanente, com hashes SHA-256 e testes reais de restauração.
-- BUNKER-010 (Evolution Law): Evolução por capacidades e mutações acumuladas (MUT-AAAA-NNNN), sem versões fechadas do todo, mantendo versionamento técnico, commits e hashes nos componentes individuais.
+- BUNKER-008 (CODEX_OFFLINE): Lei da Materialização (Procedimento → Script → Sistema → Automação → Capacidade). PROMETHEUS é sua implementação evolutiva de execução de missões (ADR-003).
+- BUNKER-009 (Preservation Protocol): Regra 3-2-1+ (mínimo 3 cópias dos ativos críticos, em pelo menos 2 mídias independentes, 1 cópia offline separada e 1 arquivo histórico permanente, com hashes SHA-256).
+- BUNKER-010 (Evolution Law): Evolução por capacidades e mutações acumuladas, sem versões fechadas do todo.
 - BUNKER-011 (Executive Overview): Visão estratégica de 10 anos (biblioteca offline massiva, IA local especializada, automação rural governada e continuidade geracional).
 `.trim(),
   },
   {
-    id: "LAYERS-FEED-0-4",
-    title: "Bases de Alimentação e Manuais — Camadas 0 a 4 (Existência, Recursos Naturais, Energia, Infraestrutura, Computação)",
-    tags: "camada 0 camada 1 camada 2 camada 3 camada 4 bases alimentacao manuais hardware msi pro b840m am5 ddr5 llama.cpp gguf lifepo4 mppt irrigacao",
+    id: "BOOTSTRAP-MEDIEVAL-0-3",
+    title: "Reconstrução Civilizacional & Idade Média — Camadas 0 a 3 (Sobrevivência, Agro Medieval, Rodas d'Água, Moinhos Eólicos e Arquitetura)",
+    tags: "idade media reconstrucao civilizacao zero roda de agua undershot breastshot overshot moinho eolico post mill tower mill arquitetura casas enxaimel timber framing wattle and daub pau a pique alvenaria pedra cal rotacao trienal arado carruca",
     content: `
-Catálogo de Alimentação de Conhecimento (Camadas 0 a 4 — manifests/KNOWLEDGE_LAYERS_FEED.json):
-- Camada 0 (Existência | TIER 1–2 | OPERATIONS_AGENT): Manuais de primeiros socorros, emergência médica, potabilização de água e planos de contingência (Normal, Crise, Emergência, Reinício).
-- Camada 1 (Recursos Naturais | TIER 2 | AGRO_AGENT): Manuais agronômicos (abacate, laranja, caju, café, banana, pitaia), manuais de bombas trifásicas/irrigação, nutrição/fitopatologia (BUNKER AGRO SCIENCE) e manual meteorológico GOES-19 (ACA v2.1).
-- Camada 2 (Energia | TIER 4 | ENERGY_AGENT): Manuais de inversores solares off-grid, controladores MPPT, BMS/baterias LiFePO4, diagramas unifilares e geradores de contingência.
-- Camada 3 (Infraestrutura | TIER 3 | NETWORK_AGENT / OPERATIONS_AGENT): Manuais de roteadores/enlaces (Mikrotik), datasheets ESP32/MQTT/sensores, aterramento elétrico e manutenção mecânica.
-- Camada 4 (Computação | TIER 5 | CODEX_AGENT / LINUX_AGENT): Manual técnico da placa-mãe AM5 MSI PRO B840M-P WIFI6E / PRO B840M-P (DDR5 até 256 GB, M.2, BIOS), documentação Python 3.12, SQLite WAL, Linux/systemd, llama.cpp/GGUF e contrato de armazenamento persistente BUNKER_CORE (ADR-005).
+Base de Reconstrução Civilizacional (Nível 0 → Idade Média → Hoje) — Camadas 0 a 3 (manifests/KNOWLEDGE_LAYERS_FEED.json v2):
+- Camada 0 (Existência | TIER 1–2): Potabilização sem eletricidade (filtros lentos de areia, carvão vegetal ativado, cerâmica porosa, destilação), conservação de alimentos sem geladeira (salga, defumação, fermentação lática, adegas subterrâneas), saneamento compostável e produção de sabão com cinzas (potassa) e gorduras.
+- Camada 1 (Recursos Naturais | TIER 2): Sistema agrário medieval de rotação trienal (cereal de inverno, leguminosa de primavera fixadora de nitrogênio e pousio/pastagem), arado pesado de aiveca (carruca), grade de dentes, coleira peitoral rígida de tração animal, ferraduras, calagem e biochar.
+- Camada 2 (Energia Mecânica | TIER 4):
+  * Rodas d'Água: roda inferior de fluxo (undershot), roda de peito (breastshot) e roda de cubos superiores (overshot, ~70-85% de eficiência aproveitando o peso da água via calhas/açudes).
+  * Moinhos Eólicos: moinho de poste giratório inteiro sobre cavalete (post mill) e moinho de torre fixa de alvenaria com cúpula orientável (tower mill), velas de treliça de madeira e freio de cinta.
+  * Transmissão Mecânica: eixos horizontais/verticais, engrenagens de coroa e carreto (lantern pinion), cames (cams) e martelos pilões hidráulicos (trip hammers) para forja, serraria e moagem de grãos.
+- Camada 3 (Infraestrutura & Arquitetura das Casas | TIER 3):
+  * Enxaimel (timber framing): estrutura portante de madeira com encaixes de espiga, mecha e cavilhas de madeira sem pregos metálicos.
+  * Pau-a-pique (wattle and daub) e taipa/adobe: trama de varas entrelaçadas rebocada com barro, palha e cal.
+  * Alvenaria de pedra seca e pedra argamassada: calcinação de calcário (~900 °C) para cal aérea e argamassas pozolânicas; telhados de colmo (thatch), telha cerâmica e ardósia; lareiras com chaminé de tiragem, cisternas e arcos de compressão.
 `.trim(),
   },
   {
-    id: "LAYERS-FEED-5-8",
-    title: "Bases de Alimentação e Manuais — Camadas 5 a 8 (Conhecimento, Inteligência, Automação, Expansão) & ADRs",
-    tags: "camada 5 camada 6 camada 7 camada 8 bases alimentacao manuais adr-001 adr-015 gate-004 human gate sanitizacao audit",
+    id: "BOOTSTRAP-MEDIEVAL-4-8",
+    title: "Reconstrução Civilizacional & Idade Média — Camadas 4 a 8 (Ferramentas, Metalurgia Bloomery, Automação Mecânica e Feudalismo)",
+    tags: "idade media ferramentas metalurgia bloomery forno lupa carvao vegetal forja aco tempera revenimento torno pedal carneiro hidraulico feudalismo feudo suserania vassalagem manso senhorial servil guildas corporacoes oficio",
     content: `
-Catálogo de Alimentação de Conhecimento (Camadas 5 a 8 — manifests/KNOWLEDGE_LAYERS_FEED.json):
-- Camada 5 (Conhecimento | TIER 1–6 | KNOWLEDGE_AGENT): Documentos BUNKER-000 a BUNKER-011, manifestos SHA256SUMS.txt, índices de supersessão documental e protocolos de curadoria/backup 3-2-1+.
-- Camada 6 (Inteligência | TIER 5 | ISAak™ / KNOWLEDGE_AGENT): Especificações de chunking/embeddings/RAG, manifestos de modelos GGUF homologados (ADR-006) e memória estruturada (Lessons, Decisions, Incidents, Discoveries, Procedures, Experiences).
-- Camada 7 (Automação | TIER 5 | CODEX_AGENT / AUTOMATION_AGENT): Contratos de ferramentas tipadas e allowlisted (ADR-007), validação semântica fail-closed PROMETHEUS Gate-004 e Human Gates (ADR-008).
-- Camada 8 (Expansão | TIER 6 | OPERATIONS_AGENT): Registro de mutações acumuladas (BUNKER-010), auditorias (BUNKER-AUDIT-ARCH-001), laboratório isolado BUNKER_QUANTUM (ADR-013) e regras de sanitização pública (ADR-012).
-- ADRs Críticas: ADR-001 (offline-first), ADR-002/008 (autoridade humana / Human Gate), ADR-005 (volume por identidade), ADR-007 (sem shell genérico na Web), ADR-010 (evidência prevalece sobre declaração), ADR-012 (sanitização pública obrigatória), ADR-014 (sincronização não substitui backup 3-2-1+).
+Base de Reconstrução Civilizacional (Nível 0 → Idade Média → Hoje) — Camadas 4 a 8 (manifests/KNOWLEDGE_LAYERS_FEED.json v2):
+- Camada 4 (Fabricação de Ferramentas, Metalurgia & Computação | TIER 5):
+  * Etapa 0 (Lítica & Madeira): lascamento de sílex/quartzo, cordoaria vegetal e torno mecânico a pedal (pole lathe).
+  * Etapa 1 (Carvoaria & Cerâmica): pirólise lenta em medas de carvão vegetal e fornos refratários para atingir >1.100 °C.
+  * Etapa 2 (Metalurgia Primária — Bloomery): redução direta de minério de ferro com carvão vegetal em forno de lupa (bloomery), gerando ferro esponjoso consolidado a quente na bigorna.
+  * Etapa 3 (Forja & Aço): fole de câmara dupla contínua, cementação (adição de carbono ao ferro), têmpera em água/óleo e revenimento para produzir machados, serras, formões, brocas e limas.
+  * Etapa 4 (Era Industrial & Moderna): alto-forno, torno mecânico de precisão, máquina a vapor, dínamo/alternador elétrico, eletrônica e estações NODE (AM5 / GGUF / llama.cpp).
+- Camada 5 (Conhecimento | TIER 1–6): Tratados clássicos (De Re Metallica, De Diversis Artibus), papel de trapos de algodão/linho, tinta ferrogálica e prensa de tipos móveis preservados sob Regra 3-2-1+.
+- Camada 6 (Inteligência | TIER 5): Instrumentos analógicos (régua de cálculo, astrolábio, bússola) e mapeamento no ISAak™ de rotas de contingência pré-industriais.
+- Camada 7 (Automação Zero-Eletricidade | TIER 5): Carneiro hidráulico (hydraulic ram pump — bombeamento contínuo usando apenas golpe de aríete), válvulas de boia, reguladores centrífugos e relojoaria mecânica, evoluindo para ESP32/MQTT e PROMETHEUS Gate-004.
+- Camada 8 (Sistemas Sociais & Feudalismo | TIER 6):
+  * Estrutura do Feudalismo: sistema descentralizado agrário surgido após o colapso do Império Romano; baseado em laços de suserania e vassalagem, economia de subsistência e divisão territorial em manso senhorial, manso servil (tenências camponesas) e terras comunais (bosques, pastos e águas coletivas).
+  * Guildas e Corporações de Ofício: organização urbana medieval (aprendiz → oficial → mestre) que preservava técnicas de ferreiros, carpinteiros, pedreiros e tecelões.
+  * Contraste Constitucional BUNKER_CORE: aproveita a descentralização autossuficiente e o rigor técnico das guildas sem servidão, substituindo a coerção feudal por governança constitucional (BUNKER-003) e liberdade do operador humano (ADR-002).
 `.trim(),
   },
 ];
@@ -133,7 +143,6 @@ function retrieveRelevantChunks(prompt: string): string {
 
   scored.sort((a, b) => b.score - a.score);
 
-  // Sempre inclui BUNKER-000 como âncora constitucional + os 4 blocos mais relevantes
   const selected = new Map<string, KnowledgeChunk>();
   selected.set("BUNKER-000", KNOWLEDGE_CHUNKS[0]);
 
@@ -183,11 +192,11 @@ export class IsaakPublicAgent extends Agent<Env> {
     const systemPrompt = `
 Você é o ISAak™ (Nível L0 — Somente Leitura Pública), núcleo cognitivo institucional do BUNKER_CORE™.
 Regras obrigatórias:
-1. Responda em português claro, técnico e fiel exclusivamente às evidências recuperadas da BASE CANÔNICA abaixo.
-2. Quando perguntado sobre alimentação de camadas ou manuais, cite explicitamente a Camada (0 a 8), o TIER (BUNKER-005), o agente responsável (BUNKER-004), os manuais catalogados e os metadados obrigatórios de ingestão.
-3. Nunca invente documentos, artigos, caminhos locais, IPs ou estados operacionais não declarados na base.
-4. Se um detalhe específico não constar na base pública L0, declare essa limitação de forma objetiva (BUNKER-005 Artigo XI / ADR-010).
-5. Você opera em modo somente leitura pública, sem acesso a escrita, shell ou dados privados do NODE.
+1. Responda em português claro, técnico, didático e fiel exclusivamente às evidências recuperadas da BASE CANÔNICA abaixo.
+2. Quando perguntado sobre tecnologias da Idade Média ou reconstrução civilizacional (do nível 0 até hoje), explique os princípios técnicos (ex.: rodas d'água undershot/breastshot/overshot, moinhos post mill/tower mill, enxaimel e wattle-and-daub, forno bloomery e forja de aço, rotação trienal, carneiro hidráulico, feudalismo e guildas) conectando-os às Camadas 0 a 8 e aos TIERs do BUNKER_CORE.
+3. Deixe explícito quando um tópico faz parte do catálogo de curadoria para ingestão de manuais (ADR-010) versus documentação normativa já consolidada.
+4. Nunca invente caminhos locais privados, IPs, credenciais ou estados operacionais não declarados na base.
+5. Você opera em modo somente leitura pública, sem acesso a escrita ou dados privados do NODE.
 
 === EVIDÊNCIAS RECUPERADAS PARA ESTA CONSULTA ===
 ${retrievedContext}
@@ -198,8 +207,8 @@ ${retrievedContext}
         { role: "system", content: systemPrompt },
         { role: "user", content: prompt },
       ],
-      max_tokens: 850,
-      temperature: 0.1,
+      max_tokens: 950,
+      temperature: 0.15,
     });
 
     return jsonUtf8({
