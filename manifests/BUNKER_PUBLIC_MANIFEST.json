@@ -1,14 +1,14 @@
 {
   "project": "BUNKER_CORE",
   "release_type": "L0_PUBLIC_FOUNDATION_AND_KNOWLEDGE_FEED",
-  "generated_at_utc": "2026-12-11T03:32:56.892517+00:00",
+  "generated_at_utc": "2026-12-11T03:50:20.877937+00:00",
   "governance": {
     "offline_first": "ADR-001",
     "human_gate": "ADR-008",
     "sanitization": "ADR-012",
     "preservation": "BUNKER-009"
   },
-  "total_files": 27,
+  "total_files": 30,
   "files": [
     {
       "path": "index.html",
@@ -96,6 +96,11 @@
       "sha256": "4a200a986a4df35d776b391f803e5c98c28915e45e795aea7da21d381dbbf684"
     },
     {
+      "path": "docs/manuals/MAN-L0-BOOT-02_MEDICINA_CAMPO_ASSEPSIA_TRAUMA.md",
+      "bytes": 2059,
+      "sha256": "9b0040d24f0fc8260745cbefee639b090cbec04182e6715bbed0b32a57b6f931"
+    },
+    {
       "path": "docs/manuals/MAN-L1-BOOT-01_AGRONOMIA_MEDIEVAL_ROTACAO_SOLO.md",
       "bytes": 1790,
       "sha256": "5e3366492a6c16814093f9382d92f2093eabfa2da4b84a0e2aade92cff79e0cb"
@@ -106,6 +111,11 @@
       "sha256": "c13ce3be43fef5901be9fddd44385fdd2f75062137011ed88d736a0c9ed04763"
     },
     {
+      "path": "docs/manuals/MAN-L2-BOOT-02_ELETRICIDADE_DINAMOS_BOBINAGEM.md",
+      "bytes": 1946,
+      "sha256": "c0801f5234b09731cbd0c8f22e2abbed2cda3ab640481cc4510fe93a537d4676"
+    },
+    {
       "path": "docs/manuals/MAN-L3-BOOT-01_ARQUITETURA_MEDIEVAL_ENXAIMEL_PEDRA_CAL.md",
       "bytes": 1722,
       "sha256": "6e244c4e9c01ae7765ec540c30df0993eb5c6da8e2032669c76edeea58c67762"
@@ -114,6 +124,11 @@
       "path": "docs/manuals/MAN-L4-BOOT-01_METALURGIA_BLOOMERY_FORJA_FERRAMENTAS.md",
       "bytes": 2117,
       "sha256": "c0ac605516af66c5263e52f63d69c425a203facdb9811ecebb3f9ffa56a38480"
+    },
+    {
+      "path": "docs/manuals/MAN-L4-BOOT-02_QUIMICA_BASICA_ALCALIS_VIDRO_DESTILACAO.md",
+      "bytes": 2113,
+      "sha256": "6262f5cabbcba0332e0a590866ff1b9b6cd0fee84d58a0882b424873b053b831"
     },
     {
       "path": "docs/manuals/MAN-L7-BOOT-01_AUTOMACAO_MECANICA_CARNEIRO_HIDRAULICO.md",
@@ -132,8 +147,8 @@
     },
     {
       "path": "manifests/knowledge_chunks.jsonl",
-      "bytes": 17226,
-      "sha256": "861c2eeed6ef8a69ba4b681019ac1ce91f1670c0df29eb71d1e5386a59f13afb"
+      "bytes": 25135,
+      "sha256": "f200adfaf5d41bf52e14cad56ab0b4cd4da0a6695bc2054a194a490fe6db173a"
     },
     {
       "path": "scripts/build_knowledge_manuals.py",
